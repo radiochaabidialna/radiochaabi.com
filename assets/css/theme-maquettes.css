@@ -1983,3 +1983,20 @@
   :root[data-theme="blanche"] .brand-mq--blanche .brand-mq__sub { font-size: 0.6rem; }
   :root[data-theme="blanche"] .brand-mq--blanche { line-height: 1.1; }
 }
+
+/* ── Cartes des accueils à maquettes (Casbah, Alger la Blanche) : même taille
+   que l'accueil classique (image ~169 px, carte 191 px). ── */
+@media (min-width: 700px) {
+  .mq-grid .grid-auto,
+  .mq2-cards .grid-auto {
+    grid-template-columns: repeat(auto-fill, 191px);
+    justify-content: center;
+  }
+}
+@media (min-width: 861px) {
+  .mq-cards .grid-auto {
+    grid-template-columns: repeat(auto-fill, 191px);
+    justify-content: center;
+  }
+}
+.mq-cards .card { flex-basis: 191px; }

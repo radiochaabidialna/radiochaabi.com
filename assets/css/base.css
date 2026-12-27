@@ -180,6 +180,17 @@ h1[tabindex="-1"]:focus {
   );
 }
 
+/* Même taille de carte que sur l'accueil (image ~169 px, carte 191 px) sur
+   TOUTES les pages : les grilles à 4 colonnes gardent des cartes de 191 px,
+   centrées quand la page est plus large que la grille. Écrans étroits :
+   la règle fluide ci-dessus reste seule (2 cartes par ligne sur téléphone). */
+@media (min-width: 700px) {
+  .grid-auto.grid--4 {
+    grid-template-columns: repeat(auto-fill, 191px);
+    justify-content: center;
+  }
+}
+
 /* Deux à quatre panneaux côte à côte, sans media query. */
 .grid-panels {
   display: grid;

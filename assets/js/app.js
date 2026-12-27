@@ -5,9 +5,9 @@
    ========================================================= */
 
 import { CONFIG, store, esc, mediaUrl, field, getLang, bumpCount } from './config.js?v=64';
-import { t, tN, mediaLabel, initLanguage, toggleLanguage, setLanguage, langButtonLabel } from './i18n.js?v=87';
+import { t, tN, mediaLabel, initLanguage, toggleLanguage, setLanguage, langButtonLabel } from './i18n.js?v=90';
 import { api, asList } from './api.js?v=54';
-import { rowHTML, toTracks, getList, registerList as registerToken, skeletonHTML, icon } from './cards.js?v=74';
+import { rowHTML, toTracks, getList, registerList as registerToken, skeletonHTML, icon } from './cards.js?v=75';
 import { thumbPath } from './thumbs.js?v=3';
 import {
   initPlayer,
@@ -29,9 +29,9 @@ import {
   sleep,
   sleepRemaining,
 } from './player.js?v=67';
-import { initRouter, renderRoute, refreshTitle, navigate } from './router.js?v=101';
+import { initRouter, renderRoute, refreshTitle, navigate } from './router.js?v=107';
 import { toast, openDialog, closeDialog, closeAllDialogs, openModalLayer, closeModalLayer } from './ui.js?v=64';
-import { runSearch } from './search.js?v=73';
+import { runSearch } from './search.js?v=74';
 
 /* ═══════════════════════ THÈME ═══════════════════════════════ */
 /* Défaut : « vertige », le thème classique Radio Chaabi (rouge / bleu marine). */

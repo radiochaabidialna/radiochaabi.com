@@ -180,7 +180,7 @@ $STATIC_ROUTES = [
     '/', '/onair', '/chansons', '/top', '/artistes', '/emissions', '/interviews',
     '/qacidates', '/qacidates/interpretes', '/qacidates/auteurs',
     '/qacidates/themes', '/qacidates/glossaire', '/bouqalla', '/dedicaces',
-    '/ma-radio', '/commentaires', '/contacts', '/recherche',
+    '/ma-radio', '/commentaires', '/contacts', '/recherche', '/infos',
 ];
 
 $pdo = null;
@@ -403,6 +403,7 @@ $staticMeta = [
     '/ma-radio'              => ['Ma radio', 'Vos favoris et vos écoutes récentes — conservés sur cet appareil.'],
     '/commentaires'          => ['Commentaires', 'Ce que les auditeurs disent de Radio Chaabi.'],
     '/contacts'              => ['Contact', 'Une question, une suggestion ? Écrivez-nous.'],
+    '/infos'                 => ['Infos', 'Toutes les infos et les rendez-vous de Radio Chaabi, avec leur date.'],
 ];
 
 $metaTitle = null;

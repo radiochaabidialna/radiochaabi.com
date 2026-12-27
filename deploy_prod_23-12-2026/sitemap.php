@@ -94,6 +94,7 @@ $staticSources = [
     '/bouqalla'      => ['assets/js/views-home.js'],
     '/dedicaces'     => ['assets/js/views-home.js'],
     '/commentaires'  => ['assets/js/views-home.js'],
+    '/infos'         => ['assets/js/views-home.js', 'infos-barre.json'],
     '/contacts'      => ['assets/js/views-home.js'],
     '/histoire.html' => ['histoire.html'],
 ];

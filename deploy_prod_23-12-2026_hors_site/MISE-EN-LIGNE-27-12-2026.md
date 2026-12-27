@@ -21,9 +21,10 @@ Apports de cette version :
   `offline.*`, `sitemap.php`, `podcast-feed.php`, `img_qacidates/`, `media/`
   (18 fichiers : héros, og, 2 miniatures), `admin/` (2 fichiers), `poemes/`
   (3 fichiers).
-- Barre d'infos allégée : `barre-infos.css?v=20261228e`, `barre-infos.js?v=20261228e`
-  (cache local d'une heure, défilement seulement si le texte dépasse, pause onglet masqué).
-- Cache service worker : `chaabi-v2-187`.
+- Barre d'infos allégée : `barre-infos.css?v=20261228f`, `barre-infos.js?v=20261228f`
+  (fichier relu à chaque chargement de page : la barre suit `infos-barre.json` dès
+  qu'il change ; défilement seulement si le texte dépasse ; pause onglet masqué).
+- Cache service worker : `chaabi-v2-196`.
 
 ## 2. Avant la copie
 
@@ -84,21 +85,47 @@ Apports de cette version :
 - [ ] Accueil, `/chansons`, `/artistes`, `/emissions`, `/qacidates` s'affichent.
 - [ ] Recherche dans l'interface : `anka`, `العنقة`, `gueroubi`, `bouqala`.
       Vérifier que les résultats approchés apparaissent et qu'il n'y a pas de doublons.
-- [ ] `inspecter` les versions : `player.js?v=68`, `app.js?v=133`, `i18n.js?v=88`,
-      `site.css?v=20261228f`, `barre-infos.css?v=20261228e`,
-      `barre-infos.js?v=20261228e`.
+- [ ] `inspecter` les versions : `player.js?v=69`, `app.js?v=138`, `i18n.js?v=90`,
+      `site.css?v=20261228l`, `barre-infos.css?v=20261228f`,
+      `barre-infos.js?v=20261228f`, `views.js?v=114`, `views-home.js?v=119`.
 - [ ] `https://www.radiochaabi.com/histoire.html` : `histoire.css` et l'image
       `music/img_hero/casbah_port_1920x640.jpg` chargent (200).
 - [ ] F12 → Réseau : aucune 404 sur `media/` (miniatures `media/t/...` comprises).
 
 - [ ] Accueil : la carte « À venir » s'affiche (prochaine date après aujourd'hui,
-      badge « À venir », boutons « Écouter en direct » et « Voir les programmes »),
+      badge « À venir », boutons « Écouter en direct » et « Toutes les infos »),
       en plus de la barre d'infos. Le texte de la carte n'est pas celui du jour
       affiché dans la barre (pas de doublon).
+- [ ] Le bouton « Toutes les infos » de la carte « À venir » ouvre la page
+      `/infos` : toutes les infos datées de `infos-barre.json`, l'une après
+      l'autre avec leur date. Les dates à venir (aujourd'hui compris, badge
+      « À venir ») d'abord, de la plus proche à la plus lointaine ; puis les dates
+      passées, de la plus récente à la plus ancienne. Chaque info garde sa photo
+      si elle a un champ `image`. Titre et textes en français, arabe, anglais.
+- [ ] Le lien « Infos » (arabe : « أخبار », anglais : « News ») est présent dans
+      le menu « Plus » de l'en-tête (et donc dans le menu mobile) et dans la
+      colonne « La radio » du pied de page ; il ouvre `/infos`.
+- [ ] Carte « À venir » avec image : si l'info choisie a un champ `image` dans
+      `infos-barre.json`, l'image remplace les trois vignettes (fichier placé sous
+      `media/img_infos/`). Si l'image manque, les trois vignettes reviennent.
+      La carte montre toujours la date la plus proche. Dans cette date : une info
+      « 🎶 » d'abord, sinon celle qui a une image, sinon la première. La photo n'est
+      affichée que si l'info choisie en a une.
+- [ ] Cartes : sur toutes les pages (accueil, Artistes, Chansons, Émissions, Top,
+      Qacidates…) et dans les 6 thèmes, les images de cartes ont la même taille que
+      sur l'accueil (environ 169 px sur ordinateur, 2 cartes par ligne sur téléphone).
+- [ ] Dossier `media/img_infos/` copié en prod (les images du champ `image` y vivent :
+      `hommage-amar-ezzahi.webp` et `carte-voeux-2027-radio-chaabi.webp`,
+      versions WebP uniquement, pas le PNG d'origine).
+- [ ] Même carte « À venir » dans les thèmes Casbah et Alger la Blanche (accueil
+      à maquettes, carte sous le héros).
+- [ ] Dans les 6 thèmes (Vertige, Sombre, Clair, iOS, Casbah, Alger la Blanche) :
+      la barre des dédicaces (rouge, en bas en Vertige) reste visible au-dessus de
+      la barre d'infos ; les boutons flottants ne recouvrent pas la barre d'infos.
 
 ### Barre d'infos (après la copie, en HTTPS)
 
-- [ ] F12 → Éléments : `barre-infos.css?v=20261228e` et `barre-infos.js?v=20261228e`
+- [ ] F12 → Éléments : `barre-infos.css?v=20261228f` et `barre-infos.js?v=20261228f`
       sont chargés (pas les anciennes versions en cache).
 - [ ] Sur téléphone, ouvrir `https://www.radiochaabi.com/` : une seule barre en bas.
       Dans la console : `document.querySelectorAll('.rc-info-bar').length` vaut 1
@@ -109,9 +136,10 @@ Apports de cette version :
 - [ ] Texte court sans défilement : avec un texte plus court que la barre, pas de
       classe `is-scrolling`, pas de 2e copie du texte, pas de défilement.
 - [ ] Console F12 : aucune erreur CSP.
-- [ ] Le stockage local contient `rc2.infosBarre` (une entrée par heure) : une seule
-      requête `infos-barre.json` par heure, pas une par page.
-- [ ] Même contrôle sur `https://www.radiochaabi.com/onair` (une seule barre).
+- [ ] Le stockage local contient `rc2.infosBarre` (copie locale du dernier fichier lu,
+      pour un affichage immédiat). Le fichier est relu à chaque chargement de page :
+      après remplacement de `infos-barre.json`, recharger l'accueil et vérifier que la
+      barre affiche le nouveau texte.
 
 ### Lecteur et Media Session (Chrome Android ou ordinateur)
 
@@ -124,7 +152,7 @@ Apports de cette version :
 
 ### PWA
 
-- [ ] `sw.js` actif en `chaabi-v2-187` (DevTools → Application → Service Workers).
+- [ ] `sw.js` actif en `chaabi-v2-195` (DevTools → Application → Service Workers).
 - [ ] Recharger deux fois : la nouvelle version est servie.
 - [ ] Tester `https://www.radiochaabi.com/offline.html`.
 

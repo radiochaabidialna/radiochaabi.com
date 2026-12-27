@@ -6,9 +6,9 @@
    page n'est rechargée : le lecteur survit à la navigation.
    ========================================================= */
 
-import { routes } from './views.js?v=108';
-import { t } from './i18n.js?v=87';
-import { applySeo, SITE_URL } from './seo.js?v=67';
+import { routes } from './views.js?v=114';
+import { t } from './i18n.js?v=90';
+import { applySeo, SITE_URL } from './seo.js?v=68';
 import { toast } from './ui.js?v=64';
 
 /* Racine de l'application, déduite de l'URL de ce module : robuste que le

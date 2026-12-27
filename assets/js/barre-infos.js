@@ -12,10 +12,12 @@
    - Si le fichier est absent ou illisible, les infos de secours
      ci-dessous restent affichées : la barre ne casse jamais la page.
    - Chaque semaine, seul infos-barre.json est remplacé (même nom, racine).
-   - Allégée : le fichier est gardé en cache local pendant l'heure en cours
-     (un seul appel par heure, plus un par page), le défilement est coupé
-     quand le texte tient dans la barre, et l'animation se met en pause
-     quand l'onglet est masqué ou avec « réduire les animations ». */
+   - Le fichier est relu à CHAQUE chargement de page (vérification du
+     serveur sans retélécharger s'il n'a pas changé) : dès que
+     infos-barre.json change, la barre change. Une copie locale sert
+     seulement à afficher la barre tout de suite, sans attendre le réseau.
+   - Défilement coupé quand le texte tient dans la barre ; animation en
+     pause quand l'onglet est masqué ou avec « réduire les animations ». */
 (function () {
   "use strict";
 
@@ -79,22 +81,24 @@
 
   var donnees = SECOURS;
 
-  /* Cache local : une entrée pour l'heure en cours. Le fichier remplacé
-     chaque semaine est relu dès que l'heure change. */
+  /* Copie locale du dernier fichier lu : affichage immédiat au chargement.
+     Elle n'est jamais la source de vérité : le fichier est relu à chaque
+     chargement de page (voir le fetch en bas). */
   var CLE_CACHE = "rc2.infosBarre";
-  var heure = Math.floor(Date.now() / (3600 * 1000));
 
   function lireCache() {
     try {
       var j = JSON.parse(localStorage.getItem(CLE_CACHE) || "null");
-      return j && j.h === heure && j.data && typeof j.data === "object" ? j.data : null;
+      if (!j || typeof j !== "object") return null;
+      if (j.data && typeof j.data === "object") return j.data;
+      return j.parDate ? j : null; /* ancienne copie sans enveloppe */
     } catch (e) {
       return null;
     }
   }
   function ecrireCache(data) {
     try {
-      localStorage.setItem(CLE_CACHE, JSON.stringify({ h: heure, data: data }));
+      localStorage.setItem(CLE_CACHE, JSON.stringify({ data: data }));
     } catch (e) {}
   }
 
@@ -182,24 +186,34 @@
     resizeT = setTimeout(afficher, 200);
   });
 
-  if (cache) return; /* déjà à jour pour cette heure : aucun appel réseau */
+  /* Relecture du fichier à chaque chargement de page. « no-cache » : le
+     navigateur demande au serveur si le fichier a changé (ETag /
+     Last-Modified) ; s'il n'a pas changé, la réponse est un simple 304
+     sans contenu. S'il a changé, la nouvelle version est servie tout de
+     suite et la barre est repeinte. */
+  var signature = "";
+  try {
+    signature = JSON.stringify(donnees);
+  } catch (e) {}
 
-  /* Le paramètre « h » (numéro d'heure) change l'URL à chaque heure et
-     « no-store » interdit la copie en cache HTTP : le fichier remplacé
-     chaque semaine est relu sans purger aucun cache ni toucher au code. */
-  fetch("infos-barre.json?h=" + heure, { credentials: "omit", cache: "no-store" })
+  fetch("infos-barre.json", { credentials: "omit", cache: "no-cache" })
     .then(function (r) {
       if (!r.ok) throw new Error(String(r.status));
       return r.json();
     })
     .then(function (data) {
-      if (data && typeof data === "object") {
-        donnees = data;
-        ecrireCache(data);
-      }
+      if (!data || typeof data !== "object") return;
+      var sig = "";
+      try {
+        sig = JSON.stringify(data);
+      } catch (e) {}
+      if (sig === signature) return; /* inchangé : rien à repeindre */
+      donnees = data;
+      signature = sig;
+      ecrireCache(data);
       afficher();
     })
     .catch(function () {
-      /* on garde les infos de secours */
+      /* réseau absent : la copie locale (ou les infos de secours) reste */
     });
 })();

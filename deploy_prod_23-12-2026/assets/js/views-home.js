@@ -2,9 +2,9 @@
 
 import { CONFIG, field, esc, humanDate, mediaUrl, getLang } from './config.js?v=64';
 import { thumbPath } from './thumbs.js?v=3';
-import { t, applyI18n, mediaLabel } from './i18n.js?v=87';
+import { t, applyI18n, mediaLabel } from './i18n.js?v=90';
 import { api, asList, pagination } from './api.js?v=54';
-import { emptyHTML, skeletonHTML, starsHTML, icon, toTrack, toTracks, rowHTML, cardHTML, gridHTML, registerList } from './cards.js?v=74';
+import { emptyHTML, skeletonHTML, starsHTML, icon, toTrack, toTracks, rowHTML, cardHTML, gridHTML, registerList } from './cards.js?v=75';
 import { favoritesList, historyList } from './player.js?v=67';
 import { toast } from './ui.js?v=64';
 import { bylineHTML, commentHTML, emitMeta, fill, head, loadGrid, mount, pageHeroHTML, pagerHTML, sectionBlock, statChip } from './views-core.js?v=112';
@@ -664,6 +664,8 @@ function mqCasbahHTML() {
     '</div>' +
     '<div class="mq-hero__band" aria-hidden="true"></div>' +
     '</section>' +
+    /* Bandeau « À venir » : même carte que l'accueil classique, juste après le héros. */
+    '<section class="section mq-section"><div class="page stack"><div id="home-upcoming"><div class="skeleton skeleton-panel"></div></div></div></section>' +
     mqSection('mq-cas-top', 'mq_listen_now', 'mq_listen_now_lead', '#/top', 'mq_catalog', 'mq-cards') +
     mqSection('mq-cas-artistes', 'sec_artistes', null, '#/artistes', 'mq_catalog', 'mq-grid mq-grid--4') +
     mqSection('mq-cas-emissions', 'nav_emissions', null, '#/emissions', 'mq_catalog', 'mq-grid mq-grid--4') +
@@ -714,6 +716,9 @@ function mqBlancheHTML() {
     '<a class="mq2-hero__card" href="#/onair"><img src="' + mqHeroImg(160, 'alger-hero') + '" alt="" width="46" height="46" loading="lazy" decoding="async">' +
     '<span><b data-i18n="mq_algiers"></b><small data-i18n="mq_algiers_sub"></small></span></a>' +
     '</div></section>' +
+
+    /* Bandeau « À venir » : même carte que l'accueil classique, juste après le héros. */
+    '<section class="section mq-section mq2-more"><div class="stack"><div id="home-upcoming"><div class="skeleton skeleton-panel"></div></div></div></section>' +
 
     '<section class="section mq-section mq2-featured"><div class="stack">' +
     '<div class="mq-head"><div><h2 class="mq-section__title" data-i18n="mq_artists_honor"></h2>' +
@@ -897,7 +902,7 @@ async function renderMaquetteHome(container, theme) {
     if (home[key] == null) throw new Error('bloc accueil absent : ' + key);
     return home[key];
   };
-  const jobs = [loadMqStatsOrFetch(home ? home.stats : undefined)];
+  const jobs = [loadMqStatsOrFetch(home ? home.stats : undefined), loadUpcoming()];
   if (isCasbah) {
     jobs.push(
       loadGrid('mq-cas-top', () => api.topEcoutes(5), 'chanson', 5),
@@ -920,6 +925,196 @@ async function renderMaquetteHome(container, theme) {
     );
   }
   await Promise.all(jobs);
+}
+
+/* Bandeau « À venir » de l'accueil Vertige (et thèmes classiques), placé
+   sous « Dernier commentaire ». La prochaine info datée de infos-barre.json
+   (concert, anniversaire…) devient un cadre arrondi ombré avec deux actions.
+   Le contenu reste trilingue : même source que la barre d'infos, mais
+   seulement les dates après aujourd'hui (pas de doublon avec la barre,
+   qui affiche les infos du jour).
+   Si le fichier est absent ou sans date à venir, le bandeau est masqué. */
+function upcomingLang() {
+  const l = (getLang() || 'fr').slice(0, 2).toLowerCase();
+  return l === 'ar' || l === 'en' ? l : 'fr';
+}
+
+/* Image d'une info (champ « image » du fichier) : URL complète telle quelle,
+   chemin du site (« assets/… », « media/… ») tel quel, sinon via mediaUrl(). */
+function upcomingImgUrl(p) {
+  const s = typeof p === 'string' ? p.trim() : '';
+  if (!s) return '';
+  if (/^(https?:|data:)/i.test(s)) return s;
+  if (/^(assets|media|music|img_qacidates)\//i.test(s)) return s;
+  return mediaUrl(s);
+}
+
+async function loadUpcoming() {
+  const box = document.getElementById('home-upcoming');
+  if (!box) return;
+  const sec = box.closest('.section');
+  try {
+    const res = await fetch('infos-barre.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('infos');
+    const data = await res.json();
+    const parDate = (data && data.parDate) || {};
+    const lang = upcomingLang();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    /* Dates strictement à venir (après aujourd'hui) : l'info du jour est
+       déjà dans la barre d'infos, on ne l'affiche pas deux fois. */
+    const dates = Object.keys(parDate)
+      .filter((d) => {
+        const t = new Date(d + 'T00:00:00');
+        return !isNaN(t.getTime()) && t > today && Array.isArray(parDate[d]) && parDate[d].length;
+      })
+      .sort();
+    if (!dates.length) { if (sec) sec.hidden = true; return; }
+    /* Toujours la date la plus proche. Dans cette date : une info « 🎶 »
+       (concert, soirée) d'abord, sinon une info qui a une image, sinon la
+       première. La photo n'est affichée que si l'info choisie en a une. */
+    const dateKey = dates[0];
+    const entries = parDate[dateKey];
+    const label = (e) => (typeof e === 'string' ? e : e ? e[lang] || e.fr || e.en || e.ar || '' : '');
+    const pick =
+      entries.find((e) => String(label(e)).includes('🎶')) ||
+      entries.find((e) => e && typeof e === 'object' && upcomingImgUrl(e.image)) ||
+      entries[0];
+    const texte = label(pick);
+    const when = new Date(dateKey + 'T12:00:00');
+    let dateLabel = dateKey;
+    try {
+      dateLabel = new Intl.DateTimeFormat(lang === 'ar' ? 'ar' : lang === 'en' ? 'en-GB' : 'fr-FR', {
+        day: 'numeric', month: 'long', year: 'numeric',
+      }).format(when);
+    } catch { /* date brute si Intl indisponible */ }
+    const picUrl = pick && typeof pick === 'object' ? upcomingImgUrl(pick.image) : '';
+    const thumbs = ['news_hero/alger-640.webp', 'news_hero/artistes-640.webp', 'news_hero/bouqalla-640.webp'];
+    const thumbsHTML =
+      '<div class="rc-upcoming__thumbs" data-role="thumbs">' +
+      thumbs.map((t) => '<img src="' + esc(mediaUrl(t)) + '" alt="" width="84" height="84" loading="lazy" decoding="async">').join('') +
+      '</div>';
+    box.innerHTML =
+      '<article class="rc-upcoming">' +
+      '<div class="rc-upcoming__copy">' +
+      '<span class="rc-upcoming__badge" data-i18n="upcoming_badge"></span>' +
+      '<h2 class="rc-upcoming__title" dir="auto">' + esc(texte) + '</h2>' +
+      '<p class="rc-upcoming__date">' + icon('calendar', 'ic--sm') +
+      '<time datetime="' + esc(dateKey) + '">' + esc(dateLabel) + '</time></p>' +
+      '<div class="hero__actions">' +
+      '<button type="button" class="btn btn--primary" data-action="play-radio" data-hero-live data-img="' +
+      esc(CONFIG.liveImage) + '">' + icon('play', 'ic--sm') +
+      '<span data-i18n="vr_listen_live"></span></button>' +
+      '<a class="btn btn--ghost" href="#/infos">' + icon('info', 'ic--sm') +
+      '<span data-i18n="upcoming_all"></span></a>' +
+      '</div></div>' +
+      (picUrl
+        ? '<div class="rc-upcoming__thumbs rc-upcoming__thumbs--single" aria-hidden="true" data-role="pic">' +
+          '<img class="rc-upcoming__pic" src="' + esc(picUrl) + '" alt="" width="272" height="160" loading="lazy" decoding="async">' +
+          '</div>'
+        : thumbsHTML) +
+      '</article>';
+    applyI18n(box);
+    /* Image introuvable (fichier absent ou refusé) : retour aux 3 vignettes. */
+    if (picUrl) {
+      const img = box.querySelector('.rc-upcoming__pic');
+      if (img) {
+        img.addEventListener('error', () => {
+          const holder = box.querySelector('[data-role="pic"]');
+          if (holder) holder.outerHTML = thumbsHTML;
+        });
+      }
+    }
+  } catch {
+    if (sec) sec.hidden = true;
+  }
+}
+
+const INFO_DATE_LOCALES = { ar: 'ar', en: 'en-GB', fr: 'fr-FR' };
+
+function infoDateLabel(key, lang) {
+  try {
+    return new Intl.DateTimeFormat(INFO_DATE_LOCALES[lang] || 'fr-FR', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+    }).format(new Date(key + 'T12:00:00'));
+  } catch {
+    return key;
+  }
+}
+
+/* Page « Infos » (/infos) : toutes les infos datées de infos-barre.json,
+   l'une à la suite de l'autre avec leur date. Les dates à venir
+   (aujourd'hui compris) viennent d'abord, de la plus proche à la plus
+   lointaine ; les dates passées suivent, de la plus récente à la plus
+   ancienne. Chaque info garde sa photo (champ « image ») si elle en a une. */
+export async function renderInfos(container) {
+  mount(
+    container,
+    '<section class="section"><div class="page stack">' +
+      pageHeroHTML({ titleKey: 'nav_infos', img: 'news_hero/radiochaabi_accueil.webp', leadKey: 'infos_lead' }) +
+      '<div id="infos-list" class="rc-infos">' + skeletonHTML(3) + '</div>' +
+      '</div></section>'
+  );
+  const box = document.getElementById('infos-list');
+  if (!box) return;
+  try {
+    const res = await fetch('infos-barre.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('infos');
+    const data = await res.json();
+    const parDate = (data && data.parDate) || {};
+    const lang = upcomingLang();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const label = (e) => (typeof e === 'string' ? e : e ? e[lang] || e.fr || e.en || e.ar || '' : '');
+    const dayOf = (d) => new Date(d + 'T00:00:00');
+    const keys = Object.keys(parDate).filter(
+      (d) => !isNaN(dayOf(d).getTime()) && Array.isArray(parDate[d]) && parDate[d].length
+    );
+    const upcoming = keys.filter((d) => dayOf(d) >= today).sort();
+    const past = keys.filter((d) => dayOf(d) < today).sort().reverse();
+    const days = upcoming.concat(past);
+    if (!days.length) {
+      box.innerHTML = emptyHTML(t('infos_empty'));
+      return;
+    }
+    box.innerHTML = days
+      .map((key) => {
+        const isUpcoming = dayOf(key) >= today;
+        const items = parDate[key]
+          .map((e) => {
+            const texte = label(e);
+            if (!texte) return '';
+            const pic = e && typeof e === 'object' ? upcomingImgUrl(e.image) : '';
+            return (
+              '<li class="rc-infos__item">' +
+              (pic
+                ? '<img class="rc-infos__pic" src="' + esc(pic) +
+                  '" alt="" width="160" height="100" loading="lazy" decoding="async">'
+                : '') +
+              '<p class="rc-infos__text" dir="auto">' + esc(texte) + '</p></li>'
+            );
+          })
+          .join('');
+        if (!items) return '';
+        return (
+          '<article class="rc-infos__day' + (isUpcoming ? ' is-upcoming' : '') + '">' +
+          '<h2 class="rc-infos__date">' + icon('calendar', 'ic--sm') +
+          '<time datetime="' + esc(key) + '">' + esc(infoDateLabel(key, lang)) + '</time>' +
+          (isUpcoming ? '<span class="rc-infos__badge" data-i18n="upcoming_badge"></span>' : '') +
+          '</h2>' +
+          '<ul class="rc-infos__items">' + items + '</ul>' +
+          '</article>'
+        );
+      })
+      .join('');
+    applyI18n(box);
+    /* Photo introuvable : on retire l'image, le texte reste. */
+    box.querySelectorAll('.rc-infos__pic').forEach((img) => {
+      img.addEventListener('error', () => img.remove());
+    });
+  } catch {
+    box.innerHTML = emptyHTML(t('error'));
+  }
 }
 
 export async function renderHome(container) {
@@ -965,6 +1160,8 @@ export async function renderHome(container) {
       '<div id="home-glossary"><div class="skeleton skeleton-panel"></div></div>' +
       '</div>' +
       '</div></div></section>' +
+      /* Bandeau « À venir » : sous « Dernier commentaire » (cadre arrondi ombré). */
+      '<section class="section"><div class="page"><div id="home-upcoming"><div class="skeleton skeleton-panel"></div></div></div></section>' +
       '</div>' +
       vrAsideHTML() +
       '</div>'
@@ -1003,6 +1200,7 @@ export async function renderHome(container) {
     loadCommentPanel(home ? home.commentaires : undefined),
     loadBouqallaPanel(home ? home.bouqalla_jour : undefined),
     loadGlossairePanel(),
+    loadUpcoming(),
   ]);
 }
 
@@ -1696,4 +1894,4 @@ export async function renderContacts(container) {
 /** Étoiles cliquables : la note est enregistrée côté API (module emissions). */
 
 /* Page /recherche : moteur et rendu partagés avec la fenêtre de recherche. */
-export { renderRecherche } from './search.js?v=73';
+export { renderRecherche } from './search.js?v=74';

@@ -2,7 +2,7 @@
 
 import { CONFIG, field, esc, humanDate, mediaUrl, store, getLang, slugify } from './config.js?v=64';
 import { thumbPath } from './thumbs.js?v=3';
-import { t, applyI18n } from './i18n.js?v=87';
+import { t, applyI18n } from './i18n.js?v=90';
 import { api, asList, pagination, fireAndForget } from './api.js?v=54';
 import {
   gridHTML,
@@ -17,7 +17,7 @@ import {
   countersHTML,
   guestHref,
   registerList,
-} from './cards.js?v=74';
+} from './cards.js?v=75';
 import { favoritesList, historyList } from './player.js?v=67';
 import { toast } from './ui.js?v=64';
 import { bioHTML, bylineHTML, commentHTML, emitMeta, fill, head, isArabic, isRepertoire, lines, loadGrid, mount, pageHeroHTML, pickBio, pickLang, qacNavHTML, renderBrowse, sectionBlock, statChip } from './views-core.js?v=112';

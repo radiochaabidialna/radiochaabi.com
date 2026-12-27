@@ -20,8 +20,14 @@
   white-space: nowrap;
   box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.28);
 }
-/* Le bas du pied de page réserve la hauteur de la barre fixe pour que la
-   dernière ligne du site ne soit jamais cachée derrière elle. */
+/* Boutons flottants : la pile se pose AU-DESSUS de la barre d'infos (sans
+   cette règle, elle chevauchait la barre de quelques pixels dans les thèmes
+   Sombre, Clair et iOS). Le thème Vertige ajoute la barre des dédicaces. */
+.fab-stack {
+  bottom: calc(var(--player-h, 0px) + var(--bn-h, 0px) + var(--rc-info-h, 46px) + var(--sp-4));
+}
+/* Le bas du pied de page réserve la hauteur de la barre fixe pour que
+   la dernière ligne du site ne soit jamais cachée derrière elle. */
 .site-footer {
   padding-block-end: calc(var(--sp-5) + var(--bn-h, 0px) + var(--player-h, 0px) + var(--rc-info-h, 46px));
 }
