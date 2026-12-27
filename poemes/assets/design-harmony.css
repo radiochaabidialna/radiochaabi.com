@@ -1,0 +1,232 @@
+html { scroll-behavior: smooth; }
+
+/* Design harmony v=20261009design — largeurs, marges, anti-debordement */
+html { overflow-x: hidden; max-width: 100%; box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+body { overflow-x: hidden; max-width: 100%; margin: 0; }
+
+:root {
+  --max: 1100px;
+  --page-pad: clamp(0.85rem, 2.5vw, 1.5rem);
+  --section-gap: clamp(1.25rem, 3vw, 2rem);
+  --card-radius: 14px;
+  --card-gap: clamp(0.65rem, 1.5vw, 1rem);
+}
+
+.wrap, .page, .main, .container, .view-block, .catalog-page,
+.spa-main, .qac-page, .section-inner {
+  width: min(100% - 1.5rem, var(--max));
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.header__row {
+  width: min(100% - 1.5rem, var(--max));
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.nav-desktop {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.45rem;
+}
+.nav-desktop a {
+  white-space: nowrap;
+  font-size: clamp(0.72rem, 1.5vw, 0.88rem);
+  padding: 0.3rem 0.45rem;
+}
+.header__tools { flex-shrink: 0; margin-left: auto; }
+
+.grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--card-gap);
+  width: 100%;
+  max-width: 100%;
+}
+@media (min-width: 640px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.card {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--line, rgba(15,23,42,0.1));
+  display: flex;
+  flex-direction: column;
+}
+.card__media { position: relative; aspect-ratio: 1; overflow: hidden; background: #e8eef2; }
+.card__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card__title {
+  font-size: clamp(0.78rem, 1.6vw, 0.92rem);
+  margin: 0.5rem 0.7rem 0.15rem;
+  line-height: 1.3;
+  word-break: break-word;
+}
+.card__sub {
+  font-size: clamp(0.68rem, 1.4vw, 0.78rem);
+  margin: 0 0.7rem 0.4rem;
+}
+
+.section, .page-section { margin-block: var(--section-gap); max-width: 100%; }
+.section__head, .frame__head {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem;
+}
+
+.rc-hero, .hero, .hero-panel, .hero-panel--photo, .qac-hero {
+  width: min(100% - 1.5rem, var(--max));
+  margin: 0.75rem auto 1.25rem;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+  max-width: 100%;
+}
+.rc-hero img, .hero img, .qac-hero img, .hero-panel img {
+  width: 100%; height: auto; max-height: 280px;
+  object-fit: cover; object-position: center; display: block;
+}
+
+.player-dock, .livebar { max-width: 100%; }
+.player-dock .wrap, .livebar .wrap {
+  width: min(100% - 1rem, var(--max));
+  margin-inline: auto;
+}
+.footer { max-width: 100%; overflow-x: hidden; }
+.footer .wrap, .footer__inner {
+  width: min(100% - 1.5rem, var(--max));
+  margin-inline: auto;
+}
+
+form.card, .form-block, .form-panel {
+  width: min(100%, 36rem);
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 1.1rem 1.15rem;
+}
+
+/* Poemes / qacidates */
+.spa-main, .qac-main, main.page, .catalog-page, .view-block {
+  width: min(100% - 1.75rem, 1080px) !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.filters {
+  width: 100%; max-width: 100%;
+  margin: 0.75rem 0 1rem;
+  padding: 0.65rem 0.85rem !important;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+.filters__row {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem;
+  align-items: center; max-width: 100%;
+}
+.filters__row--selects {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+  gap: 0.45rem; width: 100%;
+}
+.filters select, .filters input[type="search"], .filters input[type="text"] {
+  height: 2rem !important; min-height: 2rem !important;
+  font-size: 0.84rem; width: 100%; max-width: 100%;
+}
+
+.cards, .card-grid, .qac-grid, .list-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  width: 100%; max-width: 100%;
+}
+@media (min-width: 560px) {
+  .cards, .card-grid, .qac-grid, .list-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .cards, .card-grid, .qac-grid, .list-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card--row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.55rem 0.7rem;
+}
+.card--row .card__media, .card--row .thumb {
+  width: 72px; height: 72px; border-radius: 10px; overflow: hidden;
+}
+.card--row .card__media img, .card--row .thumb img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+.toc-sticky, .reader-toc, .sommaire-chants {
+  width: min(100% - 1.5rem, 1080px);
+  margin-inline: auto;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.leaf, .poem-leaf, .bilingual-leaf {
+  width: min(100% - 1.5rem, 960px);
+  margin-inline: auto;
+  max-width: 100%;
+  padding: 0.5rem 0 2rem;
+}
+
+@media (max-width: 640px) {
+  :root { --page-pad: 0.75rem; }
+  .nav-desktop { display: none; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+  .header__row { width: calc(100% - 1rem); }
+  .rc-hero img, .hero img, .qac-hero img { max-height: 180px; }
+}
+
+img, video, iframe, svg { max-width: 100%; height: auto; }
+table { max-width: 100%; display: block; overflow-x: auto; }
+
+/* Fix scroll page qacidate — ne pas verrouiller le bas */
+html, body {
+  overflow-x: hidden;
+  overflow-y: auto !important;
+  height: auto !important;
+  min-height: 100%;
+  max-width: 100%;
+}
+.poem-toc {
+  position: sticky;
+  /* ne pas prendre toute la hauteur */
+  max-height: none;
+}
+.poem-toc__list {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* espace bas pour voir footer / derniers vers */
+.chant:last-of-type,
+.poem-leaf,
+.leaf,
+.noms-cites {
+  scroll-margin-bottom: 6rem;
+}
+main, .page, .spa-main, .view {
+  overflow: visible !important;
+  min-height: 0;
+  padding-bottom: 4rem;
+}

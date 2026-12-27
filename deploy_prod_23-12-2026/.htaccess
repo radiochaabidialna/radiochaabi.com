@@ -1,0 +1,173 @@
+# =========================================================
+# Radio Chaabi v2 — en-têtes de production
+# La CSP est aussi posée en <meta> dans index.html (défense en
+# profondeur). Ici elle est envoyée en vrai en-tête HTTP, ce qui
+# permet d'ajouter frame-ancestors (impossible en <meta>).
+# =========================================================
+
+# =========================================================
+# URLs PROPRES (SPA) : /chansons, /artistes/12, /qacidates/zerqa…
+# Les fichiers et dossiers réels (assets, api, admin, sitemap.xml…) sont
+# servis tels quels ; toute autre URL rend la coquille index.html, que le
+# routeur (assets/js/router.js) interprète. Les anciens liens « #/… »
+# continuent de fonctionner (le routeur les réécrit en URL propre).
+# =========================================================
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # ── UNIQUENESS DE L'ENTRÉE : /index.html et /index.php → 301 vers la ──
+  # racine du site. Sans ça, « / », « /index.html » et « /index.php » sont
+  # trois pages identiques accessibles → Google en choisit une au hasard et
+  # déclasse les autres (« Autre page avec balise canonique correcte »).
+  # %1 reprend le préfixe du dossier (utile en local WAMP, vide en prod).
+  # ⚠️ %{THE_REQUEST} (ligne brute « GET /… HTTP/1.1 »), JAMAIS réécrite : avec
+  # %{REQUEST_URI}, cette règle capturait aussi la réécriture INTERNE « ^ →
+  # index.php » de la SPA et renvoyait chaque route en 301 vers la racine.
+  RewriteCond %{THE_REQUEST} \s(/\S*/)?index\.(?:html|php)(?:\?\S*)?\s [NC]
+  RewriteRule index\.(html|php)$ %1 [R=301,L]
+  # ── ANCIENNES URLs « /page.html » (404 signalées par Search Console) ──
+  # Un fichier .html qui n'existe PAS sur le disque est une ancienne URL de
+  # route : on la renvoie EN DUR (301) vers l'URL propre sans extension, ce
+  # qui transfère les signaux et évite qu'index.php ne serve une canonical
+  # « /page.html » dupliquée. Les vrais fichiers (onair.html, histoire.html,
+  # offline.html…) passent avant par le test « fichier réel » plus bas.
+  # %1 reprend l'URI complet sans l'extension — le préfixe local (sous-dossier
+  # WAMP) est donc conservé tel quel, y compris pour les routes à slash.
+  RewriteCond %{REQUEST_URI} ^(.+)\.html$ [NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule \.html$ %1 [R=301,L,NC]
+  # Sitemap DYNAMIQUE (les ~300 fiches de la base) servi à l'URL sitemap.xml
+  # (posé AVANT le test « fichier réel » : le sitemap.xml statique 10 URLs
+  #  est retiré ; sitemap.php ne doit jamais être atteint en direct).  
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  # FLUX PODCAST (RSS 2.0 + iTunes) : /feed.xml → podcast-feed.php. Apple
+  # Podcasts / Spotify / Amazon lisent cette URL pour l'enregistrement de
+  # l'émission — seule voie vers l'affichage « podcast » dans Google depuis
+  # la fermeture de Google Podcasts (01/2025).
+  RewriteRule ^feed\.xml$ podcast-feed.php [L]
+  # ── WEBP TRANSPARENT (gain PSI « affichage des images ») ──
+  # Si le navigateur accepte le WebP ET qu'un dérivé .webp existe à côté
+  # du fichier demandé (même nom de base), on sert le .webp de /music/images/.
+  # Sinon l'original PNG/JPEG reste servi : aucune image ne disparaît.
+  # Doit être posé AVANT le test « fichier réel » ci-dessous.
+  <IfModule mod_mime.c>
+    AddType image/webp .webp
+  </IfModule>
+  RewriteCond %{REQUEST_URI} /music/images/ [NC]
+  RewriteCond %{HTTP_ACCEPT} image/webp [NC]
+  RewriteCond %{REQUEST_FILENAME} (.+)\.(png|jpe?g)$ [NC]
+  RewriteCond %1.webp -f
+  RewriteRule (.+)\.(png|jpe?g)$ $1.webp [NC,L]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  # Un média (audio/image) qui n'existe PAS sur le disque ne doit pas
+  # retomber dans la coquille SPA : le lecteur <audio> recevait du HTML
+  # et échouait SILENCIEUSEMENT (aucun toast, aucun 404 dans le réseau).
+  # On force une vraie 404 en contournant la réécriture.
+  # « /music/ » et « /media/ » sont matchés où qu'ils soient dans l'URI
+  # (prod = racine du domaine, local WAMP = sous-dossier) et le média
+  # inexistant sur le disque → 404 réelle.
+  RewriteCond %{REQUEST_URI} /(music|media)/ [NC]
+  RewriteCond %{REQUEST_URI} \.(mp3|m4a|ogg|wav|flac|aac|jpe?g|png|webp|gif)$ [NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ - [R=404,L]
+  # Coquille SERIE par index.php (front controller) : il lit index.html et y
+  # injecte la canonical auto-référente de la route + des liens crawlables
+  # sans JS. index.html reste la source unique de la coquille.
+  RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # HSTS interdit en HTTP (RFC 6797) : on retire l'en-tête global ajouté par
+  # httpd-ssl.conf de WAMP tant que la requête n'est pas en HTTPS.
+  <If "%{HTTPS} != 'on'">
+    Header always unset Strict-Transport-Security
+  </If>
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; media-src 'self'; script-src 'self' 'sha256-VSGPJ3gbZwNB8DjdYBGRJkgdVuvQ+WaO8pGL32FfeFw=' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; frame-ancestors 'self'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # Le HTML se revalide toujours (une route = un titre, mais le shell reste léger)
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
+  # CSS / JS : AUCUNE empreinte de version dans les URL (projet édité à la
+  # main, sans étape de build). Les mettre en cache 7 jours ferait servir un
+  # ancien fichier après chaque déploiement → on force la revalidation
+  # (ETag / Last-Modified → 304, quasi gratuit) pour que les mises à jour
+  # soient visibles immédiatement.
+  ExpiresByType text/css "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 0 seconds"
+  # Images : noms uniques à l'upload, on peut cacher plus longtemps.
+  ExpiresByType image/svg+xml "access plus 0 seconds"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  # Polices : fichiers immuables (aucune mise à jour sans nouveau nom),
+  # un an + immutable → le navigateur ne re-valide JAMAIS.
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/ttf "access plus 1 year"
+  ExpiresByType font/otf "access plus 1 year"
+  ExpiresByType application/font-woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_setenvif.c>
+  # Un asset dont l'URL porte « ?v= » est versionné : changer de version change
+  # l'URL, donc on peut le garder 1 an sans jamais le re-valider.
+  SetEnvIf Query_String "(^|&)v=" versioned
+</IfModule>
+
+<IfModule mod_headers.c>
+  # complément « immutable » pour les polices (niveau header, pas seulement Expires)
+  <FilesMatch "\.(woff2?|ttf|otf)$">
+    Header always set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # CSS/JS versionnés (?v=NN dans l'URL) → 1 an + immutable. Les fichiers SANS
+  # ?v= gardent la revalidation forcée (Expires 0s) pour rester fraîchement
+  # édités à la main. C'est ce bloc qui supprime le point « durées de mise en
+  # cache efficaces » de PageSpeed sur ~461 Ko d'assets.
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable" env=versioned
+  </FilesMatch>
+  # onair.html : page autonome, on interdit tout cache afin qu'une ancienne
+  # feuille (migration CSS) ne puisse pas être rejouée par le navigateur.
+  <FilesMatch "^onair\.html$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
+
+# Aucune liste de fichiers
+Options -Indexes
+
+# Dumps SQL, archives et notes jamais lisibles en ligne (le dump d'import a
+# été posé par le zip ; robots.txt l'indique déjà, ici c'est un refus Apache
+# dur). Les archives (.rar/.zip/7z…) sont aussi bloquées par précaution.
+<FilesMatch "\.(sql|bak|md|ini|log|rar|zip|7z|tar|gz)$">
+  Require all denied
+</FilesMatch>
+
+# Fichiers de secrets : ne doivent jamais être dans le dossier public.
+# Ils vivent au-dessus (wc-secrets.php) ; refus dur s'ils sont posés ici.
+<FilesMatch "^(wc-secrets\.php|.*\.local\.php)$">
+  Require all denied
+</FilesMatch>
+
+# Interdire l'accès aux sources non publiques de ce dossier
+<FilesMatch "^\.(htaccess|htpasswd)$">
+  Require all denied
+</FilesMatch>
+
+# robots.txt reste lisible malgré la règle « .txt » posée à la racine.
+<Files "robots.txt">
+  Require all granted
+</Files>

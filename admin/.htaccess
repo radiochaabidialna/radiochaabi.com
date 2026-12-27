@@ -1,0 +1,30 @@
+# =========================================================
+# Radio Chaabi v2 — ADMIN
+# Le site public impose une CSP stricte (hash des scripts, aucune ressource
+# externe). L'admin utilise encore des gestionnaires inline (onclick/onchange)
+# et des styles inline : 'unsafe-inline' reste nécessaire ici, mais toutes les
+# ressources externes ont été supprimées (Tailwind figé en local) et
+# 'unsafe-eval' n'est plus autorisé. CSP dédiée, plus permissive que le public.
+# =========================================================
+
+<IfModule mod_headers.c>
+  Header always unset Content-Security-Policy
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: blob:; media-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'"
+
+  Header always set X-Robots-Tag "noindex, nofollow"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "no-referrer"
+</IfModule>
+
+# HTTPS + pas d'indexation
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} !^localhost [NC]
+  RewriteCond %{HTTP_HOST} !^127\.0\.0\.1$
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+Options -Indexes

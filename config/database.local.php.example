@@ -1,0 +1,13 @@
+<?php
+/**
+ * Copier vers database.local.php et adapter.
+ * LOCAL (WAMP) : webchaab_chaabi_music_trilingue_s / root
+ * PROD         : webchaab_chaabi_music_trilingue
+ */
+return [
+    'host' => 'localhost',
+    'name' => 'webchaab_chaabi_music_trilingue_s',
+    'user' => 'root',
+    'pass' => 'root',
+    'charset' => 'utf8mb4',
+];

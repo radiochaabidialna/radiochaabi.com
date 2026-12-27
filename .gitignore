@@ -1,0 +1,35 @@
+# Radio Chaabi — fichiers exclus du dépôt Git
+
+# Secrets et identifiants
+wc-secrets.php
+.env
+.env.*
+.htpasswd
+
+# Dumps SQL, archives, sauvegardes, journaux
+*.sql
+*.rar
+*.zip
+*.7z
+*.tar
+*.gz
+*.bak
+*.log
+
+# Caches et fichiers temporaires
+cache_rc/
+.cache/
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Médias lourds et captures (servis en ligne, pas versionnés)
+media/
+music/
+captures/
+Capture d’écran*.png
+Capture d'écran*.png
+
+# Dossiers de travail des outils (hors site)
+.cloud-attachments/
+.freebuff/

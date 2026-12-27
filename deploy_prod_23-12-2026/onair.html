@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-theme="vertige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Racine d'URL posée AVANT toute ressource relative : le shell peut être
+       servi à la racine du domaine comme dans un sous-dossier, à n'importe
+       quelle profondeur de route (« /artistes/12 »…). Script inline autorisé
+       par l'empreinte sha256 présente dans la CSP. -->
+  <script>(function(){var R=["onair","recherche","chansons","top","artistes","invites","emissions","interviews","qacidates","bouqalla","dedicaces","ma-radio","commentaires","contacts"];var s=location.pathname.split("/").filter(Boolean);var i=s.findIndex(function(x){return R.indexOf(x)>-1;});var b=i>0?"/"+s.slice(0,i).join("/")+"/":(i===0?"/":location.pathname.replace(/[^/]*$/,""));var e=document.createElement("base");e.setAttribute("href",b);document.head.insertBefore(e,document.head.firstChild);})();</script>
+  <title>À l'antenne — Radio Chaabi</title>
+  <meta name="description" content="Ce qui est écouté en ce moment sur Radio Chaabi : émissions, chansons, interviews et qacidates en direct.">
+  <meta name="keywords" content="chaabi, chaâbi, musique algérienne, radio chaabi, El Anka, Guerouabi, qacidates, bouqalla, émissions chaabi, Alger">
+  <meta name="author" content="Radio Chaabi">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="googlebot" content="index, follow">
+  <meta name="theme-color" content="#1e3a5f">
+  <meta name="color-scheme" content="dark light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Radio Chaabi">
+
+  <!-- CSP stricte : la v2 ne charge aucune ressource externe. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; media-src 'self'; script-src 'self' 'sha256-VSGPJ3gbZwNB8DjdYBGRJkgdVuvQ+WaO8pGL32FfeFw=' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; form-action 'self'">
+
+  <!-- ── SEO : canonical, Open Graph, Twitter ──
+       Ces valeurs sont réécrites par seo.js à chaque route et à chaque
+       changement de langue. En amont du JS, index.php injecte une
+       canonical AUTO-RÉFÉRENTE pour la route servie (évite que toute
+       route paraisse être un doublon de l'accueil avant rendu).
+       HREFLANG RETIRÉS (audit 25/10/2026) : fr/ar/en pointaient tous vers
+       la MÊME URL (la langue vit en localStorage, pas dans l'URL). Google
+       ignore ce groupe et préfère des signaux propres ; les réintroduire
+       seulement si chaque langue obtient une URL distincte (/ar/… ?lang=…). -->
+  <link rel="canonical" href="https://www.radiochaabi.com/onair">
+  <link rel="sitemap" type="application/xml" title="Sitemap" data-i18n-title="sitemap_title" href="https://www.radiochaabi.com/sitemap.xml">
+  <!-- Flux podcast RSS (généré par podcast-feed.php) : découvert automatic
+         par les agrégateurs qui crawlent la page ; porte d'entrée Apple
+         Podcasts / Spotify (l'affichage « podcast » de Google passe par eux
+         depuis la fermeture de Google Podcasts en janvier 2025). -->
+  <link rel="alternate" type="application/rss+xml" title="Radio Chaabi — Émissions (podcast RSS)" data-i18n-title="feed_title" href="feed.xml">
+
+  <meta property="og:site_name" content="Radio Chaabi">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="ar_DZ">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="À l'antenne — Radio Chaabi">
+  <meta property="og:description" content="Ce qui est écouté en ce moment sur Radio Chaabi.">
+  <meta property="og:image" content="https://www.radiochaabi.com/media/og/og-default.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radio Chaabi — L'Âme du Chaabi Algérien">
+  <meta property="og:url" content="https://www.radiochaabi.com/onair">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="À l'antenne — Radio Chaabi">
+  <meta name="twitter:description" content="Ce qui est écouté en ce moment sur Radio Chaabi.">
+  <meta name="twitter:image" content="https://www.radiochaabi.com/media/og/og-default.jpg">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Icône dédicace à l'écran d'accueil iOS : 180x180 recadré du logo (66 Ko).
+     L'ancien pointage vers /music/images/chaabidialna.png (479 Ko) coûtais
+     479 Ko à chaque ajout sur l'écran d'accueil d'un iPhone. -->
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+
+  <!-- Données structurées : réécrites par seo.js selon la route. -->
+  <script type="application/ld+json" id="ld-page">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.radiochaabi.com/#website",
+        "url": "https://www.radiochaabi.com/",
+        "name": "Radio Chaabi",
+        "alternateName": ["Radio Chaabi Dialna", "راديو الشعبي"],
+        "inLanguage": ["fr", "ar", "en"]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.radiochaabi.com/#organization",
+        "name": "Radio Chaabi",
+        "url": "https://www.radiochaabi.com/",
+        "logo": { "@type": "ImageObject", "url": "https://www.radiochaabi.com/music/images/chaabidialna.webp" },
+        "sameAs": [
+          "https://x.com/chaabiradio",
+          "https://www.instagram.com/chaabiradio/",
+          "https://www.facebook.com/radiochaabidialna/",
+          "https://www.youtube.com/@mahfoud8027"
+        ]
+      },
+      {
+        "@type": "RadioStation",
+        "name": "Radio Chaabi",
+        "url": "https://www.radiochaabi.com/",
+        "image": "https://www.radiochaabi.com/music/images/chaabidialna.webp",
+        "genre": ["Chaabi", "Musique algérienne", "Musique traditionnelle"],
+        "inLanguage": ["fr", "ar", "en"]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Préchargements : modules importés par app.js. L'image hero (LCP) du
+       thème Vertige est préchargée par theme-boot.js, seulement si ce héros
+       peut s'afficher (pas sur Casbah ni Blanche). -->
+  <link rel="modulepreload" href="assets/js/config.js?v=64">
+  <link rel="modulepreload" href="assets/js/i18n.js?v=84">
+  <link rel="modulepreload" href="assets/js/api.js?v=54">
+  <link rel="modulepreload" href="assets/js/cards.js?v=74">
+  <link rel="modulepreload" href="assets/js/player.js?v=66">
+  <link rel="modulepreload" href="assets/js/router.js?v=101">
+  <link rel="modulepreload" href="assets/js/ui.js?v=64">
+
+  <!-- Bundle unique du premier rendu (tokens + base + layout + components +
+       player-skin + theme-vertige), généré par tools/build_css_bundle.php.
+       fonts-ar.css (Noto Naskh) et fonts-amiri.css sont chargés par i18n.js en arabe
+       seulement quand l'arabe est affiché. -->
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228a">
+  <link rel="stylesheet" href="assets/css/barre-infos.css?v=20261228a">
+
+  <!-- Amorçage du thème avant la première peinture (script classique, non module) -->
+  <script src="assets/js/theme-boot.js?v=20261228a"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-skip-to="#main" data-i18n="skip">Aller au contenu</a>
+
+  <!-- ═══════════ EN-TÊTE ═══════════ -->
+  <header class="site-header">
+    <div class="page site-header__inner">
+      <a class="brand" href="#/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg class="ic" viewBox="0 0 24 24"><use href="#ic-radio"></use></svg>
+        </span>
+        <span class="brand__name">Radio <b>Chaabi</b></span>
+        <span class="brand-mq brand-mq--casbah" aria-hidden="true"><span class="brand-mq__name" data-i18n="mq_brand_name">Radio Chaabi</span><small class="brand-mq__sub" data-i18n="mq_brand_sub">L'Âme du Chaabi</small></span>
+        <span class="brand-mq brand-mq--blanche" aria-hidden="true"><span class="brand-mq__name" data-i18n="mq_brand_sub">L'Âme du Chaabi</span><small class="brand-mq__sub" data-i18n="mq_brand_name">Radio Chaabi</small></span>
+      </a>
+
+      <nav class="nav" aria-label="Navigation principale" data-i18n-aria-label="nav_principal">
+        <a class="nav__link" href="#/" data-route-link data-i18n="nav_home">Accueil</a>
+        <a class="nav__link" href="#/onair" data-route-link data-i18n="nav_onair">À l'antenne</a>
+        <a class="nav__link" href="#/chansons" data-route-link data-i18n="nav_chansons">Chansons</a>
+        <a class="nav__link" href="#/artistes" data-route-link data-i18n="nav_artistes">Artistes</a>
+        <a class="nav__link" href="#/emissions" data-route-link data-i18n="nav_emissions">Émissions</a>
+        <a class="nav__link" href="#/interviews" data-route-link data-i18n="nav_interviews">Interviews</a>
+        <a class="nav__link" href="#/qacidates" data-route-link data-i18n="nav_qacidates">Qacidates</a>
+        <a class="nav__link" href="#/bouqalla" data-route-link data-i18n="nav_bouqalla">Bouqalla</a>
+        <a class="nav__link" href="#/ma-radio" data-route-link data-i18n="nav_myradio">Ma radio</a>
+        <details class="nav-more">
+          <summary class="nav__link" data-i18n="nav_more">Plus</summary>
+          <div class="nav-more__menu">
+            <a class="nav__link nav-more__mq" href="#/bouqalla" data-route-link data-i18n="nav_bouqalla">Bouqalla</a>
+            <a class="nav__link nav-more__mq" href="#/ma-radio" data-route-link data-i18n="nav_myradio">Ma radio</a>
+            <a class="nav__link" href="histoire.html" data-i18n="nav_histoire">Mémoire</a>
+            <a class="nav__link" href="#/dedicaces" data-route-link data-i18n="nav_dedicaces">Dédicaces</a>
+            <a class="nav__link" href="#/commentaires" data-route-link data-i18n="nav_commentaires">Commentaires</a>
+            <a class="nav__link" href="#/contacts" data-route-link data-i18n="nav_contacts">Contact</a>
+          </div>
+        </details>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="mq-live-btn" data-action="play-radio" data-hero-live data-img="music/images/Radio Chaabi Dialna.jpg"><span class="dot-live" aria-hidden="true"></span><span data-i18n="mq_en_direct">En direct</span></button>
+        <a class="btn btn--icon" href="#/recherche" data-route-link data-i18n-title="search" aria-label="Rechercher">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-search"></use></svg>
+        </a>
+        <details class="theme-menu">
+          <summary class="btn btn--icon" data-i18n-title="theme" aria-label="Thème">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sun"></use></svg>
+          </summary>
+          <div class="theme-menu__list" role="menu">
+            <button type="button" class="theme-menu__item" data-action="set-theme" data-theme="vertige" role="menuitem" data-i18n="theme_vertige">Vertige (classique)</button>
+            <button type="button" class="theme-menu__item" data-action="set-theme" data-theme="dark" role="menuitem" data-i18n="theme_dark">Sombre</button>
+            <button type="button" class="theme-menu__item" data-action="set-theme" data-theme="light" role="menuitem" data-i18n="theme_light">Clair</button>
+            <button type="button" class="theme-menu__item" data-action="set-theme" data-theme="ios" role="menuitem" data-i18n="theme_ios">iOS</button>
+            <button type="button" class="theme-menu__item" data-action="set-theme" data-theme="casbah" role="menuitem" data-i18n="theme_casbah">Casbah</button>
+            <button type="button" class="theme-menu__item" data-action="set-theme" data-theme="blanche" role="menuitem" data-i18n="theme_blanche">Alger la Blanche</button>
+          </div>
+        </details>
+        <details class="lang-menu">
+          <summary class="btn btn--icon" data-i18n-title="lang" aria-label="Langue">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-globe"></use></svg>
+          </summary>
+          <div class="lang-menu__list" role="menu">
+            <button type="button" class="lang-menu__item" data-action="set-lang" data-lang="fr" lang="fr" role="menuitem">Français</button>
+            <button type="button" class="lang-menu__item" data-action="set-lang" data-lang="ar" lang="ar" role="menuitem">العربية</button>
+            <button type="button" class="lang-menu__item" data-action="set-lang" data-lang="en" lang="en" role="menuitem">English</button>
+          </div>
+        </details>
+        <button type="button" class="btn btn--icon menu-toggle" data-action="toggle-menu" aria-controls="mobile-nav" aria-expanded="false" data-i18n-title="menu" aria-label="Menu">
+          <svg class="ic" viewBox="0 0 24 24"><use href="#ic-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Source UNIQUE de la navigation : ce conteneur vide est rempli par
+         app.js (buildMobileNav) à partir des liens de la nav desktop.
+         Fin de la double déclaration des 13 liens : toute future route n'est
+         déclarée QU'UNE FOIS, dans la nav desktop ci-dessus. -->
+    <nav class="mobile-nav page" id="mobile-nav" aria-label="Navigation mobile" data-i18n-aria-label="nav_mobile" hidden></nav>
+  </header>
+
+  <!-- ═══════════ BARRE « EN CE MOMENT » ═══════════ -->
+  <div class="live-bar">
+    <div class="page live-bar__inner">
+      <span class="live-bar__label">
+        <span class="dot-live" aria-hidden="true"></span>
+        <span data-i18n="live_now">En ce moment</span>
+      </span>
+      <span class="live-bar__track" id="live-track" data-i18n="loading">Chargement…</span>
+      <span class="live-bar__track muted" id="live-listeners" hidden></span>
+      <!-- Nombre de personnes qui écoutent les médias affichés SUR CETTE PAGE.
+           Source : table active_tracks (sessions uniques des 5 dernières
+           minutes) — jamais de donnée personnelle, uniquement un total. -->
+      <span class="page-listeners muted" id="page-listeners" hidden></span>
+    </div>
+  </div>
+
+  <!-- ═══════════ BANDEAU DÉDICACES (5 dernières, défilantes) ═══════════ -->
+  <div class="dedicace-bar" id="dedicaces-bar" hidden>
+    <div class="page dedicace-bar__inner">
+      <span class="dedicace-bar__label">
+        <svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-heart"></use></svg>
+        <span data-i18n="dedicace_ticker_title">Dédicaces</span>
+      </span>
+      <div class="dedicace-bar__viewport">
+        <div class="ticker" id="dedicaces-ticker" dir="ltr"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ CONTENU ═══════════ -->
+  <main id="main">
+    <!-- SQUELETTE DE DÉMARRAGE (anti-CLS / LCP). Sans lui, #view est vide dans
+         le HTML : le premier peint n'a qu'en-tête + barre live, puis home.js
+         injecte le hero et les listes d'un bloc de hauteur 0 → toute la page
+         saute vers le bas (PageSpeed CLS = 0,88, ≈ −40 pts). Le hero ci-dessous
+         est le EXACT rendu de heroHTML() (mêmes classes, mêmes textes FR) : il
+         est donc déjà en place au premier peint, la photo LCP commence à se
+         charger au parse, et le mount JS le remplace à l'identique → aucun
+         mouvement. Les sections sous le hero ne sont que des squelettes vides
+         (aucun texte) → sans incidence SEO. Tout est ré-écrit par la langue
+         active dès le boot (data-i18n). -->
+    <div id="view" class="view">
+      <section class="hero">
+        <div class="hero__media"><img class="hero__img" src="media/news_hero/alger-1280.webp" srcset="media/news_hero/alger-640.webp 640w, media/news_hero/alger-1280.webp 1280w, media/news_hero/alger.webp 1568w" sizes="100vw" alt="" width="1568" height="523" fetchpriority="high" decoding="async"></div>
+        <div class="hero__masters" aria-hidden="true">
+          <span class="hero__master hero__master--1"><img src="media/t/img_artistes/el%20hadj%20el%20anka_2.webp-320.webp" alt="" width="160" height="160" loading="eager" decoding="async"></span>
+          <span class="hero__master hero__master--2"><img src="media/t/img_artistes/el%20hachemi%20guerouabi.webp-320.webp" alt="" width="160" height="160" loading="eager" decoding="async"></span>
+          <span class="hero__master hero__master--3"><img src="media/t/img_artistes/Amar-Ezzahi.webp-320.webp" alt="" width="160" height="160" loading="eager" decoding="async"></span>
+        </div>
+        <div class="hero__inner page">
+          <div class="hero__plate">
+            <span class="chip chip--accent"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-radio"></use></svg><span data-i18n="hero_badge">Radio Chaabi · Patrimoine vivant</span></span>
+            <p class="hero__ar" dir="rtl" lang="ar">راديو الشعبي · التراث الحيّ</p>
+            <h1 class="hero__title" data-i18n="hero_title">L'Âme du Chaabi Algérien</h1>
+            <p class="hero__kicker" data-i18n="hero_desc">Chansons, émissions, interviews et qacidates du patrimoine chaâbi. Écoute en ligne.</p>
+            <div class="hero__actions">
+              <button type="button" class="btn btn--primary" data-action="play-radio" data-hero-live data-img="music/images/Radio Chaabi Dialna.jpg"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"></use></svg><span data-i18n="vr_listen_live">Écouter en direct</span></button>
+              <a class="btn btn--ghost" href="#/artistes"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-users"></use></svg><span data-i18n="hero_cta2">Voir les artistes</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Barre de stats : laissée VIDE pour coller à l'état initial de
+           renderHome (qui monte <div class="stats" data-role=stats></div> nu)
+           → swap FCP↔mount neutre. Les chiffres s'affichent ensuite (loadStats),
+           comme dans le rendu réel. -->
+      <div class="page"><div class="stats stats--bar" data-role="stats"></div><div id="home-visitor-stats" class="visits" hidden></div></div>
+
+      <!-- Deux sections d'aperçu en squelette (cartes vides, ratio 3/4 comme les
+           vraies) : elles poussent le pied de page sous le viewport au premier
+         peint, donc même si les vraies listes diffèrent un peu en hauteur, le
+         décalage reste sous la ligne de flottaison et n'est pas compté. -->
+      <section class="section"><div class="page stack">
+        <div class="section__head"><h2 class="section__title">&nbsp;</h2></div>
+        <div class="grid-auto" aria-hidden="true"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
+      </div></section>
+      <section class="section section--tint"><div class="page stack">
+        <div class="section__head"><h2 class="section__title">&nbsp;</h2></div>
+        <div class="grid-auto" aria-hidden="true"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
+      </div></section>
+    </div>
+  </main>
+
+  <!-- ═══════════ PIED DE PAGE ═══════════ -->
+  <footer class="site-footer">
+    <div class="page">
+      <div class="site-footer__main">
+        <div class="site-footer__brandcol">
+          <div class="site-footer__brand">
+            <span class="brand__mark" aria-hidden="true">
+              <svg class="ic" viewBox="0 0 24 24"><use href="#ic-radio"></use></svg>
+            </span>
+            <span>
+              <span class="brand__name">Radio <b>Chaabi</b></span>
+              <span class="brand__sub" data-i18n="brand_sub">Radio</span>
+            </span>
+          </div>
+          <p class="site-footer__about" data-i18n="footer_about_text">Radio Chaabi met en valeur le patrimoine musical chaâbi algérien : chansons, émissions, interviews et qacidates.</p>
+          <div class="site-footer__social">
+            <a class="site-footer__soc" href="https://www.facebook.com/radiochaabidialna/" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3-.04-1.3-.13-2.45-.13-2.4 0-4.05 1.47-4.05 4.17v2.36H7.5V13h2.7v8h3.3z"/></svg>
+            </a>
+            <a class="site-footer__soc" href="https://x.com/chaabiradio" target="_blank" rel="noopener" aria-label="X (Twitter)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24H16.2l-5.21-6.82-5.97 6.82H1.71l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
+            </a>
+            <a class="site-footer__soc" href="https://www.instagram.com/chaabiradio/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.74.07-1.08.05-1.67.23-2.06.38-.52.2-.89.44-1.28.83-.39.39-.63.76-.83 1.28-.15.39-.33.98-.38 2.06-.06 1.24-.07 1.59-.07 4.74s.01 3.5.07 4.74c.05 1.08.23 1.67.38 2.06.2.52.44.89.83 1.28.39.39.76.63 1.28.83.39.15.98.33 2.06.38 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c1.08-.05 1.67-.23 2.06-.38.52-.2.89-.44 1.28-.83.39-.39.63-.76.83-1.28.15-.39.33-.98.38-2.06.06-1.24.07-1.59.07-4.74s-.01-3.5-.07-4.74c-.05-1.08-.23-1.67-.38-2.06-.2-.52-.44-.89-.83-1.28a3.44 3.44 0 0 0-1.28-.83c-.39-.15-.98-.33-2.06-.38C15.5 4.01 15.15 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.08a3.18 3.18 0 1 0 0-6.36 3.18 3.18 0 0 0 0 6.36zm6.24-8.28a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg>
+            </a>
+            <a class="site-footer__soc" href="https://www.youtube.com/@mahfoud8027" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 12s0-3.85-.5-5.7a2.9 2.9 0 0 0-2.05-2.05C18.6 3.75 12 3.75 12 3.75s-6.6 0-8.45.5A2.9 2.9 0 0 0 1.5 6.3C1 8.15 1 12 1 12s0 3.85.5 5.7a2.9 2.9 0 0 0 2.05 2.05c1.85.5 8.45.5 8.45.5s6.6 0 8.45-.5a2.9 2.9 0 0 0 2.05-2.05C23 15.85 23 12 23 12zM9.75 15.6V8.4L15.9 12l-6.15 3.6z"/></svg>
+            </a>
+          </div>
+          <div class="site-footer__actions">
+            <a class="btn btn--primary btn--sm" href="#/contacts" data-route-link>
+              <svg class="ic ic--sm" aria-hidden="true"><use href="#ic-mail"></use></svg>
+              <span data-i18n="footer_write_us">Nous écrire</span>
+            </a>
+          </div>
+        </div>
+        <nav class="site-footer__cols" aria-label="Pied de page" data-i18n-aria-label="footer_region">
+          <div>
+            <h2 data-i18n="footer_discover">Découvrir</h2>
+            <ul>
+              <li><a href="#/artistes" data-route-link data-i18n="nav_artistes">Artistes</a></li>
+              <li><a href="#/chansons" data-route-link data-i18n="nav_chansons">Chansons</a></li>
+              <li><a href="#/emissions" data-route-link data-i18n="nav_emissions">Émissions</a></li>
+              <li><a href="#/interviews" data-route-link data-i18n="nav_interviews">Interviews</a></li>
+              <li><a href="histoire.html" data-i18n="nav_histoire">Mémoire</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 data-i18n="footer_qacidates">Qacidates</h2>
+            <ul>
+              <li><a href="#/qacidates" data-route-link data-i18n="qac_list">Catalogue</a></li>
+              <li><a href="#/qacidates/interpretes" data-route-link data-i18n="qac_interpretes">Interprètes</a></li>
+              <li><a href="#/qacidates/auteurs" data-route-link data-i18n="qac_auteurs">Auteurs</a></li>
+              <li><a href="#/qacidates/themes" data-route-link data-i18n="qac_themes">Thèmes</a></li>
+              <li><a href="#/qacidates/glossaire" data-route-link data-i18n="qac_glossaire">Glossaire</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 data-i18n="footer_radio">La radio</h2>
+            <ul>
+              <li><a href="#/onair" data-route-link data-i18n="nav_onair">À l'antenne</a></li>
+              <li><a href="#/bouqalla" data-route-link data-i18n="nav_bouqalla">Bouqalla</a></li>
+              <li><a href="#/dedicaces" data-route-link data-i18n="nav_dedicaces">Dédicaces</a></li>
+              <li><a href="#/ma-radio" data-route-link data-i18n="nav_myradio">Ma radio</a></li>
+              <li><a href="#/contacts" data-route-link data-i18n="nav_contacts">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="site-footer__legal">
+        <p class="site-footer__copy">© <span id="year">2026</span> <span data-i18n="footer_legal">Radio Chaabi — patrimoine musical algérien.</span></p>
+        <button type="button" class="site-footer__to-top" data-action="top">
+          <svg class="ic ic--sm" aria-hidden="true"><use href="#ic-arrow-up"></use></svg>
+          <span data-i18n="top">Haut de page</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════ BARRE D'INFOS (défilante, dynamique, sécurisée) ═══════════
+       En BAS DE PAGE (après le pied de page) dans tous les thèmes.
+       Alimentée par infos-barre.json à la racine du site, remplacé chaque
+       semaine. Code : assets/js/barre-infos.js — Style : assets/css/barre-infos.css -->
+  <div class="rc-info-bar" role="region" aria-label="Infos Radio Chaabi">
+    <div class="rc-info-bar__inner page">
+      <span class="rc-info-bar__label">
+        <svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-info"></use></svg>
+        <span class="rc-info-bar__label-text">Infos</span>
+      </span>
+      <div class="rc-info-bar__viewport">
+        <div class="rc-info-track" id="rc-info-track"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ LECTEUR — carte compacte ═══════════ -->
+  <section class="player" id="player" hidden aria-label="Lecteur" data-i18n-aria-label="player_region">
+    <div class="pcard">
+      <img class="pcard__cover" id="p-cover" alt="" src="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 64 64&#x27;%3E%3Crect width=&#x27;64&#x27; height=&#x27;64&#x27; fill=&#x27;%23161a24&#x27;/%3E%3C/svg%3E" width="64" height="64" loading="lazy" decoding="async">
+      <div class="pcard__body">
+        <div class="pcard__head">
+          <span class="pcard__brand"><span class="pcard__dot" aria-hidden="true"></span> Radio Chaabi</span>
+          <span class="pcard__head-actions">
+            <button type="button" class="pcard__more" data-action="player-close" data-i18n-title="player_close">
+              <svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"></use></svg>
+            </button>
+            <button type="button" class="pcard__more" data-action="player-expand" data-i18n-title="player_expand" aria-label="Agrandir le lecteur" title="Agrandir le lecteur">⋮</button>
+          </span>
+        </div>
+        <div class="pcard__texts">
+          <p class="pcard__title truncate" id="p-title">—</p>
+          <p class="pcard__sub truncate" id="p-artist"></p>
+        </div>
+        <div class="pcard__wave">
+          <span class="player__time" id="p-cur">0:00</span>
+          <div class="seek" id="p-seek" role="slider" tabindex="0" data-i18n-title="player_seek" aria-label="Position de lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="seek__track"><span class="seek__fill" id="p-fill"></span></span>
+            <span class="seek__knob" id="p-knob"></span>
+          </div>
+          <span class="player__time" id="p-dur">0:00</span>
+        </div>
+        <div class="pcard__controls">
+          <button type="button" class="btn btn--icon pcard__fav" data-action="np-favorite" data-i18n-title="favorite" aria-label="Favori">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-heart"></use></svg>
+          </button>
+          <button type="button" class="btn btn--icon" data-action="player-prev" data-i18n-title="player_prev" aria-label="Précédent">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-prev"></use></svg>
+          </button>
+          <button type="button" class="btn btn--round pcard__play" id="p-play" data-action="player-toggle" data-i18n-title="player_play" aria-label="Lecture">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-play"></use></svg>
+          </button>
+          <button type="button" class="btn btn--icon" data-action="player-next" data-i18n-title="player_next" aria-label="Suivant">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-next"></use></svg>
+          </button>
+          <button type="button" class="btn btn--icon" data-action="player-mute" data-i18n-title="mute" aria-label="Couper le son">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-volume"></use></svg>
+          </button>
+          <input type="range" class="volume pcard__vol" id="p-volume" min="0" max="1" step="0.01" value="1" data-i18n-title="volume" aria-label="Volume">
+        </div>
+        <!-- Contrôles secondaires exposés dans la vue agrandie. -->
+        <div class="pcard__hidden" hidden>
+          <button type="button" data-action="player-shuffle" data-i18n-title="player_shuffle" aria-label="Aléatoire"></button>
+          <button type="button" data-action="player-repeat" data-i18n-title="player_repeat" aria-label="Répéter"></button>
+          <button type="button" data-action="player-clear" data-i18n-title="player_clear" aria-label="Vider le lecteur"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ LECTEUR AGRANDI « EN CE MOMENT » ═══════════
+       Vue plein écran de la piste courante : pochette, ondes animées,
+       contrôles complets, favoris et partage. Ouvert par le bouton « expand »
+       du dock ; même délégation data-action que la barre du bas. -->
+  <section class="np" id="np" hidden role="dialog" aria-modal="true" aria-label="Lecteur — en ce moment" data-i18n-title="np_dialog">
+    <div class="np__bg" id="np-bg" aria-hidden="true"></div>
+    <div class="npcard">
+      <img class="np__cover" id="np-cover" alt="" src="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 64 64&#x27;%3E%3Crect width=&#x27;64&#x27; height=&#x27;64&#x27; fill=&#x27;%23161a24&#x27;/%3E%3C/svg%3E" width="280" height="280" loading="lazy" decoding="async">
+      <div class="npcard__body">
+        <div class="npcard__head">
+          <span class="npcard__brand"><span class="pcard__dot" aria-hidden="true"></span> Radio Chaabi</span>
+          <button type="button" class="btn btn--icon" data-action="np-close" data-i18n-title="player_collapse" aria-label="Réduire le lecteur">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-close"></use></svg>
+          </button>
+        </div>
+
+        <div class="np__texts">
+          <p class="np__title" id="np-title">—</p>
+          <p class="np__artist" id="np-artist"></p>
+        </div>
+
+        <div class="np__timeline">
+          <span class="np__time" id="np-cur">0:00</span>
+          <div class="seek" id="np-seek" role="slider" tabindex="0" data-i18n-title="player_seek" aria-label="Position de lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="seek__track"><span class="seek__fill" id="np-fill"></span></span>
+            <span class="seek__knob" id="np-knob"></span>
+          </div>
+          <span class="np__time" id="np-dur">0:00</span>
+        </div>
+
+        <div class="np__controls">
+          <button type="button" class="btn btn--icon" id="np-fav" data-action="np-favorite" data-i18n-title="favorite" aria-label="Favori">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-heart"></use></svg>
+          </button>
+          <button type="button" class="btn btn--icon" data-action="player-prev" data-i18n-title="player_prev" aria-label="Précédent">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-prev"></use></svg>
+          </button>
+          <button type="button" class="btn btn--round np__play" id="np-play" data-action="player-toggle" data-i18n-title="player_play" aria-label="Lecture">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-play"></use></svg>
+          </button>
+          <button type="button" class="btn btn--icon" data-action="player-next" data-i18n-title="player_next" aria-label="Suivant">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-next"></use></svg>
+          </button>
+          <button type="button" class="btn btn--icon" data-action="share" data-i18n-title="share" aria-label="Partager">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-share"></use></svg>
+          </button>
+        </div>
+
+        <div class="np__extras">
+          <button type="button" class="btn btn--icon" data-action="player-shuffle" data-i18n-title="player_shuffle" aria-label="Aléatoire">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-shuffle"></use></svg>
+          </button>
+          <button type="button" class="btn btn--icon" data-action="player-repeat" data-i18n-title="player_repeat" aria-label="Répéter">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-repeat"></use></svg>
+          </button>
+          <button type="button" class="btn btn--icon" data-action="player-mute" data-i18n-title="mute" aria-label="Couper le son">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-volume"></use></svg>
+          </button>
+          <input type="range" class="volume" id="np-volume" min="0" max="1" step="0.01" value="0.5" data-i18n-title="volume" aria-label="Volume">
+          <button type="button" class="btn btn--icon" data-action="player-clear" data-i18n-title="player_clear" aria-label="Vider le lecteur">
+            <svg class="ic" viewBox="0 0 24 24"><use href="#ic-trash"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ BARRE BASSE MOBILE ═══════════
+       Réflexe « app native » : cinq ancres au pouce. Masquée ≥ 1024 px ;
+       sa hauteur réelle est exposée en --bn-h (app.js) pour que le dock,
+       les FAB et le toast se relèvent d'autant. Liens « #/… » classiques :
+       le router les upgrade en URLs propres. -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Navigation rapide" data-i18n-aria-label="bottom_nav">
+    <a class="bottom-nav__item" href="#/" data-route="/">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-home"></use></svg>
+      <span data-i18n="nav_home">Accueil</span>
+    </a>
+    <a class="bottom-nav__item" href="#/top" data-route="/top">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-fire"></use></svg>
+      <span data-i18n="nav_top">Top écoutes</span>
+    </a>
+    <a class="bottom-nav__item" href="#/recherche" data-route="/recherche">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-search"></use></svg>
+      <span data-i18n="search">Recherche</span>
+    </a>
+    <a class="bottom-nav__item" href="#/ma-radio" data-route="/ma-radio">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bookmark"></use></svg>
+      <span data-i18n="nav_myradio">Ma radio</span>
+    </a>
+    <button type="button" class="bottom-nav__item" id="bn-player" data-action="player-expand" disabled>
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-music"></use></svg>
+      <span data-i18n="live_now">En ce moment</span>
+    </button>
+  </nav>
+
+  <!-- ═══════════ BOUTONS FLOTTANTS (pile unique) ═══════════ -->
+  <div class="fab-stack">
+    <button type="button" class="btn btn--round" data-action="surprise" data-i18n-title="surprise" aria-label="Surprends-moi">
+      <svg class="ic" viewBox="0 0 24 24"><use href="#ic-sparkles"></use></svg>
+    </button>
+    <button type="button" class="btn btn--icon" data-action="top" data-i18n-title="top" aria-label="Haut de page">
+      <svg class="ic" viewBox="0 0 24 24"><use href="#ic-arrow-up"></use></svg>
+    </button>
+    <button type="button" class="btn btn--icon" data-action="install" data-i18n-title="install" aria-label="Installer" hidden>
+      <svg class="ic" viewBox="0 0 24 24"><use href="#ic-download"></use></svg>
+    </button>
+  </div>
+
+  <audio id="rc-audio" preload="none"></audio>
+
+  <div class="toast" id="toast" hidden></div>
+  <!-- Annonce aux lecteurs d'écran du titre de la page après une navigation SPA. -->
+  <div class="sr-only" id="route-announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ═══════════ DIALOGUE RECHERCHE ═══════════ -->
+  <div class="dialog" id="dlg-search" hidden role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="dialog__backdrop" data-action="close-dialog"></div>
+    <div class="dialog__panel">
+      <div class="dialog__head">
+        <h2 id="search-title" data-i18n="search">Rechercher</h2>
+        <button type="button" class="btn btn--icon" data-action="close-dialog" data-i18n-title="search_close" aria-label="Fermer">
+          <svg class="ic" viewBox="0 0 24 24"><use href="#ic-close"></use></svg>
+        </button>
+      </div>
+      <form class="dialog__body stack" id="search-form" role="search">
+        <div class="row">
+          <input class="input flex-1" id="search-input" type="search" data-i18n-ph="search_ph" data-i18n-title="search" aria-label="Rechercher" autofocus>
+          <button type="submit" class="btn btn--primary">
+            <svg class="ic ic--sm" viewBox="0 0 24 24"><use href="#ic-search"></use></svg>
+            <span data-i18n="search"></span>
+          </button>
+        </div>
+        <p class="muted" id="search-hint" data-i18n="search_hint"></p>
+        <div id="search-results" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════ SPRITE SVG (icônes locales, aucun CDN) ═══════════ -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ic-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 15.5a5 5 0 0 0 0-7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 18.4a9 9 0 0 0 0-12.8"/></symbol>
+      <symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+      <symbol id="ic-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+      <symbol id="ic-next" viewBox="0 0 24 24"><path d="M6 5.5v13l9-6.5zM18 5v14"/></symbol>
+      <symbol id="ic-prev" viewBox="0 0 24 24"><path d="M18 5.5v13l-9-6.5zM6 5v14"/></symbol>
+      <symbol id="ic-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+      <symbol id="ic-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="ic-repeat-one" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/><path d="M11 10h1.5v4"/></symbol>
+      <symbol id="ic-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></symbol>
+      <symbol id="ic-volume-x" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol>
+      <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+      <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+      <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+      <symbol id="ic-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></symbol>
+      <symbol id="ic-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+      <symbol id="ic-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+      <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v7M14 10v7"/></symbol>
+      <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="ic-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+      <symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+      <symbol id="ic-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+      <symbol id="ic-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></symbol>
+      <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+      <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+      <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.9 8.9 0 0 1-3.9-.9L3 21l1-4.3A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></symbol>
+      <symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="ic-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+      <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></symbol>
+      <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></symbol>
+      <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+      <symbol id="ic-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8 15.6 6.2M8.4 13.2 15.6 17.8"/></symbol>
+      <symbol id="ic-comment" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.9 8.9 0 0 1-3.9-.9L3 21l1-4.3A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></symbol>
+      <symbol id="ic-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v4l3 2"/></symbol>
+      <symbol id="ic-bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></symbol>
+      <symbol id="ic-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></symbol>
+    </defs>
+  </svg>
+
+  <script type="module" src="assets/js/app.js?v=131"></script>
+  <script src="assets/js/barre-infos.js?v=20261226a" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

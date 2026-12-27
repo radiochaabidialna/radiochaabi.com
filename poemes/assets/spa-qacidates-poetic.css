@@ -1,0 +1,644 @@
+html { scroll-behavior: smooth; }
+
+/* ============================================================
+   Qacidates — design poétique, pro, moderne, responsive
+   ============================================================ */
+
+/* Lecture : largeur confortable, rythme vertical */
+article.poem,
+.poem {
+  width: min(720px, calc(100% - 1.25rem));
+  margin-inline: auto;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 900px) {
+  article.poem,
+  .poem {
+    width: min(820px, calc(100% - 2rem));
+  }
+}
+
+/* ---- Hero poème ---- */
+.poem__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.poem__back:hover {
+  color: var(--accent-2);
+}
+
+.poem__hero {
+  position: relative;
+  text-align: center;
+  padding: 1.75rem 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, var(--sand-soft), transparent 70%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.poem__hero::after {
+  content: "✦";
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--sand);
+  opacity: 0.7;
+  letter-spacing: 0.5em;
+}
+
+.poem__theme {
+  display: inline-block;
+  margin: 0 0 0.65rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sand);
+  background: var(--sand-soft);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--sand) 30%, var(--border));
+}
+
+.poem__title-fr {
+  margin: 0;
+  font-size: clamp(1.55rem, 4.2vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.poem__title-ar {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-ar);
+  font-size: clamp(1.45rem, 3.8vw, 1.95rem);
+  line-height: 1.55;
+  color: var(--sand);
+}
+
+.poem__meta {
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.poem__meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.poem__meta a {
+  color: var(--accent-2);
+  font-weight: 700;
+  text-decoration: none;
+}
+.poem__meta a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Actions écoute / partage ---- */
+.poem__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem 1rem;
+  margin: 0 0 1.35rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+.btn-listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.4rem;
+  padding: 0 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #0a3040));
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 18px -8px rgba(58, 159, 196, 0.55);
+  cursor: pointer;
+}
+.btn-listen:hover {
+  filter: brightness(1.06);
+}
+
+.share-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.share-bar__lbl {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-inline-end: 0.15rem;
+}
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+.share-btn:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+/* ---- Reader bar ---- */
+.reader-bar {
+  position: sticky;
+  top: calc(var(--header-h, 3.5rem) + 0.4rem);
+  z-index: 40;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+.reader-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  max-width: 100%;
+  padding: 0.4rem 0.55rem;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+/* ---- Sommaire des chants — une ligne, sticky ---- */
+.poem-toc {
+  position: sticky;
+  top: calc(var(--header-h, 3.5rem) + 3.1rem); /* sous menu + reader-bar */
+  z-index: 42;
+  margin: 0 0 1.25rem;
+  padding: 0.45rem 0.55rem;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  max-width: 100%;
+}
+.poem-toc__title {
+  display: none; /* titre masqué pour rester sur une ligne */
+}
+.poem-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.poem-toc__list::-webkit-scrollbar {
+  height: 4px;
+}
+.poem-toc__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.poem-toc__list a:hover,
+.poem-toc__list a.is-active {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  color: var(--accent-2);
+}
+.poem-toc__num {
+  flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--accent-2);
+}
+.poem-toc__list a.is-active .poem-toc__num {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* ---- Refrain (mise en avant poétique) ---- */
+.refrain,
+.refrain--rich {
+  position: relative;
+  margin: 0 0 1.5rem;
+  padding: 1.35rem 1.25rem 1.4rem;
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--sand-soft) 70%, var(--surface)), var(--surface));
+  border: 1px solid color-mix(in srgb, var(--sand) 28%, var(--border));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.refrain::before {
+  content: "“";
+  position: absolute;
+  top: 0.35rem;
+  left: 0.85rem;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--sand);
+  opacity: 0.35;
+  font-family: Georgia, serif;
+  pointer-events: none;
+}
+
+.refrain .chant__label-fr {
+  color: var(--sand);
+}
+
+/* ---- Chapitres / chants ---- */
+.chant {
+  position: relative;
+  margin: 0 0 1.35rem;
+  padding: 1.25rem 1.15rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 5.5rem;
+}
+
+.chant__head {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.chant__label-fr {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.chant__label-ar {
+  margin: 0;
+  font-family: var(--font-ar);
+  font-size: 1.2rem;
+  color: var(--sand);
+}
+
+/* Feuilles bilingues */
+.leaves {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.leaves--bilingual {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+@media (min-width: 720px) {
+  .leaves--bilingual {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  html[dir="ltr"] .leaves--bilingual .leaf--ar { order: 2; }
+  html[dir="ltr"] .leaves--bilingual .leaf--fr,
+  html[dir="ltr"] .leaves--bilingual .leaf--en { order: 1; }
+}
+
+.leaf {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.05rem 1.1rem;
+  min-height: 100%;
+}
+.leaf.is-primary {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.leaf--ar {
+  border-inline-start: 3px solid color-mix(in srgb, var(--sand) 75%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sand-soft) 45%, var(--surface-2)), var(--surface-2));
+}
+
+.leaf__tag {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+}
+.leaf--ar .leaf__tag { color: var(--sand); }
+.leaf--en .leaf__tag { color: var(--accent-2); }
+
+.leaf__body {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--ink);
+}
+.leaf--ar .leaf__body {
+  font-family: var(--font-ar);
+  font-size: 1.32rem;
+  line-height: 2;
+}
+
+.line {
+  margin: 0 0 0.55rem;
+  text-wrap: pretty;
+}
+.line:last-child {
+  margin-bottom: 0;
+}
+.line--refrain {
+  color: var(--accent-2);
+  font-weight: 700;
+  font-style: italic;
+  padding: 0.35rem 0.65rem;
+  margin-block: 0.65rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 10px 10px 0;
+}
+.leaf--ar .line--refrain {
+  color: var(--sand);
+  border-inline-start-color: var(--sand);
+  background: var(--sand-soft);
+  font-style: normal;
+}
+
+/* ---- Noms cités ---- */
+.noms-cites {
+  margin: 1.5rem 0;
+  padding: 1.2rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.noms-cites .grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+@media (min-width: 560px) {
+  .noms-cites .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.noms-cites .card {
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+}
+
+/* ---- Navigation prev/next ---- */
+.poem__nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.poem__nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s, border-color 0.15s;
+  min-width: 0;
+}
+.poem__nav a:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  color: inherit;
+}
+.poem__nav a small {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.poem__nav a strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.poem__nav .next {
+  text-align: end;
+  align-items: flex-end;
+}
+
+/* ---- Catalogue cards plus poétiques ---- */
+.catalog-page .card,
+.grid .card {
+  border-radius: 16px;
+}
+.catalog-page .card__title {
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+}
+.catalog-page .card__cover {
+  aspect-ratio: 16 / 6.5;
+}
+.catalog-page .card__cover-fallback {
+  font-size: 1.75rem;
+  opacity: 0.45;
+}
+
+/* Bouton haut de page */
+.poem-top {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-size: 1.1rem;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.poem-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.poem-top:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 639px) {
+  .poem__actions {
+    border-radius: 16px;
+  }
+  .leaf__body {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  .leaf--ar .leaf__body {
+    font-size: 1.2rem;
+  }
+}
+
+
+/* Anti scroll horizontal + classique blanc */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+*, *::before, *::after { box-sizing: border-box; }
+.page, .main, .view-block, .catalog-page, .hero-panel, .hero-panel--photo {
+  max-width: 100%;
+}
+.hero-panel__media,
+.hero-panel--photo {
+  max-width: min(1200px, 100%);
+}
+.cat-nav, .cat-filters, .toc-sticky, .filters, .filters__row {
+  max-width: 100%;
+  overflow-x: auto;
+}
+/* Classique = fond blanc */
+:root,
+[data-theme="classic"],
+html[data-theme="classic"] {
+  --bg: #ffffff;
+  --bg-2: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #f3f1ec;
+  --ink: #1a1f2a;
+  --muted: #5c6675;
+  --accent: #1f6f8f;
+  --accent-2: #0d4d66;
+  --accent-soft: rgba(31, 111, 143, 0.10);
+  --sand: #8b7355;
+  --sand-soft: rgba(139, 115, 85, 0.12);
+  --border: rgba(26, 31, 42, 0.12);
+  --shadow: 0 8px 24px -14px rgba(26, 31, 42, 0.18);
+  color-scheme: light;
+}
+html[data-theme="classic"] body,
+[data-theme="classic"] body {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+/* Fix scroll page qacidate — ne pas verrouiller le bas */
+html, body {
+  overflow-x: hidden;
+  overflow-y: auto !important;
+  height: auto !important;
+  min-height: 100%;
+  max-width: 100%;
+}
+.poem-toc {
+  position: sticky;
+  /* ne pas prendre toute la hauteur */
+  max-height: none;
+}
+.poem-toc__list {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* espace bas pour voir footer / derniers vers */
+.chant:last-of-type,
+.poem-leaf,
+.leaf,
+.noms-cites {
+  scroll-margin-bottom: 6rem;
+}
+main, .page, .spa-main, .view {
+  overflow: visible !important;
+  min-height: 0;
+  padding-bottom: 4rem;
+}

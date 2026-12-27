@@ -1,0 +1,66 @@
+/* Barre d'infos Radio Chaabi — défilante et dynamique.
+   Chargée en fichier externe pour respecter la CSP stricte du site
+   (style-src 'self' : aucun style inline autorisé). */
+.rc-info-bar {
+  overflow: hidden;
+  background: linear-gradient(90deg, #0a2438, #123a5c, #0a2438);
+  color: #f5e7c8;
+  border-top: 2px solid #c9a44c;
+  border-bottom: 2px solid #c9a44c;
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  /* Barre statique, placée en BAS DE PAGE (après le pied de page) dans
+     tous les thèmes : elle défile avec la page, plus de position collante. */
+}
+.rc-info-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-block: 0.55rem;
+}
+/* Titre fixe à gauche, comme « Dédicaces » / « En ce moment ». */
+.rc-info-bar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: 0 0 auto;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #7fe3dc;
+  line-height: 1.5;
+}
+/* Arabe : pas d'espacement entre lettres (il coupe les lettres liées). */
+:root[lang="ar"] .rc-info-bar__label {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.rc-info-bar__viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.rc-info-track {
+  display: inline-flex;
+  gap: 1.25rem;
+  align-items: center;
+  animation: rc-info-scroll 30s linear infinite;
+  will-change: transform;
+}
+.rc-info-bar:hover .rc-info-track,
+.rc-info-bar:focus-within .rc-info-track {
+  animation-play-state: paused;
+}
+@keyframes rc-info-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.rc-info-sep {
+  color: #c9a44c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-info-track { animation: none; }
+}

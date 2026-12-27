@@ -1,0 +1,1947 @@
+/* =========================================================
+   Radio Chaabi v2 — THÈMES « MAQUETTES »
+   1. casbah  : bleu nuit profond + or, titres serif (maquette Casbah)
+   2. blanche : crème + vert émeraude, titres serif (maquette Alger la Blanche)
+   Les jetons de couleur sont dans tokens.css ; ce fichier ne contient que
+   les règles de mise en scène (en-tête, héros, cartes, lecteur, pied de page).
+   ========================================================= */
+
+/* Serif d'apparat (Cormorant Garamond, auto-hébergée). Les glyphes arabes
+   n'existent pas dans cette police : le repli est Amiri (--font-ar-title). */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../fonts/cormorant-garamond-latin-normal-300-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../fonts/cormorant-garamond-latin-italic-300-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ═══════════════════════ CASBAH ═══════════════════════ */
+:root[data-theme="casbah"] body {
+  background-image:
+    radial-gradient(70% 42% at 50% 0%, rgba(212, 162, 74, 0.10) 0%, transparent 70%),
+    linear-gradient(170deg, #0a1b31 0%, #0c2139 48%, #081626 100%);
+  background-attachment: fixed;
+}
+
+/* Titres serif dorés. */
+:root[data-theme="casbah"] h1,
+:root[data-theme="casbah"] h2,
+:root[data-theme="casbah"] .hero__title,
+:root[data-theme="casbah"] .page-hero__title,
+:root[data-theme="casbah"] .section__title,
+:root[data-theme="casbah"] .brand__name {
+  font-family: 'Cormorant Garamond', var(--font-ar-title), Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.01em;
+}
+:root[data-theme="casbah"] .hero__title { font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.1rem); font-weight: 700; }
+:root[data-theme="casbah"] .section__title { font-weight: 700; }
+:root[data-theme="casbah"] .brand__name { font-weight: 700; font-size: 1.35rem; }
+
+/* En-tête marine, filet doré. */
+:root[data-theme="casbah"] .site-header {
+  background: linear-gradient(180deg, #0b1e38, #0a1b31);
+  border-bottom: 1px solid rgba(212, 162, 74, 0.38);
+  color: #f4ead6;
+}
+:root[data-theme="casbah"] .brand__name { color: #f2d9a4; }
+:root[data-theme="casbah"] .brand__name b { color: #e0b25a; }
+:root[data-theme="casbah"] .brand__sub { color: rgba(224, 178, 90, 0.78); }
+:root[data-theme="casbah"] .brand__mark {
+  background: linear-gradient(135deg, #e6ba63, #b5832b);
+  color: #0a1b31;
+}
+:root[data-theme="casbah"] .site-header .nav__link { color: rgba(244, 234, 214, 0.82); }
+:root[data-theme="casbah"] .site-header .nav__link:hover {
+  color: #f6e2b8;
+  background: rgba(224, 178, 90, 0.14);
+}
+:root[data-theme="casbah"] .site-header .nav__link[aria-current="page"] {
+  color: #f0c877;
+  background: transparent;
+  box-shadow: inset 0 -2px 0 #d4a24a;
+}
+:root[data-theme="casbah"] .site-header .nav-more[open] > summary {
+  color: #f0c877;
+  background: rgba(224, 178, 90, 0.14);
+}
+:root[data-theme="casbah"] .site-header .btn--icon {
+  background: rgba(224, 178, 90, 0.10);
+  border-color: rgba(224, 178, 90, 0.32);
+  color: #f0d9a8;
+}
+:root[data-theme="casbah"] .site-header .btn--icon:hover {
+  background: rgba(224, 178, 90, 0.22);
+  color: #f8e7bf;
+}
+:root[data-theme="casbah"] .site-header .btn--icon.is-active { color: #e0b25a; border-color: rgba(224, 178, 90, 0.6); }
+:root[data-theme="casbah"] .site-header .lang-menu[open] > summary,
+:root[data-theme="casbah"] .site-header .theme-menu[open] > summary { background: #e0b25a; color: #0a1b31; }
+:root[data-theme="casbah"] .theme-menu__list { background: #102a48; border-color: rgba(212, 162, 74, 0.5); }
+:root[data-theme="casbah"] .theme-menu__item { color: #f4ead6; }
+:root[data-theme="casbah"] .theme-menu__item:hover { background: rgba(224, 178, 90, 0.14); }
+:root[data-theme="casbah"] .theme-menu__item[aria-current="true"] { background: rgba(224, 178, 90, 0.18); }
+:root[data-theme="casbah"] .nav-more__menu { color: #f4ead6; }
+:root[data-theme="casbah"] .nav-more__menu .nav__link { color: #f4ead6; }
+:root[data-theme="casbah"] .nav-more__menu .nav__link:hover { background: rgba(224, 178, 90, 0.14); color: #f0c877; }
+:root[data-theme="casbah"] .mobile-nav { background: #0b1e38; color: #f4ead6; }
+:root[data-theme="casbah"] .mobile-nav .nav__link { color: #f4ead6; }
+
+/* Titres de sections : filet et texte dorés. */
+:root[data-theme="casbah"] .section__title {
+  color: #ecc57c;
+  border-inline-start: 3px solid #d4a24a;
+}
+:root[data-theme="casbah"] .section__more { color: #e0b25a; }
+
+/* Héros : plaque marine bordée d'or, titre doré. */
+:root[data-theme="casbah"] .hero__plate {
+  background: linear-gradient(165deg, rgba(10, 29, 53, 0.90), rgba(7, 20, 38, 0.76));
+  border: 1px solid rgba(212, 162, 74, 0.5);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+}
+:root[data-theme="casbah"] .hero__plate .hero__title { color: #f0c877; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); }
+:root[data-theme="casbah"] .hero__plate .hero__kicker,
+:root[data-theme="casbah"] .hero__plate .hero__ar { color: #f4ead6; }
+:root[data-theme="casbah"] .page-hero__body {
+  background: linear-gradient(165deg, rgba(10, 29, 53, 0.94), rgba(7, 20, 38, 0.90));
+  border: 1px solid rgba(212, 162, 74, 0.5);
+  border-radius: 16px;
+}
+:root[data-theme="casbah"] .page-hero__title { color: #f0c877; }
+:root[data-theme="casbah"] .page-hero__lead { color: #f4ead6; }
+
+/* Cartes : marine, liseré or, pastille play dorée. */
+:root[data-theme="casbah"] .card {
+  padding: 10px;
+  border-radius: 12px;
+  background: #102a48;
+  border-color: rgba(212, 162, 74, 0.28);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+:root[data-theme="casbah"] .card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(224, 178, 90, 0.65);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+:root[data-theme="casbah"] .card.is-playing {
+  border-color: #e0b25a;
+  box-shadow: 0 0 0 1px #e0b25a, 0 12px 26px rgba(0, 0, 0, 0.4);
+}
+:root[data-theme="casbah"] .card__media { border-radius: 8px; }
+:root[data-theme="casbah"] .card__play {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #e6ba63, #b5832b);
+  color: #0a1b31;
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+:root[data-theme="casbah"] .card:hover .card__play { filter: brightness(1.08); }
+:root[data-theme="casbah"] .card__dur {
+  background: rgba(7, 20, 38, 0.86);
+  border-color: rgba(212, 162, 74, 0.35);
+}
+:root[data-theme="casbah"] .card__title { margin-top: 10px; font-weight: 800; color: #f4ead6; }
+:root[data-theme="casbah"] .card__sub { color: #b9b2a0; }
+:root[data-theme="casbah"] .card__foot { padding-top: 8px; border-top: 1px solid rgba(212, 162, 74, 0.16); }
+:root[data-theme="casbah"] .card__stats { gap: 2px; }
+:root[data-theme="casbah"] .stat-btn { min-height: 28px; padding: 2px 6px; }
+:root[data-theme="casbah"] .stat-btn:hover { background: rgba(224, 178, 90, 0.10); color: #e0b25a; }
+:root[data-theme="casbah"] .stat-btn.is-active {
+  color: #e0b25a;
+  background: rgba(224, 178, 90, 0.14);
+  border-color: rgba(224, 178, 90, 0.4);
+}
+:root[data-theme="casbah"] .btn--mini:hover { color: #e0b25a; background: rgba(224, 178, 90, 0.10); }
+:root[data-theme="casbah"] .btn--mini[aria-pressed="true"],
+:root[data-theme="casbah"] .btn--mini.is-active { color: #e0b25a; }
+
+/* Panneaux. */
+:root[data-theme="casbah"] .panel { background: #102a48; border-color: rgba(212, 162, 74, 0.26); }
+:root[data-theme="casbah"] .chip { background: #102a48; border-color: rgba(212, 162, 74, 0.32); }
+
+/* Boutons pleins : or sur marine. */
+:root[data-theme="casbah"] .btn--primary,
+:root[data-theme="casbah"] .btn--round {
+  background: linear-gradient(135deg, #e6ba63, #b5832b);
+  color: #0a1b31;
+}
+
+/* Barre « En ce moment » : marine, libellé or. */
+:root[data-theme="casbah"] .live-bar {
+  background: #0b1e38;
+  border-bottom-color: rgba(212, 162, 74, 0.38);
+  color: #f4ead6;
+}
+:root[data-theme="casbah"] .live-bar__label { color: #e0b25a; }
+:root[data-theme="casbah"] .live-bar__track,
+:root[data-theme="casbah"] .live-bar__inner #live-listeners,
+:root[data-theme="casbah"] .live-bar .muted { color: #f4ead6; }
+:root[data-theme="casbah"] .live-bar .dot-live,
+:root[data-theme="casbah"] .live-bar .dot-live::after { background: #e0b25a; }
+:root[data-theme="casbah"] .live-bar__track::before,
+:root[data-theme="casbah"] .live-bar__track::after { background: #0b1e38; }
+:root[data-theme="casbah"] .live-media {
+  background: rgba(224, 178, 90, 0.14);
+  border-color: rgba(224, 178, 90, 0.5);
+  color: #f8edd6;
+}
+:root[data-theme="casbah"] .live-media .ic { color: #e0b25a; }
+:root[data-theme="casbah"] .live-media b { color: #f8edd6; }
+:root[data-theme="casbah"] .live-media__sub { color: #b9b2a0; }
+:root[data-theme="casbah"] .page-listeners { background: rgba(224, 178, 90, 0.16); color: #e0b25a; }
+
+/* Dédicaces : bandeau marine, texte clair. */
+:root[data-theme="casbah"] .dedicace-bar {
+  background: #0b1e38;
+  border-color: rgba(212, 162, 74, 0.38);
+  color: #f4ead6;
+}
+:root[data-theme="casbah"] .dedicace-bar__label { color: #e0b25a; }
+:root[data-theme="casbah"] .ticker .dedicace-item,
+:root[data-theme="casbah"] .ticker .dedicace-item strong,
+:root[data-theme="casbah"] .ticker .dedicace-msg { color: #f4ead6; }
+:root[data-theme="casbah"] .ticker .dedicace-sep { color: #e0b25a; }
+
+/* Pied de page. */
+:root[data-theme="casbah"] .site-footer {
+  background:
+    radial-gradient(1000px 300px at 20% -10%, rgba(212, 162, 74, 0.10), transparent 62%),
+    #071528;
+  border-top-color: rgba(212, 162, 74, 0.38);
+  color: #f4ead6;
+}
+:root[data-theme="casbah"] .site-footer::before {
+  background: linear-gradient(90deg, transparent, #d4a24a 22%, #f6dd9f 50%, #d4a24a 78%, transparent);
+}
+:root[data-theme="casbah"] .site-footer__main { border-bottom-color: rgba(212, 162, 74, 0.22); }
+:root[data-theme="casbah"] .site-footer__brand { color: #f4ead6; }
+:root[data-theme="casbah"] .site-footer__about,
+:root[data-theme="casbah"] .site-footer__legal { color: rgba(244, 234, 214, 0.72); }
+:root[data-theme="casbah"] .site-footer h2 { color: #e0b25a; }
+:root[data-theme="casbah"] .site-footer a:not(.btn):not(.site-footer__soc) { color: rgba(244, 234, 214, 0.78); }
+:root[data-theme="casbah"] .site-footer a:not(.btn):not(.site-footer__soc):hover { color: #f0c877; }
+:root[data-theme="casbah"] .site-footer__soc {
+  background: rgba(224, 178, 90, 0.08);
+  border-color: rgba(224, 178, 90, 0.25);
+  color: #f0d9a8;
+}
+:root[data-theme="casbah"] .site-footer__soc:hover {
+  background: #d4a24a;
+  border-color: #d4a24a;
+  color: #0a1b31;
+}
+:root[data-theme="casbah"] .site-footer__to-top { color: rgba(244, 234, 214, 0.78); }
+:root[data-theme="casbah"] .site-footer__to-top:hover { color: #f8e7bf; background: rgba(224, 178, 90, 0.12); }
+
+/* Lecteur : verre marine, accents or. */
+:root[data-theme="casbah"] .pcard,
+:root[data-theme="casbah"] .npcard {
+  background: linear-gradient(150deg, rgba(14, 36, 64, 0.94), rgba(8, 22, 42, 0.92));
+  border: 1px solid rgba(212, 162, 74, 0.45);
+  color: #f4ead6;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+  --gold: #e0b25a;
+  --gold-2: #c9932f;
+  --ink-muted: #b9b2a0;
+}
+:root[data-theme="casbah"] .pcard__cover,
+:root[data-theme="casbah"] .npcard .np__cover {
+  border-color: rgba(212, 162, 74, 0.4);
+  background: #0b1e38;
+}
+:root[data-theme="casbah"] .pcard__title { color: #f8edd6; text-shadow: none; }
+:root[data-theme="casbah"] .pcard__sub { text-shadow: none; }
+:root[data-theme="casbah"] .pcard__brand,
+:root[data-theme="casbah"] .npcard__brand { color: #e0b25a; }
+:root[data-theme="casbah"] .pcard__more {
+  background: rgba(224, 178, 90, 0.12);
+  color: #f0c877;
+  border-radius: 999px;
+}
+:root[data-theme="casbah"] .pcard .btn--icon,
+:root[data-theme="casbah"] .npcard .btn--icon {
+  color: #f0d9a8;
+  background: rgba(224, 178, 90, 0.12);
+  border: 1px solid rgba(224, 178, 90, 0.3);
+}
+:root[data-theme="casbah"] .pcard .btn--icon:hover,
+:root[data-theme="casbah"] .npcard .btn--icon:hover {
+  color: #f8e7bf;
+  background: rgba(224, 178, 90, 0.22);
+}
+:root[data-theme="casbah"] .pcard .btn--round,
+:root[data-theme="casbah"] .npcard .btn--round {
+  color: #0a1b31;
+  background: linear-gradient(135deg, #e6ba63, #b5832b);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+:root[data-theme="casbah"] .pcard .seek__track::before,
+:root[data-theme="casbah"] .npcard .seek__track::before {
+  background: repeating-linear-gradient(90deg, rgba(212, 162, 74, 0.35) 0 2px, transparent 2px 5px);
+}
+:root[data-theme="casbah"] .pcard .seek__knob,
+:root[data-theme="casbah"] .npcard .seek__knob { border-color: #f8edd6; }
+
+/* ═══════════════════════ BLANCHE ═══════════════════════ */
+:root[data-theme="blanche"] body {
+  background-image:
+    radial-gradient(70% 40% at 85% 0%, rgba(15, 107, 79, 0.06) 0%, transparent 70%),
+    radial-gradient(60% 40% at 8% 8%, rgba(201, 162, 74, 0.08) 0%, transparent 70%),
+    linear-gradient(180deg, #fbf8f0 0%, #f9f4e9 55%, #fbf8f0 100%);
+  background-attachment: fixed;
+}
+
+/* Titres serif verts. */
+:root[data-theme="blanche"] h1,
+:root[data-theme="blanche"] h2,
+:root[data-theme="blanche"] .hero__title,
+:root[data-theme="blanche"] .page-hero__title,
+:root[data-theme="blanche"] .section__title,
+:root[data-theme="blanche"] .brand__name {
+  font-family: 'Cormorant Garamond', var(--font-ar-title), Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.01em;
+}
+:root[data-theme="blanche"] .hero__title { font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.1rem); font-weight: 700; }
+:root[data-theme="blanche"] .section__title { font-weight: 700; }
+:root[data-theme="blanche"] .brand__name { font-weight: 700; font-size: 1.35rem; }
+
+/* En-tête crème, texte vert. */
+:root[data-theme="blanche"] .site-header {
+  background: rgba(255, 253, 247, 0.96);
+  border-bottom: 1px solid rgba(15, 107, 79, 0.16);
+  color: #12322a;
+}
+:root[data-theme="blanche"] .brand__name { color: #0f6b4f; }
+:root[data-theme="blanche"] .brand__name b { color: #0f6b4f; }
+:root[data-theme="blanche"] .brand__sub { color: rgba(18, 50, 42, 0.82); }
+:root[data-theme="blanche"] .brand__mark {
+  background: linear-gradient(135deg, #0f6b4f, #0b5540);
+  color: #ffffff;
+}
+:root[data-theme="blanche"] .site-header .nav__link { color: rgba(18, 50, 42, 0.80); }
+:root[data-theme="blanche"] .site-header .nav__link:hover {
+  color: #0f6b4f;
+  background: rgba(15, 107, 79, 0.08);
+}
+:root[data-theme="blanche"] .site-header .nav__link[aria-current="page"] {
+  color: #0f6b4f;
+  background: transparent;
+  box-shadow: inset 0 -2px 0 #c9a24a;
+}
+:root[data-theme="blanche"] .site-header .nav-more[open] > summary {
+  color: #0f6b4f;
+  background: rgba(15, 107, 79, 0.08);
+}
+:root[data-theme="blanche"] .site-header .btn--icon {
+  background: #ffffff;
+  border-color: rgba(15, 107, 79, 0.22);
+  color: #0f6b4f;
+}
+:root[data-theme="blanche"] .site-header .btn--icon:hover {
+  background: #f4eee1;
+  color: #0b5540;
+}
+:root[data-theme="blanche"] .site-header .btn--icon.is-active { color: #0b5540; border-color: rgba(15, 107, 79, 0.5); }
+:root[data-theme="blanche"] .site-header .lang-menu[open] > summary,
+:root[data-theme="blanche"] .site-header .theme-menu[open] > summary { background: #0f6b4f; color: #ffffff; }
+:root[data-theme="blanche"] .theme-menu__item { color: #12322a; }
+:root[data-theme="blanche"] .theme-menu__item:hover { background: #f4eee1; }
+:root[data-theme="blanche"] .nav-more__menu { color: #12322a; }
+:root[data-theme="blanche"] .nav-more__menu .nav__link { color: #12322a; }
+:root[data-theme="blanche"] .nav-more__menu .nav__link:hover { background: #f4eee1; color: #0f6b4f; }
+:root[data-theme="blanche"] .mobile-nav { background: #fffdf8; color: #12322a; }
+:root[data-theme="blanche"] .mobile-nav .nav__link { color: #12322a; }
+
+/* Titres de sections : serif vert, filet or. */
+:root[data-theme="blanche"] .section__title {
+  color: #0f6b4f;
+  border-inline-start: 3px solid #c9a24a;
+}
+:root[data-theme="blanche"] .section__more { color: #0b5540; }
+
+/* Héros : plaque crème, titre vert. */
+:root[data-theme="blanche"] .hero__plate {
+  background: linear-gradient(165deg, rgba(255, 253, 247, 0.94), rgba(255, 253, 247, 0.78));
+  border: 1px solid rgba(15, 107, 79, 0.16);
+  box-shadow: 0 10px 26px rgba(60, 50, 20, 0.14);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+}
+:root[data-theme="blanche"] .hero__plate .hero__title { color: #0f6b4f; text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8); }
+:root[data-theme="blanche"] .hero__plate .hero__kicker,
+:root[data-theme="blanche"] .hero__plate .hero__ar { color: #12322a; }
+:root[data-theme="blanche"] .page-hero__body {
+  background: linear-gradient(165deg, rgba(255, 253, 247, 0.96), rgba(255, 253, 247, 0.88));
+  border: 1px solid rgba(15, 107, 79, 0.16);
+  border-radius: 18px;
+}
+:root[data-theme="blanche"] .page-hero__title { color: #0f6b4f; }
+:root[data-theme="blanche"] .page-hero__lead { color: #12322a; }
+
+/* Cartes : blanches, coins doux, ombre chaude, pastille play verte. */
+:root[data-theme="blanche"] .card {
+  padding: 10px;
+  border-radius: 14px;
+  background: #ffffff;
+  border-color: rgba(60, 50, 20, 0.08);
+  box-shadow: 0 2px 10px rgba(60, 50, 20, 0.08);
+}
+:root[data-theme="blanche"] .card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(15, 107, 79, 0.40);
+  box-shadow: 0 12px 26px rgba(60, 50, 20, 0.16);
+}
+:root[data-theme="blanche"] .card.is-playing {
+  border-color: #0f6b4f;
+  box-shadow: 0 0 0 1px #0f6b4f, 0 10px 24px rgba(15, 107, 79, 0.18);
+}
+:root[data-theme="blanche"] .card__media { border-radius: 10px; }
+:root[data-theme="blanche"] .card__play {
+  width: 36px;
+  height: 36px;
+  background: #0f6b4f;
+  color: #ffffff;
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 4px 12px rgba(15, 107, 79, 0.35);
+}
+:root[data-theme="blanche"] .card:hover .card__play { background: #0b5540; }
+:root[data-theme="blanche"] .card__dur {
+  background: rgba(18, 50, 42, 0.82);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+:root[data-theme="blanche"] .card__title { margin-top: 10px; font-weight: 800; color: #12322a; }
+:root[data-theme="blanche"] .card__sub { color: #5b6f66; }
+:root[data-theme="blanche"] .card__foot { padding-top: 8px; border-top: 1px solid rgba(18, 50, 42, 0.08); }
+:root[data-theme="blanche"] .card__stats { gap: 2px; }
+:root[data-theme="blanche"] .stat-btn { min-height: 28px; padding: 2px 6px; }
+:root[data-theme="blanche"] .stat-btn:hover { background: #f4eee1; color: #0b5540; }
+:root[data-theme="blanche"] .stat-btn.is-active {
+  color: #0b5540;
+  background: rgba(15, 107, 79, 0.10);
+  border-color: rgba(15, 107, 79, 0.35);
+}
+:root[data-theme="blanche"] .btn--mini:hover { color: #0f6b4f; background: rgba(15, 107, 79, 0.08); }
+:root[data-theme="blanche"] .btn--mini[aria-pressed="true"],
+:root[data-theme="blanche"] .btn--mini.is-active { color: #0b5540; }
+
+/* Panneaux. */
+:root[data-theme="blanche"] .panel {
+  background: #ffffff;
+  border-color: rgba(15, 107, 79, 0.12);
+  box-shadow: 0 2px 10px rgba(60, 50, 20, 0.08);
+}
+:root[data-theme="blanche"] .chip { background: #ffffff; border-color: rgba(15, 107, 79, 0.20); }
+
+/* Barres « En ce moment », « Dédicaces » et « Infos » : fond crème et
+   texte vert foncé, comme l'en-tête. Les anciennes barres vertes rendaient
+   les libellés (vert sur vert) difficiles à lire. */
+:root[data-theme="blanche"] .live-bar {
+  background: #fffdf7;
+  border-bottom: 1px solid rgba(15, 107, 79, 0.16);
+  color: #12322a;
+}
+:root[data-theme="blanche"] .live-bar__label { color: #0b5540; }
+:root[data-theme="blanche"] .live-bar__track,
+:root[data-theme="blanche"] .live-bar__inner #live-listeners,
+:root[data-theme="blanche"] .live-bar .muted { color: #12322a; }
+:root[data-theme="blanche"] .live-bar .dot-live,
+:root[data-theme="blanche"] .live-bar .dot-live::after { background: #d94a3d; }
+:root[data-theme="blanche"] .live-bar__track::before,
+:root[data-theme="blanche"] .live-bar__track::after { background: #fffdf7; }
+:root[data-theme="blanche"] .live-media {
+  background: rgba(15, 107, 79, 0.08);
+  border-color: rgba(15, 107, 79, 0.32);
+  color: #12322a;
+}
+:root[data-theme="blanche"] .live-media .ic { color: #0f6b4f; }
+:root[data-theme="blanche"] .live-media b { color: #12322a; }
+:root[data-theme="blanche"] .live-media__sub { color: #5b6f66; }
+:root[data-theme="blanche"] .page-listeners { background: rgba(15, 107, 79, 0.12); color: #0b5540; }
+
+/* Dédicaces : bandeau crème, texte vert foncé, libellés or foncé. */
+:root[data-theme="blanche"] .dedicace-bar {
+  background: #f4eee1;
+  border-top: 1px solid rgba(15, 107, 79, 0.10);
+  border-bottom: 1px solid rgba(15, 107, 79, 0.14);
+  color: #12322a;
+}
+:root[data-theme="blanche"] .dedicace-bar__label { color: #0b5540; }
+:root[data-theme="blanche"] .ticker .dedicace-item,
+:root[data-theme="blanche"] .ticker .dedicace-item strong,
+:root[data-theme="blanche"] .ticker .dedicace-msg { color: #12322a; }
+:root[data-theme="blanche"] .ticker .dedicace-item strong { color: #0b5540; }
+:root[data-theme="blanche"] .ticker .dedicace-label { color: #70541a; }
+:root[data-theme="blanche"] .ticker .dedicace-sep { color: #0f6b4f; opacity: 1; }
+
+/* Barre « Infos » : bandeau crème, texte vert foncé, filet or. */
+:root[data-theme="blanche"] .rc-info-bar {
+  background: linear-gradient(90deg, #fffdf7, #f4eee1, #fffdf7);
+  color: #12322a;
+  border-top-color: #c9a24a;
+  border-bottom-color: #c9a24a;
+}
+:root[data-theme="blanche"] .rc-info-bar__label { color: #0b5540; }
+:root[data-theme="blanche"] .rc-info-sep { color: #70541a; }
+
+/* Pied de page crème. */
+:root[data-theme="blanche"] .site-footer {
+  background:
+    radial-gradient(1000px 300px at 20% -10%, rgba(15, 107, 79, 0.08), transparent 62%),
+    #f4eee1;
+  border-top-color: rgba(15, 107, 79, 0.16);
+  color: #12322a;
+}
+:root[data-theme="blanche"] .site-footer::before {
+  background: linear-gradient(90deg, transparent, #0f6b4f 22%, #c9a24a 50%, #0f6b4f 78%, transparent);
+}
+:root[data-theme="blanche"] .site-footer__main { border-bottom-color: rgba(18, 50, 42, 0.12); }
+:root[data-theme="blanche"] .site-footer__brand { color: #12322a; }
+:root[data-theme="blanche"] .site-footer__about,
+:root[data-theme="blanche"] .site-footer__legal { color: #4d6058; }
+:root[data-theme="blanche"] .site-footer__credit { opacity: 1; color: #4d6058; }
+:root[data-theme="blanche"] .site-footer h2 { color: #0f6b4f; }
+:root[data-theme="blanche"] .site-footer a:not(.btn):not(.site-footer__soc) { color: #4d6058; }
+:root[data-theme="blanche"] .site-footer a:not(.btn):not(.site-footer__soc):hover { color: #0f6b4f; }
+:root[data-theme="blanche"] .site-footer__soc {
+  background: #ffffff;
+  border-color: rgba(15, 107, 79, 0.18);
+  color: #0f6b4f;
+}
+:root[data-theme="blanche"] .site-footer__soc:hover {
+  background: #0f6b4f;
+  border-color: #0f6b4f;
+  color: #ffffff;
+}
+:root[data-theme="blanche"] .site-footer__to-top { color: #5b6f66; }
+:root[data-theme="blanche"] .site-footer__to-top:hover { color: #0f6b4f; background: rgba(15, 107, 79, 0.08); }
+
+/* Lecteur : verre blanc, accents verts. */
+:root[data-theme="blanche"] .pcard,
+:root[data-theme="blanche"] .npcard {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 107, 79, 0.20);
+  color: #12322a;
+  box-shadow: 0 12px 34px rgba(60, 50, 20, 0.22);
+  --gold: #0f6b4f;
+  --gold-2: #0b5540;
+  --ink-muted: #4f625a;
+}
+:root[data-theme="blanche"] .pcard__cover,
+:root[data-theme="blanche"] .npcard .np__cover {
+  border-color: rgba(15, 107, 79, 0.2);
+  background: #f4eee1;
+}
+:root[data-theme="blanche"] .pcard__title { color: #12322a; text-shadow: none; }
+:root[data-theme="blanche"] .pcard__sub { text-shadow: none; }
+:root[data-theme="blanche"] .pcard__brand,
+:root[data-theme="blanche"] .npcard__brand { color: #0b5540; }
+:root[data-theme="blanche"] .pcard__more {
+  background: #f4eee1;
+  color: #0b5540;
+  border-radius: 999px;
+}
+:root[data-theme="blanche"] .pcard .btn--icon,
+:root[data-theme="blanche"] .npcard .btn--icon {
+  color: #0b5540;
+  background: #ffffff;
+  border: 1px solid rgba(15, 107, 79, 0.18);
+}
+:root[data-theme="blanche"] .pcard .btn--icon:hover,
+:root[data-theme="blanche"] .npcard .btn--icon:hover {
+  color: #0f6b4f;
+  background: #f4eee1;
+}
+:root[data-theme="blanche"] .pcard .btn--round,
+:root[data-theme="blanche"] .npcard .btn--round {
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 107, 79, 0.32);
+}
+:root[data-theme="blanche"] .pcard .seek__track::before,
+:root[data-theme="blanche"] .npcard .seek__track::before {
+  background: repeating-linear-gradient(90deg, rgba(15, 107, 79, 0.28) 0 2px, transparent 2px 5px);
+}
+:root[data-theme="blanche"] .pcard .seek__knob,
+:root[data-theme="blanche"] .npcard .seek__knob { border-color: #ffffff; }
+
+/* ═══════════════ ACCUEILS « MAQUETTES » (structure) ═══════════════
+   L'accueil de casbah et celui de blanche ont leur propre rendu
+   (views-home.js : renderMaquetteHome). Règles ci-dessous : héros,
+   sections et grilles comme sur les maquettes. */
+
+/* ── Casbah : grand héros photo, titre or, médaillons d'artistes ── */
+.mq-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 520px;
+  border-bottom: 1px solid rgba(212, 162, 74, 0.35);
+}
+.mq-hero__media { position: absolute; inset: 0; z-index: 0; }
+.mq-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+.mq-hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(6, 18, 34, 0.94) 0%, rgba(6, 18, 34, 0.82) 34%, rgba(6, 18, 34, 0.34) 62%, rgba(6, 18, 34, 0.10) 100%);
+}
+.mq-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+  padding-block: var(--sp-7);
+}
+.mq-hero__text { max-width: 560px; }
+.mq-hero__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #e0b25a;
+  margin-bottom: 10px;
+}
+.mq-hero .mq-hero__title {
+  font-family: 'Cormorant Garamond', var(--font-ar-title), Georgia, serif;
+  font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #f0c877;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+}
+.mq-hero__sub {
+  font-family: 'Cormorant Garamond', var(--font-ar-title), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.7rem);
+  color: #f4ead6;
+  margin-top: 8px;
+}
+.mq-hero__desc { color: rgba(244, 234, 214, 0.86); margin-top: 12px; max-width: 46ch; }
+.mq-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); margin-top: 22px; }
+.mq-hero__cta { min-height: 52px; padding-inline: var(--sp-6); font-size: 1rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
+.mq-hero__stats { display: flex; gap: var(--sp-5); }
+.mq-hero__stats > span { display: grid; gap: 2px; }
+.mq-hero__stats b { font-size: 1.2rem; color: #f4ead6; font-variant-numeric: tabular-nums; }
+.mq-hero__stats small { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: #b9b2a0; }
+.mq-hero__medallions { display: flex; align-items: flex-end; gap: 12px; flex: 0 0 auto; }
+.mq-medal { margin: 0; width: 132px; text-align: center; }
+.mq-medal img {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #d4a24a;
+  box-shadow: 0 0 0 5px rgba(10, 27, 49, 0.9), 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+.mq-medal:nth-child(2) { transform: translateY(-22px); }
+.mq-medal figcaption {
+  margin-top: 8px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: #f4ead6;
+  background: rgba(10, 27, 49, 0.85);
+  border: 1px solid rgba(212, 162, 74, 0.45);
+}
+@media (max-width: 900px) {
+  .mq-hero { min-height: 0; }
+  .mq-hero__medallions { display: none; }
+  .mq-hero__media::after { background: linear-gradient(180deg, rgba(6, 18, 34, 0.50), rgba(6, 18, 34, 0.92)); }
+  .mq-hero__inner { padding-block: var(--sp-6); }
+}
+
+.mq-section { padding-block: var(--sp-6); }
+.mq-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+.mq-head .section__title { border: 0; padding: 0; }
+.mq .mq-section__title,
+.mq .mq-head .section__title {
+  font-family: 'Cormorant Garamond', var(--font-ar-title), Georgia, serif;
+  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #ecc57c;
+  margin: 0;
+}
+.mq-section__title::before { content: '✦'; color: #d4a24a; margin-inline-end: 8px; font-size: 0.75em; }
+.mq-section__more { color: #e0b25a; font-weight: 700; font-size: var(--fs-sm); text-decoration: none; white-space: nowrap; }
+.mq-section__more:hover { text-decoration: underline; }
+.mq-section__lead { color: #b9b2a0; font-size: var(--fs-sm); margin-top: 4px; }
+
+/* « À l'écoute en ce moment » : rangée de cartes qui défile. */
+.mq-cards .grid-auto {
+  display: flex;
+  gap: var(--sp-3);
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x mandatory;
+}
+.mq-cards .card { flex: 0 0 190px; scroll-snap-align: start; }
+
+/* ── Alger la Blanche : héros carte crème, photos, sections ── */
+.mq--blanche { padding-top: var(--sp-5); }
+.mq2-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  overflow: hidden;
+  padding: clamp(20px, 4vw, 44px);
+  border-radius: 26px;
+  background: linear-gradient(160deg, #fffdf8, #f8f2e4);
+  border: 1px solid rgba(15, 107, 79, 0.12);
+  box-shadow: 0 10px 30px rgba(60, 50, 20, 0.10);
+}
+.mq2-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 107, 79, 0.18);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0b5540;
+}
+.mq2-hero .mq2-hero__title {
+  font-family: 'Cormorant Garamond', var(--font-ar-title), Georgia, serif;
+  font-size: clamp(2.4rem, 1.6rem + 3.2vw, 4rem);
+  font-weight: 700;
+  line-height: 0.98;
+  color: #0f6b4f;
+  margin-top: 16px;
+}
+.mq2-hero__sub {
+  font-family: 'Cormorant Garamond', var(--font-ar-title), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+  color: #8a6a1f;
+  margin-top: 6px;
+}
+.mq2-hero__desc { color: #3f5a51; margin-top: 12px; max-width: 44ch; }
+.mq2-hero__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: 20px; }
+.mq2-hero__actions .btn { min-height: 48px; padding-inline: var(--sp-5); }
+.mq2-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(15, 107, 79, 0.12);
+}
+.mq2-hero__stats > span { display: grid; gap: 2px; }
+.mq2-hero__stats b { font-size: 1.15rem; color: #12322a; font-variant-numeric: tabular-nums; }
+.mq2-hero__stats small { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: #5b6f66; }
+.mq2-hero__visual { position: relative; min-height: 320px; }
+.mq2-hero__photo {
+  position: absolute;
+  inset: 0 0 0 18%;
+  margin: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(60, 50, 20, 0.18);
+}
+.mq2-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.mq2-hero__live {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0f6b4f;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(60, 50, 20, 0.18);
+}
+.mq2-hero__live .dot-live { background: #0f6b4f; }
+.mq2-hero__portrait {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  z-index: 2;
+  width: 38%;
+  max-width: 190px;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 5px solid #fffdf8;
+  box-shadow: 0 14px 30px rgba(60, 50, 20, 0.25);
+}
+.mq2-hero__portrait img { width: 100%; height: 100%; object-fit: cover; }
+.mq2-hero__card {
+  position: absolute;
+  inset-inline-end: 10px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 64%;
+  padding: 8px 12px 8px 8px;
+  border-radius: 14px;
+  background: rgba(255, 253, 247, 0.95);
+  color: #12322a;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(60, 50, 20, 0.18);
+}
+.mq2-hero__card img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; flex: 0 0 auto; }
+.mq2-hero__card b { display: block; font-size: 0.84rem; color: #0f6b4f; }
+.mq2-hero__card small { display: block; font-size: 0.68rem; color: #5b6f66; }
+@media (max-width: 860px) {
+  .mq2-hero { grid-template-columns: 1fr; }
+  .mq2-hero__visual { min-height: 240px; }
+}
+/* Titres serif verts dans l'accueil blanche. */
+.mq--blanche .mq-section__title { color: #0f6b4f; }
+.mq--blanche .mq-section__title::before { color: #c9a24a; }
+.mq--blanche .mq-section__lead { color: #5b6f66; }
+.mq--blanche .mq-section__more { color: #0b5540; }
+.mq--blanche .mq-section { padding-block: var(--sp-5); }
+
+/* Artistes à l'honneur : 4 grandes cartes photo. */
+.mq2-artists { padding-top: var(--sp-3); }
+.mq2-artists .grid-auto { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+.mq2-artists .card { padding: 8px; border-radius: 16px; }
+.mq2-artists .card__media { aspect-ratio: 1 / 1; border-radius: 12px; }
+.mq2-artists .card__title { font-size: 0.95rem; }
+@media (max-width: 720px) {
+  .mq2-artists .grid-auto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Deux colonnes : titres populaires (liste) + podcasts (panneau vert). */
+.mq2-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+  padding-block: var(--sp-5);
+}
+.mq2-popular {
+  padding: var(--sp-4);
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(60, 50, 20, 0.08);
+  box-shadow: 0 2px 10px rgba(60, 50, 20, 0.08);
+}
+.mq2-popular .mq-head { margin-bottom: var(--sp-3); }
+.mq2-popular .mq-section__title { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem); }
+.mq2-rows { display: grid; gap: 6px; }
+.mq2-playlists {
+  padding: var(--sp-4);
+  border-radius: 20px;
+  background: linear-gradient(160deg, #0f6b4f, #0b5540);
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(15, 107, 79, 0.28);
+}
+.mq2-playlists__title {
+  font-family: 'Cormorant Garamond', var(--font-ar-title), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+.mq2-playlists__lead { font-size: var(--fs-xs); color: rgba(255, 255, 255, 0.86); margin-top: 2px; }
+.mq2-pod {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+.mq2-pod__link {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+}
+.mq2-pod img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; background: rgba(255, 255, 255, 0.12); }
+.mq2-pod__meta { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.mq2-pod__meta b { font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mq2-pod__meta small { font-size: 0.72rem; color: rgba(255, 255, 255, 0.86); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mq2-pod__play {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0f6b4f;
+  cursor: pointer;
+}
+.mq2-pod__play:hover { background: #f3dfae; }
+.mq2-playlists__more {
+  display: block;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  text-align: center;
+  text-decoration: none;
+}
+.mq2-playlists__more:hover { background: rgba(255, 255, 255, 0.22); }
+@media (max-width: 860px) {
+  .mq2-cols { grid-template-columns: 1fr; }
+}
+
+/* Bandeau « À la une » (coup de cœur de la semaine) en bas de l'accueil. */
+.mq2-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 190px;
+  margin-bottom: var(--sp-6);
+  padding: var(--sp-5);
+  border-radius: 22px;
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(60, 50, 20, 0.16);
+}
+.mq2-banner[hidden] { display: none; }
+.mq2-banner__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.mq2-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(8, 36, 27, 0.92) 0%, rgba(8, 36, 27, 0.72) 45%, rgba(8, 36, 27, 0.15) 100%);
+}
+.mq2-banner__inner { position: relative; z-index: 2; display: grid; gap: 8px; max-width: 480px; }
+.mq2-banner__label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #f3dfae; }
+.mq2-banner__title {
+  font-family: 'Cormorant Garamond', var(--font-ar-title), Georgia, serif;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #ffffff;
+}
+.mq2-banner__sub { font-size: var(--fs-sm); color: rgba(255, 255, 255, 0.82); }
+.mq2-banner .btn--primary { background: #ffffff; color: #0b5540; }
+/* ═══════════ Fidélité maquettes : en-tête, héros, sections ═══════════ */
+/* Les masques .brand-mq / .mq-live-btn / .nav-more__mq (thèmes classiques)
+   vivent dans layout.css (bundle) : ce fichier n'est chargé qu'en Casbah et
+   Blanche. */
+
+:root[data-theme="casbah"] .brand > .brand__name,
+:root[data-theme="blanche"] .brand > .brand__name { display: none; }
+:root[data-theme="casbah"] .brand-mq--casbah,
+:root[data-theme="blanche"] .brand-mq--blanche { display: flex; flex-direction: column; line-height: 1.08; }
+.brand-mq__name { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.brand-mq__sub { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+:root[data-theme="casbah"] .brand-mq__name { font-family: 'Cormorant Garamond', var(--font-ar-title), Georgia, serif; color: #f2d9a4; }
+:root[data-theme="casbah"] .brand-mq__sub { color: #e0b25a; }
+:root[data-theme="blanche"] .brand-mq__name { font-family: 'Cormorant Garamond', var(--font-ar-title), Georgia, serif; color: #0f6b4f; }
+:root[data-theme="blanche"] .brand-mq__sub { color: #0f6b4f; }
+
+:root[data-theme="casbah"] .mq-live-btn,
+:root[data-theme="blanche"] .mq-live-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+:root[data-theme="casbah"] .mq-live-btn {
+  background: #e5484d;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(229, 72, 77, 0.4);
+}
+:root[data-theme="casbah"] .mq-live-btn .dot-live { background: #ffffff; }
+:root[data-theme="blanche"] .mq-live-btn {
+  background: #0f6b4f;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 107, 79, 0.3);
+}
+:root[data-theme="blanche"] .mq-live-btn .dot-live { background: #ffffff; }
+@media (max-width: 719px) {
+  :root[data-theme="casbah"] .mq-live-btn,
+  :root[data-theme="blanche"] .mq-live-btn { display: none; }
+}
+
+/* ── Casbah : en-tête orné, grand héros, médaillons ── */
+:root[data-theme="casbah"] .site-header {
+  background-image:
+    linear-gradient(180deg, #0b1e38, #0a1b31),
+    repeating-linear-gradient(45deg, rgba(212, 162, 74, 0.07) 0 2px, transparent 2px 12px);
+}
+:root[data-theme="casbah"] .site-header::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -3px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #d4a24a 18%, #f6dd9f 50%, #d4a24a 82%, transparent);
+  opacity: 0.8;
+  pointer-events: none;
+}
+:root[data-theme="casbah"] .brand__mark {
+  background: radial-gradient(circle at 35% 30%, #f6dd9f, #d4a24a 55%, #8f651f);
+  color: #0a1b31;
+  box-shadow: 0 0 0 2px rgba(212, 162, 74, 0.35), 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+:root[data-theme="blanche"] .brand__mark {
+  background: radial-gradient(circle at 35% 30%, #1c8a68, #0f6b4f 60%, #0b5540);
+  box-shadow: 0 0 0 3px rgba(15, 107, 79, 0.14);
+}
+
+.mq-hero__frame {
+  position: absolute;
+  inset: 12px;
+  z-index: 1;
+  border: 1px solid rgba(212, 162, 74, 0.45);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 4px rgba(10, 27, 49, 0.22), inset 0 0 0 5px rgba(212, 162, 74, 0.3);
+  pointer-events: none;
+}
+.mq-hero__band {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, #d4a24a 0 10px, transparent 10px 18px);
+  opacity: 0.55;
+}
+.mq-hero__eyebrow { display: flex; align-items: center; gap: 10px; }
+.mq-orn { display: inline-block; width: 42px; height: 1px; background: rgba(224, 178, 90, 0.75); }
+.mq-hero__sub { display: flex; align-items: center; gap: 10px; }
+.mq-dash { display: inline-block; width: 34px; height: 1px; background: rgba(224, 178, 90, 0.7); }
+.mq-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; margin-inline-start: 2px; }
+.mq-eq i { display: block; width: 2px; height: 40%; background: currentColor; border-radius: 1px; animation: mq-eq 1.1s ease-in-out infinite alternate; }
+.mq-eq i:nth-child(2) { height: 70%; animation-delay: 0.15s; }
+.mq-eq i:nth-child(3) { height: 100%; animation-delay: 0.3s; }
+.mq-eq i:nth-child(4) { height: 60%; animation-delay: 0.45s; }
+.mq-eq i:nth-child(5) { height: 80%; animation-delay: 0.6s; }
+@keyframes mq-eq { from { transform: scaleY(0.45); } to { transform: scaleY(1); } }
+.mq-hero__cta {
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f0cf85, #c9932f);
+  color: #10233f;
+  font-weight: 800;
+  border: 1px solid rgba(246, 221, 159, 0.8);
+}
+.mq-hero__cta:hover { color: #10233f; filter: brightness(1.06); }
+.mq-hero__cta .ic { color: #10233f; }
+.mq-stat { display: grid; justify-items: center; gap: 1px; text-align: center; }
+.mq-stat .ic { width: 18px; height: 18px; color: #e0b25a; margin-bottom: 2px; }
+.mq-hero__medallions { gap: 14px; }
+.mq-medal { width: 142px; }
+.mq-medal__ring {
+  display: block;
+  padding: 5px;
+  border-radius: 50%;
+  border: 2px solid #d4a24a;
+  background: #0a1b31;
+  box-shadow: 0 0 0 4px rgba(10, 27, 49, 0.85), 0 0 0 6px rgba(212, 162, 74, 0.55), 0 12px 26px rgba(0, 0, 0, 0.55);
+}
+.mq-medal__ring img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 0; box-shadow: none; }
+.mq-medal figcaption { margin-top: 12px; border-radius: 999px; padding: 5px 8px; }
+.mq-medal:nth-child(2) { transform: translateY(-26px); }
+.mq-hero__band + .mq-section { padding-top: var(--sp-6); }
+
+/* Casbah : sections et grilles (même style que le héros). */
+.mq--casbah .mq-section { padding-block: var(--sp-6); }
+.mq--casbah .mq-section + .mq-section { border-top: 1px solid rgba(212, 162, 74, 0.14); }
+.mq-grid { padding-top: var(--sp-3); }
+.mq-grid .grid-auto { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+.mq-grid .card, .mq-cards .card { padding: 8px; border-radius: 10px; }
+.mq-cards .grid-auto { padding-top: var(--sp-3); }
+.mq-cards .card { flex: 0 0 200px; }
+@media (max-width: 720px) {
+  .mq-grid .grid-auto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mq-hero__frame { inset: 7px; border-radius: 12px; }
+}
+
+/* ── Alger la Blanche : en-tête, héros, sections claires ── */
+:root[data-theme="blanche"] .site-header {
+  background: rgba(255, 253, 247, 0.97);
+  border-bottom: 1px solid rgba(15, 107, 79, 0.14);
+  box-shadow: 0 2px 12px rgba(60, 50, 20, 0.05);
+}
+:root[data-theme="blanche"] .site-header .nav__link[aria-current="page"] { box-shadow: inset 0 -2px 0 #0f6b4f; }
+.mq2-hero::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -70px;
+  top: -70px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 162, 74, 0.35);
+  box-shadow: 0 0 0 20px rgba(201, 162, 74, 0.06), 0 0 0 42px rgba(201, 162, 74, 0.04);
+  pointer-events: none;
+}
+.mq2-hero::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -50px;
+  bottom: -60px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(15, 107, 79, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.mq2-hero__sub { display: flex; align-items: center; gap: 10px; }
+.mq2-dash { display: inline-block; width: 28px; height: 1px; background: #c9a24a; }
+.mq2-featured { padding-top: var(--sp-6); }
+.mq2-cards { padding-top: var(--sp-3); }
+.mq2-cards .grid-auto { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+.mq2-cards .card { padding: 8px; border-radius: 16px; }
+.mq2-cards .card__media { border-radius: 12px; }
+.mq2-more .mq-head { margin-bottom: var(--sp-2); }
+@media (max-width: 720px) {
+  .mq2-cards .grid-auto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* ═══════════ Fidélité maquettes : bas de page (lecteur, pied, listes) ═══════════ */
+
+/* Casbah : lecteur posé comme une barre, doré sur marine. */
+:root[data-theme="casbah"] .player { padding-inline: 0; }
+:root[data-theme="casbah"] .pcard {
+  width: min(100% - 24px, 1168px);
+  border-radius: 14px 14px 0 0;
+  border-bottom: 0;
+  background: linear-gradient(180deg, rgba(14, 36, 64, 0.98), rgba(8, 22, 42, 0.98));
+  border-color: rgba(212, 162, 74, 0.45);
+}
+:root[data-theme="casbah"] .site-footer {
+  border-top: 3px double rgba(212, 162, 74, 0.45);
+}
+
+/* Blanche : cartes « Artistes à l'honneur » avec cœur et lecture visibles,
+   liste « Titres populaires » en lignes aérées. */
+:root[data-theme="blanche"] .mq2-artists .card__play,
+:root[data-theme="blanche"] .mq2-cards .card__play { box-shadow: 0 4px 12px rgba(15, 107, 79, 0.35); }
+:root[data-theme="blanche"] .mq2-popular .row-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #fbf8f0;
+  border: 1px solid rgba(60, 50, 20, 0.07);
+}
+:root[data-theme="blanche"] .mq2-popular .row-wrap:hover { background: #f4eee8; border-color: rgba(15, 107, 79, 0.25); }
+:root[data-theme="blanche"] .mq2-popular .row-item { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 2px; border: 0; background: transparent; text-align: start; color: inherit; cursor: pointer; }
+:root[data-theme="blanche"] .mq2-popular .row-item__img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: 0 0 auto; }
+:root[data-theme="blanche"] .mq2-popular .row-item__main { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+:root[data-theme="blanche"] .mq2-popular .row-item__title { font-weight: 800; color: #12322a; }
+:root[data-theme="blanche"] .mq2-popular .row-item__sub { font-size: var(--fs-xs); color: #5b6f66; }
+:root[data-theme="blanche"] .mq2-popular .row-wrap .btn--mini { color: #0f6b4f; }
+:root[data-theme="blanche"] .mq2-playlists { position: relative; overflow: hidden; }
+:root[data-theme="blanche"] .mq2-playlists::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -40px;
+  bottom: -40px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+:root[data-theme="blanche"] .mq2-banner { border-radius: 22px; }
+:root[data-theme="blanche"] .mq2-banner .btn--primary { background: #ffffff; color: #0b5540; }
+:root[data-theme="blanche"] .site-footer {
+  border-top: 1px solid rgba(15, 107, 79, 0.14);
+  background:
+    radial-gradient(900px 280px at 18% -10%, rgba(15, 107, 79, 0.07), transparent 62%),
+    #f4eee1;
+}
+:root[data-theme="blanche"] .pcard {
+  border-radius: 18px;
+  border: 1px solid rgba(15, 107, 79, 0.18);
+  background: rgba(255, 253, 247, 0.97);
+}
+
+/* Casbah : médaillons et cartes — cœur et compteurs dorés. */
+:root[data-theme="casbah"] .mq2-cards .card__play { background: linear-gradient(135deg, #e6ba63, #b5832b); color: #0a1b31; }
+:root[data-theme="casbah"] .mq--casbah .section__more,
+:root[data-theme="casbah"] .mq--casbah .btn--mini:hover { color: #e0b25a; }
+
+/* ═══════════ Fidélité maquettes : structure, proportions, images ═══════════ */
+
+/* Accueil maquettes (Casbah et Blanche) : les barres « En ce moment »,
+   « Dédicaces » et « Infos » restent visibles sous l'en-tête. */
+
+/* ── Casbah : héros haut, photo nocturne, médaillons à droite sur la photo ── */
+.mq-hero { min-height: clamp(520px, 50vw, 720px); }
+.mq-hero__inner { position: relative; }
+.mq-hero__media img { object-position: center 55%; }
+.mq-hero__media::after {
+  background: linear-gradient(90deg, rgba(6, 16, 32, 0.95) 0%, rgba(6, 16, 32, 0.84) 34%, rgba(6, 16, 32, 0.32) 64%, rgba(6, 16, 32, 0.06) 100%);
+}
+.mq-hero .mq-hero__title { font-size: clamp(2.5rem, 1.4rem + 3.9vw, 4.9rem); line-height: 0.98; }
+.mq-hero__desc { max-width: 42ch; }
+/* Bande ornementale dorée en tête du héros (motif losanges, comme la maquette). */
+.mq-hero__band {
+  top: 0;
+  bottom: auto;
+  height: 12px;
+  opacity: 0.9;
+  background:
+    repeating-linear-gradient(45deg, #d4a24a 0 4px, #0a1b31 4px 9px),
+    repeating-linear-gradient(-45deg, rgba(246, 221, 159, 0.6) 0 2px, transparent 2px 9px);
+  border-bottom: 1px solid rgba(246, 221, 159, 0.5);
+}
+@media (min-width: 901px) {
+  .mq-hero__medallions {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    gap: 18px;
+    z-index: 2;
+  }
+  .mq-medal { width: 156px; }
+  .mq-medal figcaption { font-size: 0.72rem; }
+}
+
+/* Casbah : « À l'écoute en ce moment » — 5 cartes égales, affiches 3/4. */
+@media (min-width: 861px) {
+  .mq-cards .grid-auto {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--sp-3);
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .mq-cards .card { flex: initial; min-width: 0; }
+}
+.mq-cards .card__media { aspect-ratio: 3 / 4; }
+.mq-cards .card__listen { display: none; }
+.mq-cards .card__foot { margin-top: auto; }
+
+/* ── Alger la Blanche : héros plus haut, portrait cadré, carte « Alger » ── */
+.mq2-hero { padding: clamp(22px, 3.4vw, 48px); }
+.mq2-hero .mq2-hero__title { font-size: clamp(2.6rem, 1.5rem + 3.7vw, 4.6rem); line-height: 0.95; }
+.mq2-hero__visual { min-height: 400px; }
+.mq2-hero__photo { inset: 0 0 0 15%; border-radius: 28px; }
+.mq2-hero__portrait { width: 36%; max-width: 205px; border-width: 6px; }
+.mq2-hero__portrait img { object-position: center 20%; }
+@media (min-width: 861px) {
+  .mq2-hero { min-height: 560px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); }
+}
+@media (max-width: 860px) {
+  .mq2-hero__visual { min-height: 300px; margin-top: 4px; }
+  .mq2-hero__photo { inset: 0 0 0 12%; border-radius: 22px; }
+  .mq2-hero__portrait { width: 33%; max-width: 140px; border-width: 4px; border-radius: 16px; bottom: 0; }
+  .mq2-hero__card { inset-inline-end: 0; bottom: 10px; max-width: 62%; padding: 6px 10px 6px 6px; gap: 8px; }
+  .mq2-hero__card img { width: 40px; height: 40px; }
+  .mq2-hero__card b { font-size: 0.78rem; }
+  .mq2-hero__card small { font-size: 0.64rem; }
+  .mq2-hero__live { top: 10px; inset-inline-end: 10px; padding: 6px 10px; font-size: 0.62rem; }
+}
+
+/* Bandeau bas : photo d'Alger en fond, voile vert. */
+.mq2-banner { min-height: 210px; }
+.mq2-banner__bg { object-position: center 55%; }
+.mq2-banner::after {
+  background: linear-gradient(90deg, rgba(8, 36, 27, 0.94) 0%, rgba(8, 36, 27, 0.78) 42%, rgba(8, 36, 27, 0.20) 100%);
+}
+
+/* ═══════════ Passe 2 : rapprochement des maquettes ═══════════ */
+
+/* Accueil maquettes : pas de boutons flottants (absents des maquettes). */
+:root.mq-home .fab-stack { display: none; }
+
+/* ── Casbah : titre or sur 3 lignes, médaillons groupés en bas à droite ── */
+.mq-hero { min-height: clamp(560px, 52vw, 760px); }
+.mq-hero__text { max-width: 640px; }
+.mq-hero .mq-hero__title {
+  font-size: clamp(2.7rem, 1rem + 5.6vw, 6.8rem);
+  line-height: 0.9;
+  background: linear-gradient(180deg, #fbe7b4 0%, #e8ba62 52%, #c18f3a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.5));
+}
+@media (min-width: 901px) {
+  .mq-hero__medallions {
+    position: absolute;
+    inset-inline-end: 0;
+    top: auto;
+    bottom: 14px;
+    transform: none;
+    align-items: flex-end;
+    gap: 20px;
+    z-index: 2;
+  }
+  .mq-medal { width: 166px; }
+  .mq-medal__ring img { width: 100%; }
+  .mq-medal:nth-child(2) { transform: translateY(-26px); }
+}
+
+/* ── Alger la Blanche : cartes « Artistes à l'honneur » de la maquette ── */
+.mq2-artist {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 107, 79, 0.10);
+  box-shadow: 0 4px 14px rgba(60, 50, 20, 0.07);
+  text-decoration: none;
+  color: #12322a;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.mq2-artist:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(60, 50, 20, 0.12); }
+.mq2-artist__pic {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4eee1;
+}
+.mq2-artist__pic img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.mq2-artist__fav {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #12322a;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+.mq2-artist__play {
+  position: absolute;
+  bottom: 8px;
+  inset-inline-end: 8px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #0f6b4f;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(15, 107, 79, 0.4);
+}
+.mq2-artist__name { margin-top: 10px; font-size: 0.95rem; font-weight: 800; color: #12322a; }
+.mq2-artist__role { margin-top: 2px; font-size: 0.74rem; color: #5b6f66; }
+
+/* Réglage « mouvement réduit » : on fige les barres d'égaliseur. */
+@media (prefers-reduced-motion: reduce) {
+  .mq-eq i { animation: none; }
+}
+
+/* ═══════════ Passe 3 : en-tête une ligne, titre or, médaillons ovales ═══════════ */
+
+/* ── En-tête des deux thèmes maquettes : navigation sur UNE ligne.
+      « Bouqalla » et « Ma radio » passent dans le menu « Plus » (liens
+      ajoutés dans index.html/onair.html avec la classe .nav-more__mq). ── */
+@media (min-width: 1024px) {
+  :root[data-theme="casbah"] .nav-more__mq,
+  :root[data-theme="blanche"] .nav-more__mq { display: inline-flex; }
+  :root[data-theme="casbah"] .site-header .nav > a[data-i18n="nav_bouqalla"],
+  :root[data-theme="casbah"] .site-header .nav > a[data-i18n="nav_myradio"],
+  :root[data-theme="blanche"] .site-header .nav > a[data-i18n="nav_bouqalla"],
+  :root[data-theme="blanche"] .site-header .nav > a[data-i18n="nav_myradio"] { display: none; }
+  :root[data-theme="casbah"] .site-header__inner .brand,
+  :root[data-theme="blanche"] .site-header__inner .brand { margin-inline-end: 18px; }
+  :root[data-theme="casbah"] .site-header__inner .nav,
+  :root[data-theme="blanche"] .site-header__inner .nav { gap: 0; justify-content: flex-start; }
+  :root[data-theme="casbah"] .site-header .nav__link,
+  :root[data-theme="blanche"] .site-header .nav__link { padding-inline: 7px; font-size: 0.82rem; }
+}
+
+/* ── Casbah : le groupe de médaillons ne touche plus les chiffres du héros ── */
+.mq-hero__cta { padding-inline: 22px; }
+.mq-hero__actions { gap: 14px; }
+.mq-hero__stats { gap: 14px; }
+.mq-stat b { font-size: 1.05rem; }
+.mq-stat small { font-size: 0.62rem; letter-spacing: 0.06em; }
+
+/* ── Casbah : bouton « En direct » marine cerclé d'or, pastille rouge ── */
+:root[data-theme="casbah"] .mq-live-btn {
+  min-height: 36px;
+  background: rgba(10, 27, 49, 0.55);
+  color: #f4ead6;
+  border: 1px solid rgba(224, 178, 90, 0.6);
+  box-shadow: none;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+:root[data-theme="casbah"] .mq-live-btn .dot-live,
+:root[data-theme="casbah"] .mq-live-btn .dot-live::after { background: #e5484d; }
+:root[data-theme="blanche"] .mq-live-btn .dot-live,
+:root[data-theme="blanche"] .mq-live-btn .dot-live::after { background: #ffffff; }
+
+/* ── Casbah : titre or sur 3 lignes, « L'Âme du » plus petit que « Chaabi » ── */
+.mq-hero .mq-hero__title {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+}
+.mq-hero__title > span {
+  display: block;
+  background: linear-gradient(180deg, #fbe7b4 0%, #e8ba62 52%, #c18f3a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.55));
+}
+.mq-hero__t1 { font-size: 0.6em; line-height: 1.1; }
+
+/* ── Casbah : frise géométrique dorée en tête et en pied de héros ── */
+.mq-hero__band {
+  top: 0;
+  bottom: auto;
+  height: 20px;
+  opacity: 1;
+  z-index: 4;
+  background-color: #0a1b31;
+  background-image:
+    linear-gradient(180deg, #e0b25a 0 1px, transparent 1px calc(100% - 1px), #e0b25a calc(100% - 1px)),
+    repeating-linear-gradient(45deg, #d4a24a 0 2px, transparent 2px 10px),
+    repeating-linear-gradient(-45deg, #c9932f 0 2px, transparent 2px 10px);
+  border-bottom: 1px solid rgba(224, 178, 90, 0.7);
+}
+.mq-hero::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 4;
+  height: 16px;
+  pointer-events: none;
+  background-color: #0a1b31;
+  background-image:
+    linear-gradient(180deg, #e0b25a 0 1px, transparent 1px calc(100% - 1px), #e0b25a calc(100% - 1px)),
+    repeating-linear-gradient(45deg, #d4a24a 0 2px, transparent 2px 10px),
+    repeating-linear-gradient(-45deg, #c9932f 0 2px, transparent 2px 10px);
+}
+
+/* ── Casbah : médaillons ovales cerclés d'or, noms sur plaques ── */
+@media (min-width: 901px) {
+  .mq-hero__medallions { bottom: 30px; gap: 22px; }
+  .mq-medal { width: 174px; }
+  .mq-medal:nth-child(2) { transform: translateY(-30px); }
+  .mq-medal:nth-child(3) { transform: translateY(-8px); }
+  .mq-medal__ring {
+    aspect-ratio: 3 / 4;
+    padding: 6px;
+    border-radius: 50%;
+    border: 2px solid #e0b25a;
+    background: radial-gradient(circle at 50% 35%, #16345a, #0a1b31 75%);
+    box-shadow:
+      0 0 0 3px #0a1b31,
+      0 0 0 5px rgba(224, 178, 90, 0.55),
+      0 14px 30px rgba(0, 0, 0, 0.55);
+  }
+  .mq-medal__ring img { height: 100%; aspect-ratio: auto; border-radius: 50%; }
+  .mq-medal figcaption {
+    margin-top: 10px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.74rem;
+    line-height: 1.25;
+    background: linear-gradient(180deg, #10294a, #0a1b31);
+    border: 1px solid rgba(224, 178, 90, 0.65);
+    box-shadow: 0 0 0 2px rgba(10, 27, 49, 0.85), 0 6px 14px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ── Casbah : titres de sections en italique, affiches un peu plus hautes ── */
+.mq--casbah .mq-section__title { font-style: italic; }
+.mq-cards .card__media { aspect-ratio: 5 / 6; }
+
+/* ── Alger la Blanche : pas d'étoile devant les titres de sections ── */
+.mq--blanche .mq-section__title::before { content: none; }
+
+/* Photo des artistes un peu plus haute, comme la maquette. */
+.mq2-artist__pic { aspect-ratio: 4 / 5; }
+
+/* Accent doré sous le titre (trait de pinceau de la maquette), en français. */
+.mq2-hero__title { position: relative; }
+@media (min-width: 861px) {
+  :root[lang="fr"] .mq2-hero__title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.9em;
+    width: 54%;
+    height: 0.16em;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M6 14 C60 4 130 20 190 12 C230 7 270 10 294 15' fill='none' stroke='%23c9932f' stroke-width='6' stroke-linecap='round' opacity='.85'/%3E%3Cpath d='M24 19 C90 12 170 22 262 16' fill='none' stroke='%23e6ba63' stroke-width='3' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+}
+
+/* ═══════════ Passe 4 : héros compacts, photo entière, médaillons ronds ═══════════ */
+
+/* ── Casbah : héros bas (≈ 490 px à 1440) pour montrer toute la photo 3:1 ── */
+.mq-hero { min-height: clamp(380px, 34vw, 520px); }
+.mq-hero__media img { object-position: center 62%; }
+.mq-hero__media::after {
+  background: linear-gradient(90deg, rgba(6, 16, 32, 0.93) 0%, rgba(6, 16, 32, 0.80) 30%, rgba(6, 16, 32, 0.36) 52%, rgba(6, 16, 32, 0.06) 76%, rgba(6, 16, 32, 0) 100%);
+}
+.mq-hero__inner { padding-block: clamp(34px, 3vw, 48px); }
+.mq-hero__eyebrow { font-size: 0.66rem; margin-bottom: 6px; }
+.mq-hero .mq-hero__title { font-size: clamp(2.5rem, 1.2rem + 4vw, 5.5rem); line-height: 0.9; }
+.mq-hero__t1 { font-size: 0.52em; line-height: 1.15; }
+.mq-hero__sub { font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.4rem); margin-top: 6px; }
+.mq-hero__desc { font-size: 0.92rem; margin-top: 8px; max-width: 40ch; }
+.mq-hero__actions { margin-top: 16px; gap: 12px; }
+.mq-hero__cta { min-height: 44px; padding-inline: 18px; font-size: 0.92rem; }
+.mq-stat .ic { width: 15px; height: 15px; margin-bottom: 0; }
+.mq-stat b { font-size: 0.95rem; }
+.mq-stat small { font-size: 0.58rem; }
+.mq-orn, .mq-dash { width: 28px; }
+@media (min-width: 901px) {
+  .mq-hero__text { max-width: min(620px, 60%); }
+}
+
+/* ── Casbah : frises géométriques dorées (tête et pied du héros) ── */
+.mq-hero__band,
+.mq-hero::after {
+  height: 24px;
+  background-color: #0b1e39;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' viewBox='0 0 32 24'%3E%3Crect width='32' height='24' fill='%230b1e39'/%3E%3Cpath d='M16 3 L29 12 L16 21 L3 12 Z' fill='none' stroke='%23d4a24a' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='12' r='2.4' fill='%23e6b860'/%3E%3Ccircle cx='0' cy='12' r='1.6' fill='%23d4a24a'/%3E%3Ccircle cx='32' cy='12' r='1.6' fill='%23d4a24a'/%3E%3Cpath d='M0 1 H32 M0 23 H32' stroke='%23e0b25a' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: auto 100%;
+  border: 0;
+  opacity: 1;
+}
+.mq-hero__band { top: 0; bottom: auto; z-index: 4; }
+.mq-hero::after { z-index: 4; }
+
+/* ── Casbah : médaillons ronds de tailles différentes, photos entières en sepia ── */
+@media (min-width: 901px) {
+  .mq-hero__medallions {
+    bottom: 40px;
+    inset-inline-end: 0;
+    gap: 14px;
+    align-items: flex-end;
+  }
+  .mq-hero__medallions::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -48%;
+    inset-inline-end: -40px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle at 50% 50%, rgba(224, 178, 90, 0.4) 0 1.5px, transparent 1.5px 16px);
+    -webkit-mask-image: radial-gradient(circle, transparent 30%, #000 36%, #000 72%, transparent 76%);
+    mask-image: radial-gradient(circle, transparent 30%, #000 36%, #000 72%, transparent 76%);
+    pointer-events: none;
+  }
+  .mq-medal { width: 154px; }
+  .mq-medal:nth-child(2) { width: 104px; transform: translateY(-36px); }
+  .mq-medal:nth-child(3) { width: 118px; transform: none; }
+  .mq-medal__ring {
+    aspect-ratio: 1;
+    padding: 5px;
+    border-radius: 50%;
+    border: 2px solid #e6b860;
+    background: radial-gradient(circle at 50% 35%, #1c3a60, #0a1b31 75%);
+    box-shadow:
+      0 0 0 3px #0a1b31,
+      0 0 0 5px rgba(224, 178, 90, 0.6),
+      0 0 0 7px rgba(10, 27, 49, 0.9),
+      0 12px 26px rgba(0, 0, 0, 0.55);
+  }
+  .mq-medal__ring img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 18%;
+    filter: sepia(0.55) contrast(1.04) brightness(0.96);
+  }
+  .mq-medal figcaption {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.64rem;
+    line-height: 1.2;
+    color: #f4ead6;
+    background: linear-gradient(180deg, #10294a, #0a1b31);
+    border: 1px solid rgba(224, 178, 90, 0.65);
+    box-shadow: 0 0 0 2px rgba(10, 27, 49, 0.85), 0 6px 14px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ── Alger la Blanche : carte héros compacte, photo large, portrait plus petit ── */
+.mq--blanche { padding-top: var(--sp-3); }
+.mq2-hero { min-height: 0; padding: clamp(16px, 2.2vw, 30px); gap: clamp(16px, 2vw, 28px); border-radius: 22px; }
+.mq2-hero__visual { min-height: 400px; }
+.mq2-hero__eyebrow { padding: 4px 10px; font-size: 0.64rem; }
+.mq2-hero .mq2-hero__title { font-size: clamp(1.9rem, 1.15rem + 2.5vw, 3.3rem); line-height: 0.95; margin-top: 12px; }
+.mq2-hero__sub { font-size: clamp(1rem, 0.85rem + 0.5vw, 1.3rem); margin-top: 4px; }
+.mq2-hero__desc { font-size: 0.92rem; margin-top: 8px; max-width: 40ch; }
+.mq2-hero__actions { margin-top: 14px; gap: 8px; }
+.mq2-hero__actions .btn { min-height: 40px; padding-inline: 16px; font-size: 0.9rem; }
+.mq2-hero__stats { margin-top: 14px; padding-top: 12px; gap: 24px; }
+.mq2-hero__stats b { font-size: 1rem; }
+.mq2-hero__stats small { font-size: 0.6rem; }
+.mq2-hero__live { top: 12px; inset-inline-end: 12px; padding: 6px 10px; font-size: 0.62rem; }
+.mq2-hero__card { inset-inline-end: 10px; bottom: 12px; max-width: 58%; padding: 6px 10px 6px 6px; gap: 8px; border-radius: 12px; }
+.mq2-hero__card img { width: 38px; height: 38px; border-radius: 8px; object-position: 16% center; }
+.mq2-hero__card b { font-size: 0.8rem; }
+.mq2-hero__card small { font-size: 0.64rem; }
+.mq2-hero__photo { inset: 0 0 0 8%; border-radius: 22px; }
+.mq2-hero__photo img { object-position: 25% center; }
+.mq2-hero__portrait { left: 2%; bottom: -2px; width: 30%; max-width: 150px; border-width: 5px; border-radius: 16px; }
+.mq2-hero__portrait img { object-position: center 26%; }
+@media (min-width: 861px) and (max-width: 1119px) {
+  .mq2-hero__visual { min-height: 320px; }
+  .mq2-hero__portrait { width: 34%; max-width: 130px; }
+}
+@media (max-width: 860px) {
+  .mq2-hero__visual { min-height: 260px; }
+  .mq2-hero__photo { inset: 0 0 0 14%; border-radius: 18px; }
+  .mq2-hero__portrait { width: 30%; max-width: 120px; border-width: 4px; left: 0; bottom: 0; }
+}
+
+/* ═══════════ Passe 5 : Casbah, fidélité à la maquette (en-tête, ornements, titre, médaillons) ═══════════ */
+
+/* ── En-tête plus haut, plus grand logo (les deux thèmes maquettes) ── */
+@media (min-width: 1024px) {
+  :root[data-theme="casbah"] .site-header__inner,
+  :root[data-theme="blanche"] .site-header__inner { min-height: 84px; }
+  :root[data-theme="casbah"] .brand-mq__name,
+  :root[data-theme="blanche"] .brand-mq__name { font-size: clamp(1.15rem, 0.6rem + 1.1vw, 1.75rem); }
+  :root[data-theme="casbah"] .brand-mq__sub,
+  :root[data-theme="blanche"] .brand-mq__sub { font-size: 0.64rem; letter-spacing: 0.24em; }
+  :root[data-theme="casbah"] .brand__mark,
+  :root[data-theme="blanche"] .brand__mark { width: 44px; height: 44px; }
+  :root[data-theme="casbah"] .site-header .nav__link,
+  :root[data-theme="blanche"] .site-header .nav__link { font-size: 0.84rem; padding-inline: 8px; }
+}
+
+/* ── Casbah : héros un peu plus haut, grand titre à la maquette ── */
+.mq-hero { min-height: clamp(410px, 37vw, 580px); }
+.mq-hero__inner { padding-block: clamp(34px, 2.6vw, 46px); }
+.mq-hero .mq-hero__title { font-size: clamp(2.7rem, 1.2rem + 5vw, 6.3rem); line-height: 0.88; }
+.mq-hero__t1 { font-size: 0.46em; font-style: italic; line-height: 1.1; }
+.mq-hero__eyebrow { font-size: 0.68rem; letter-spacing: 0.26em; margin-bottom: 2px; }
+.mq-hero__sub { font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.5rem); margin-top: 8px; }
+.mq-hero__desc { font-size: 0.94rem; margin-top: 10px; max-width: 38ch; }
+.mq-hero__actions { margin-top: 18px; gap: 14px; }
+.mq-hero__cta { min-height: 50px; padding-inline: 24px; font-size: 1rem; gap: 10px; }
+.mq-hero__stats { gap: 16px; padding-inline-start: 16px; border-inline-start: 1px solid rgba(224, 178, 90, 0.4); }
+.mq-stat b { font-size: 1.05rem; }
+.mq-stat small { font-size: 0.6rem; }
+
+/* Ornement de l'accroche : filet doré terminé par une étoile. */
+.mq-hero__eyebrow .mq-orn {
+  width: 54px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='14' viewBox='0 0 60 14'%3E%3Cpath d='M0 7 H36' stroke='%23e0b25a' stroke-width='1.3'/%3E%3Cpath d='M46 1 L48.4 4.6 L52.8 4.6 L49.2 7.2 L50.6 11.2 L46 8.6 L41.4 11.2 L42.8 7.2 L39.2 4.6 L43.6 4.6 Z' fill='%23e6b860'/%3E%3Ccircle cx='37' cy='7' r='1.4' fill='%23e0b25a'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mq-hero__eyebrow .mq-orn:last-child { transform: scaleX(-1); }
+
+/* Fioriture dorée sous le titre. */
+.mq-hero__title { position: relative; }
+.mq-hero__title::after {
+  content: '';
+  display: block;
+  width: 62%;
+  max-width: 270px;
+  height: 16px;
+  margin-top: 4px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='16' viewBox='0 0 260 16'%3E%3Cg fill='none' stroke='%23d9ab55' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M6 8 C46 2 86 14 124 8'/%3E%3Cpath d='M254 8 C214 2 174 14 136 8'/%3E%3Cpath d='M112 8 C118 3 124 3 128 6'/%3E%3Cpath d='M148 8 C142 3 136 3 132 6'/%3E%3C/g%3E%3Cpath d='M130 3 L135 8 L130 13 L125 8 Z' fill='%23e0b25a'/%3E%3C/svg%3E") left center / contain no-repeat;
+}
+
+/* ── Casbah : ornements du héros (panneau gauche, bandeau haut, bandeau bas à rosace) ── */
+.mq-hero__frame { display: none; }
+.mq-hero__media::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 2;
+  width: 64px;
+  background-color: #0d2342;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d2342'/%3E%3Cg fill='none' stroke='%23c9a25a' stroke-width='1.3' opacity='.8'%3E%3Cpath d='M32 6 L58 32 L32 58 L6 32 Z'/%3E%3Cpath d='M32 14 L50 32 L32 50 L14 32 Z'/%3E%3Cpath d='M32 2 V62 M2 32 H62'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='5' fill='%23e0b25a' opacity='.9'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23e0b25a' opacity='.6'/%3E%3Ccircle cx='64' cy='0' r='3' fill='%23e0b25a' opacity='.6'/%3E%3Ccircle cx='0' cy='64' r='3' fill='%23e0b25a' opacity='.6'/%3E%3Ccircle cx='64' cy='64' r='3' fill='%23e0b25a' opacity='.6'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  border-inline-end: 2px solid rgba(224, 178, 90, 0.75);
+  box-shadow: 6px 0 18px rgba(6, 16, 32, 0.6);
+}
+@media (max-width: 900px) {
+  .mq-hero__media::before { display: none; }
+}
+.mq-hero__band,
+.mq-hero::after {
+  background-color: #0d2342;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Crect width='56' height='28' fill='%230d2342'/%3E%3Cg fill='none' stroke='%23c9a25a' stroke-width='1.2' opacity='.85'%3E%3Cpath d='M28 3 L53 14 L28 25 L3 14 Z'/%3E%3Cpath d='M28 9 L42 14 L28 19 L14 14 Z'/%3E%3Cpath d='M0 14 H3 M53 14 H56'/%3E%3C/g%3E%3Ccircle cx='28' cy='14' r='2.4' fill='%23e0b25a'/%3E%3Ccircle cx='0' cy='14' r='2' fill='%23e0b25a'/%3E%3Ccircle cx='56' cy='14' r='2' fill='%23e0b25a'/%3E%3Cpath d='M0 1.5 H56 M0 26.5 H56' stroke='%23e0b25a' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: auto 100%;
+}
+.mq-hero__band { height: 30px; top: 0; bottom: auto; z-index: 4; }
+.mq-hero::after {
+  height: 48px;
+  z-index: 4;
+  background-color: #0d2342;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='48' viewBox='0 0 180 48'%3E%3Cpath d='M90 2 L120 24 L90 46 L60 24 Z' fill='%230b1e39' stroke='%23e0b25a' stroke-width='1.8'/%3E%3Cpath d='M90 9 L109 24 L90 39 L71 24 Z' fill='none' stroke='%23d4a24a' stroke-width='1.3'/%3E%3Ccircle cx='90' cy='24' r='3.6' fill='%23e6b860'/%3E%3Cpath d='M6 24 H56 M124 24 H174' stroke='%23e0b25a' stroke-width='1.5'/%3E%3Ccircle cx='6' cy='24' r='2.2' fill='%23e0b25a'/%3E%3Ccircle cx='174' cy='24' r='2.2' fill='%23e0b25a'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Crect width='56' height='28' fill='%230d2342'/%3E%3Cg fill='none' stroke='%23c9a25a' stroke-width='1.2' opacity='.85'%3E%3Cpath d='M28 3 L53 14 L28 25 L3 14 Z'/%3E%3Cpath d='M28 9 L42 14 L28 19 L14 14 Z'/%3E%3Cpath d='M0 14 H3 M53 14 H56'/%3E%3C/g%3E%3Ccircle cx='28' cy='14' r='2.4' fill='%23e0b25a'/%3E%3Ccircle cx='0' cy='14' r='2' fill='%23e0b25a'/%3E%3Ccircle cx='56' cy='14' r='2' fill='%23e0b25a'/%3E%3Cpath d='M0 1.5 H56 M0 26.5 H56' stroke='%23e0b25a' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, repeat-x;
+  background-position: center, center;
+  background-size: 180px 100%, auto 100%;
+}
+
+/* ── Casbah : médaillons plus grands, cadre doré ciselé, photo sépia ── */
+@media (min-width: 901px) {
+  .mq-hero__medallions { bottom: 62px; inset-inline-end: 0; gap: 10px; align-items: flex-end; }
+  .mq-hero__medallions::before {
+    width: 460px;
+    height: 460px;
+    top: -54%;
+    inset-inline-end: -50px;
+  }
+  .mq-medal { width: 178px; }
+  .mq-medal:nth-child(2) { width: 116px; transform: translateY(-44px); }
+  .mq-medal:nth-child(3) { width: 128px; transform: translateY(-4px); }
+  .mq-medal__ring {
+    position: relative;
+    padding: 6px;
+    border: 2px solid #e6b860;
+    background: radial-gradient(circle at 50% 35%, #f1e6cc, #cbb789 82%);
+    box-shadow:
+      0 0 0 3px #0a1b31,
+      0 0 0 5px rgba(224, 178, 90, 0.75),
+      0 0 0 8px #0a1b31,
+      0 14px 30px rgba(0, 0, 0, 0.6);
+  }
+  .mq-medal__ring::before {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, rgba(240, 200, 119, 0.95) 0 2.6deg, rgba(224, 178, 90, 0.22) 2.6deg 5.2deg);
+    -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+    mask-image: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px));
+    pointer-events: none;
+  }
+  .mq-medal__ring img { filter: sepia(0.82) contrast(1.06) brightness(0.94); }
+  .mq-medal figcaption { font-size: 0.68rem; padding: 5px 11px; margin-top: 12px; }
+}
+
+/* En-tête maquettes : la nav reste sur UNE ligne malgré le logo plus grand. */
+@media (min-width: 1024px) {
+  :root[data-theme="casbah"] .site-header__inner .nav,
+  :root[data-theme="blanche"] .site-header__inner .nav { flex-wrap: nowrap; }
+  :root[data-theme="casbah"] .site-header .nav__link,
+  :root[data-theme="blanche"] .site-header .nav__link { font-size: 0.8rem; padding-inline: 6px; }
+  :root[data-theme="casbah"] .site-header__inner .brand,
+  :root[data-theme="blanche"] .site-header__inner .brand { margin-inline-end: 12px; }
+}
+
+/* Casbah 901–1160 px : le texte du héros s'écarte du panneau arabesque gauche. */
+@media (min-width: 901px) and (max-width: 1160px) {
+  .mq-hero__inner { padding-inline-start: 92px; padding-block: 36px 64px; }
+  .mq-hero__text { max-width: 56%; }
+}
+
+/* En-tête maquettes : place pour le bouton EN DIRECT, nav jamais recouverte. */
+@media (min-width: 1024px) {
+  :root[data-theme="casbah"] .mq-live-btn,
+  :root[data-theme="blanche"] .mq-live-btn { min-height: 34px; font-size: 0.66rem; padding-inline: 11px; gap: 6px; }
+  :root[data-theme="casbah"] .site-header .header-actions,
+  :root[data-theme="blanche"] .site-header .header-actions { gap: 5px; flex: 0 0 auto; }
+  :root[data-theme="blanche"] .site-header .nav > a[data-i18n="nav_qacidates"],
+  :root[data-theme="casbah"] .site-header .nav > a[data-i18n="nav_qacidates"] { min-width: 0; }
+}
+@media (min-width: 1024px) and (max-width: 1240px) {
+  :root[data-theme="blanche"] .brand-mq__name { font-size: 1.15rem; }
+  :root[data-theme="blanche"] .site-header .nav__link,
+  :root[data-theme="casbah"] .site-header .nav__link { font-size: 0.75rem; padding-inline: 5px; }
+}
+
+/* ═══════════ Passe 7 : lisibilité Casbah (mobile) ═══════════ */
+/* Bandeau bas du héros (48 px) : sur mobile, il recouvrait les libellés
+   CHANSONS / ARTISTES / ÉMISSIONS. On réserve la place sous les chiffres. */
+@media (max-width: 900px) {
+  :root[data-theme="casbah"] .mq-hero__inner { padding-bottom: 72px; }
+}
+
+/* ═══════════ Passe 6 : photo Blanche nette, podcasts jouables, bouqalla Casbah ═══════════ */
+/* Photo recadrée dédiée (alger-hero-*.webp) : cadrage centré, plus de zoom flou. */
+.mq2-hero__photo img { object-position: center; }
+/* Bouqalla du jour (Casbah, Blanche) : panneau lisible, centré sur grand écran. */
+.mq--casbah #mq-cas-bouqalla,
+.mq--blanche #mq2-bouqalla { max-width: 820px; }
+
+/* ═══════════ Passe 8 : fonds de réserve des images (Qacidates, cartes basses) ═══════════ */
+/* Avant le chargement d'une image (ou pour une Qacidate sans image), la zone
+   n'est plus vide : motif de losanges + note de musique, aux couleurs du thème. */
+:root[data-theme="casbah"] .card__media {
+  background-color: #0b1e33;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 3 53 28 28 53 3 28Z' fill='none' stroke='%23d4a24a' stroke-opacity='.3' stroke-width='1.2'/%3E%3Ccircle cx='28' cy='28' r='2.4' fill='%23d4a24a' fill-opacity='.32'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #17345a 0%, #0d2138 55%, #0a1b31 100%);
+  background-size: 56px 56px, 100% 100%;
+  background-position: center;
+}
+:root[data-theme="blanche"] .card__media {
+  background-color: #efe8d7;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 3 53 28 28 53 3 28Z' fill='none' stroke='%230f6b4f' stroke-opacity='.22' stroke-width='1.2'/%3E%3Ccircle cx='28' cy='28' r='2.4' fill='%230f6b4f' fill-opacity='.24'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #f9f4e8 0%, #eee6d2 100%);
+  background-size: 56px 56px, 100% 100%;
+  background-position: center;
+}
+/* Note de musique seule au centre (la vignette de repli garde le motif du thème). */
+:root[data-theme="casbah"] .card__media::before {
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M27 44V22l16-3v20' fill='none' stroke='%23e6ba63' stroke-opacity='.85' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='44' r='4' fill='%23e6ba63' fill-opacity='.85'/%3E%3Ccircle cx='40' cy='39' r='4' fill='%23e6ba63' fill-opacity='.85'/%3E%3C/svg%3E");
+  background-size: 34% 34%;
+}
+:root[data-theme="blanche"] .card__media::before {
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M27 44V22l16-3v20' fill='none' stroke='%230f6b4f' stroke-opacity='.8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='44' r='4' fill='%230f6b4f' fill-opacity='.8'/%3E%3Ccircle cx='40' cy='39' r='4' fill='%230f6b4f' fill-opacity='.8'/%3E%3C/svg%3E");
+  background-size: 34% 34%;
+}
+
+/* ═══════════ Passe 9 : contraste textes Blanche ═══════════ */
+/* Onglet du bas désactivé (« En ce moment ») : gris-vert foncé lisible. */
+:root[data-theme="blanche"] .bottom-nav__item:disabled { opacity: 0.8; color: #33463f; }
+
+/* ═══════════ Passe 10 : lisibilité héros Casbah sur tablette (768 px) ═══════════ */
+/* Le voile du héros laissait passer la lanterne claire sous les chiffres
+   (CHANSONS / ARTISTES / ÉMISSIONS). Voile renforcé à gauche et en haut. */
+@media (min-width: 601px) and (max-width: 900px) {
+  :root[data-theme="casbah"] .mq-hero__media::after {
+    background:
+      linear-gradient(180deg, rgba(6, 18, 34, 0.78) 0%, rgba(6, 18, 34, 0.72) 48%, rgba(6, 18, 34, 0.94) 100%),
+      linear-gradient(90deg, rgba(6, 18, 34, 0.78) 0%, rgba(6, 18, 34, 0.50) 58%, rgba(6, 18, 34, 0.12) 100%);
+  }
+}
+
+/* ═══════════ Passe 11 : focus clavier visible (en-tête + boutons ▶) ═══════════ */
+/* En-tête : anneau 3 px, écarté de 3 px du bouton, d'une couleur différente
+   de la bordure du bouton (crème sur Casbah, vert foncé sur Blanche). */
+:root[data-theme="casbah"] .site-header .btn--icon:focus-visible {
+  outline: 3px solid #f8edd6;
+  outline-offset: 3px;
+}
+:root[data-theme="blanche"] .site-header .btn--icon:focus-visible {
+  outline: 3px solid #0b5540;
+  outline-offset: 3px;
+}
+/* Cartes : contour 3 px autour de l'image, et anneau net autour de la pastille ▶. */
+:root[data-theme="casbah"] .card__media:focus-visible,
+:root[data-theme="blanche"] .card__media:focus-visible {
+  outline-width: 3px;
+  outline-offset: 3px;
+}
+:root[data-theme="casbah"] .card__media:focus-visible .card__play {
+  box-shadow: 0 0 0 2px #0a1b31, 0 0 0 5px #f8edd6, 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+:root[data-theme="blanche"] .card__media:focus-visible .card__play {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 5px #0b5540, 0 6px 14px rgba(15, 107, 79, 0.35);
+}
+/* Pastille ▶ des podcasts : blanc sur le panneau vert (Blanche), crème sur Casbah. */
+:root[data-theme="blanche"] .mq2-pod__play:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+:root[data-theme="casbah"] .mq2-pod__play:focus-visible {
+  outline: 3px solid #f8edd6;
+  outline-offset: 2px;
+}
+
+/* ═══════════ Passe 12 : héros de démarrage (coquille Vertige) ═══════════ */
+/* index.html et onair.html contiennent le héros de démarrage du thème Vertige
+   (anti-CLS). Casbah et Blanche ne l'affichent jamais : on le masque dès la
+   première peinture. Son image porte loading="lazy" et n'est donc pas
+   téléchargée chez eux. */
+:root[data-theme="casbah"] #view > .hero,
+:root[data-theme="blanche"] #view > .hero { display: none; }
+
+/* ═══════════ Passe 13 : Alger la Blanche — héros et vignettes plus compacts ═══════════ */
+/* Héros : moins haut, titre et textes plus petits, portrait et carte réduits. */
+.mq--blanche { padding-top: var(--sp-2); }
+.mq2-hero { padding: clamp(12px, 1.6vw, 22px); gap: clamp(12px, 1.5vw, 20px); border-radius: 20px; }
+.mq2-hero__visual { min-height: 280px; }
+.mq2-hero__eyebrow { padding: 3px 9px; font-size: 0.6rem; }
+.mq2-hero .mq2-hero__title { font-size: clamp(1.5rem, 0.9rem + 2vw, 2.5rem); margin-top: 8px; }
+.mq2-hero__sub { font-size: clamp(0.92rem, 0.8rem + 0.4vw, 1.15rem); margin-top: 2px; }
+.mq2-hero__desc { font-size: 0.88rem; margin-top: 6px; }
+.mq2-hero__actions { margin-top: 10px; gap: 8px; }
+.mq2-hero__actions .btn { min-height: 38px; padding-inline: 14px; font-size: 0.86rem; }
+.mq2-hero__stats { margin-top: 10px; padding-top: 10px; gap: 20px; }
+.mq2-hero__stats b { font-size: 0.95rem; }
+.mq2-hero__stats small { font-size: 0.56rem; }
+.mq2-hero__live { top: 10px; inset-inline-end: 10px; padding: 5px 9px; font-size: 0.58rem; }
+.mq2-hero__portrait { max-width: 118px; border-width: 4px; border-radius: 14px; }
+.mq2-hero__card { inset-inline-end: 8px; bottom: 10px; padding: 5px 9px 5px 5px; gap: 7px; }
+.mq2-hero__card img { width: 30px; height: 30px; border-radius: 7px; }
+.mq2-hero__card b { font-size: 0.74rem; }
+.mq2-hero__card small { font-size: 0.6rem; }
+@media (min-width: 861px) and (max-width: 1119px) {
+  .mq2-hero__visual { min-height: 220px; }
+  .mq2-hero__portrait { max-width: 100px; }
+}
+@media (max-width: 860px) {
+  .mq2-hero__visual { min-height: 190px; }
+  .mq2-hero__portrait { max-width: 92px; }
+}
+/* Cartes et vignettes plus petites : artistes à l'honneur, podcasts, populaires. */
+.mq2-artists .grid-auto { gap: var(--sp-2); }
+.mq2-artists .card { padding: 6px; border-radius: 14px; }
+.mq2-artists .card__media { aspect-ratio: 4 / 3; border-radius: 10px; }
+.mq2-artists .card__title { font-size: 0.86rem; }
+.mq2-artists .card__sub { font-size: 0.76rem; }
+.mq2-pod img { width: 42px; height: 42px; border-radius: 10px; }
+:root[data-theme="blanche"] .mq2-popular .row-item__img { width: 42px; height: 42px; border-radius: 8px; }

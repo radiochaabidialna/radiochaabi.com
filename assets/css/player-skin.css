@@ -1,0 +1,279 @@
+/* =========================================================
+   Radio Chaabi v2 — lecteur « carte compacte »
+   Inspiré de la capture fournie : vignette à gauche, forme d'onde
+   et commandes à droite, badge Radio Chaabi, thème sombre doré.
+   Aucune ressource externe. Tous les IDs/Contrôles existants sont
+   conservés (voir index.html).
+   ========================================================= */
+
+/* ── Conteneur du dock ───────────────────────────────── */
+.player {
+  display: flex;
+  justify-content: center;
+}
+
+/* Carte compacte (dock + vue agrandie) */
+.pcard,
+.npcard {
+  pointer-events: auto;
+  display: grid;
+  gap: 12px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 12px;
+  /* Verre translucide : le contenu de la page reste visible derrière. */
+  background: linear-gradient(150deg, rgba(24, 28, 38, 0.76), rgba(10, 12, 18, 0.70));
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  color: #f8fafc;
+  --gold: #fbbf24;
+  --gold-2: #f59e0b;
+  /* Temps et sous-titres : assez clairs pour rester lisibles sur le verre
+     sombre, même posé sur un thème clair (light, ios). */
+  --ink-muted: #cbd5e1;
+}
+
+/* ── Dock ──────────────────────────────────────────────
+   Dock compact : pochettes + textes + commandes sur une même ligne au
+   bureau ; sur mobile, textes et pastilles en haut, puis la progression,
+   puis les commandes (le curseur de volume passe dans le lecteur agrandi). */
+.pcard {
+  width: min(560px, calc(100vw - 32px));
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  overflow: hidden; /* rien ne sort du cadre */
+}
+
+.pcard__cover {
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  background: #161a24;
+}
+
+.pcard__body {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head head"
+    "texts controls"
+    "wave controls";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 2px;
+}
+
+.pcard__head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pcard__brand,
+.npcard__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.pcard__dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 16%, transparent);
+}
+.pcard__more {
+  border: 0; background: rgba(255, 255, 255, 0.08); color: #e2e8f0;
+  font-size: 0.95rem; line-height: 1; cursor: pointer; padding: 0 6px;
+  height: 24px; min-height: 24px; min-width: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px; flex: 0 0 auto;
+}
+/* Les deux pastilles du dock (fermer ✕ / agrandir ⋮) restent groupées à
+   droite, sans étirer le titre de la marque. */
+.pcard__head-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+.pcard__more:hover { color: var(--gold); }
+
+/* Titres : la ligne du haut porte le titre (ou « Émission n°… - invité … »),
+   celle du bas l'interprète / l'invité selon le type de média. */
+.pcard__texts { grid-area: texts; display: grid; gap: 1px; min-width: 0; }
+.pcard__title {
+  margin: 0; font-size: 0.84rem; font-weight: 800;
+  color: #ffffff; line-height: 1.25;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+.pcard__sub {
+  margin: 0; font-size: 0.72rem;
+  color: var(--ink-muted); line-height: 1.25;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcard__vol { width: 64px; accent-color: var(--gold); min-height: 24px; flex: 0 0 auto; }
+
+.pcard__wave,
+.np__timeline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.pcard__wave { grid-area: wave; }
+.player__time,
+.np__time {
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  flex: 0 0 auto;
+  min-width: 26px;
+}
+
+.pcard__controls,
+.np__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+.pcard__controls { grid-area: controls; flex-wrap: nowrap; }
+.np__controls { flex-wrap: wrap; gap: 8px; }
+.pcard__controls .btn--icon {
+  width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0;
+}
+.pcard__controls .btn--round {
+  width: 42px; height: 42px; min-width: 42px; min-height: 42px;
+}
+
+.pcard__fav.is-on,
+#np-fav.is-on svg { fill: var(--gold); color: var(--gold); }
+
+/* ── Forme d'onde ───────────────────────────────────── */
+.pcard .seek,
+.npcard .seek { height: 20px; }
+.pcard .seek__track,
+.npcard .seek__track {
+  position: relative; height: 20px; border-radius: 0;
+  background: none; overflow: visible;
+}
+.pcard .seek__track::before,
+.npcard .seek__track::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.45) 0 2px, transparent 2px 5px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+.pcard .seek__fill,
+.npcard .seek__fill {
+  position: absolute; inset: 0; width: 100% !important; border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 2px, var(--gold-2) 2px 5px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0);
+}
+.pcard .seek__knob,
+.npcard .seek__knob {
+  width: 10px; height: 10px; background: var(--gold);
+  border: 2px solid #0b0d12;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 20%, transparent);
+  opacity: 1;
+}
+
+/* Boutons sur fond sombre */
+.pcard .btn--icon,
+.npcard .btn--icon {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  min-width: 28px; min-height: 28px;
+}
+.pcard .btn--icon:hover,
+.npcard .btn--icon:hover { background: rgba(255, 255, 255, 0.16); }
+.pcard .btn--round,
+.npcard .btn--round {
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  color: #1a1206;
+  min-width: 36px; min-height: 36px;
+  box-shadow: 0 6px 20px rgba(251, 191, 36, 0.35);
+}
+.pcard .btn--round:hover { transform: scale(1.06); }
+
+/* ── Vue agrandie : même carte, en grand ───────────── */
+.np {
+  background: rgba(5, 7, 12, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+}
+.np__inner { display: contents; } /* l'ancien conteneur n'est plus utilisé */
+.np__bg { opacity: 0.16; }
+
+.npcard {
+  position: relative;
+  width: min(620px, 94vw);
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 18px;
+  padding: 16px;
+  border-radius: 16px;
+}
+.npcard .np__cover {
+  width: 180px; height: 180px;
+  border-radius: 8px; object-fit: cover;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  background: #161a24;
+}
+.npcard__body { min-width: 0; display: grid; gap: 10px; align-content: center; }
+.npcard__head { display: flex; align-items: center; justify-content: space-between; }
+.np__texts { display: grid; gap: 2px; text-align: left; }
+.np__title { font-size: 1.05rem; font-weight: 800; margin: 0; }
+.np__artist { font-size: 0.8rem; margin: 0; color: var(--ink-muted); }
+.npcard .np__play { min-width: 48px; min-height: 48px; }
+.np__extras {
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 8px;
+}
+.npcard input[type="range"].volume { accent-color: var(--gold); width: 90px; }
+
+@media (max-width: 640px) {
+  .npcard { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .npcard .np__cover { width: min(200px, 60vw); height: auto; aspect-ratio: 1; }
+  .npcard__body { width: 100%; }
+  .np__texts { text-align: center; }
+
+  /* Dock mobile : trois rangées compactes (textes, progression, boutons). */
+  .pcard {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .pcard__cover { width: 44px; height: 44px; }
+  .pcard__body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "texts head"
+      "wave wave"
+      "controls controls";
+    column-gap: 6px;
+    row-gap: 4px;
+  }
+  .pcard__brand { display: none; }
+  .pcard__head { justify-content: flex-end; }
+  .pcard__vol { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard .btn--round:hover { transform: none; }
+}

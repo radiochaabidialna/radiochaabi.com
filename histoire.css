@@ -1,0 +1,268 @@
+/* =========================================================
+   Radio Chaabi — histoire.html « Mémoire du Chaâbi »
+   Design v2 : mêmes tokens que le site (assets/css/tokens.css)
+   → Cairo, bleu andalou --brand, surfaces/bordures thèmes clair/sombre.
+   La page charge tokens.css + base.css du site : rien de codé en dur.
+   ========================================================= */
+
+/* ── Sélecteur de langue ─────────────────────────────── */
+.lang-switch {
+  position: fixed; top: 12px; right: 14px; z-index: 60;
+  display: flex; gap: 2px; padding: 3px;
+  background: var(--surface-solid); border: 1px solid var(--border-strong);
+  border-radius: 999px; box-shadow: var(--shadow-lg);
+}
+.lang-switch button {
+  border: 0; background: transparent; color: var(--text-muted); cursor: pointer;
+  font: 700 var(--fs-xs)/1 var(--font-sans);
+  padding: 7px 12px; border-radius: 999px;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.lang-switch button:hover { color: var(--text); background: var(--surface-hover); }
+.lang-switch button[aria-pressed="true"] { background: var(--brand-strong); color: var(--brand-ink); }
+
+/* ── Un seul bloc de langue visible ──────────────────── */
+[data-lang-block] { display: none; }
+body[data-lang="fr"] [data-lang-block="fr"] { display: block; }
+body[data-lang="ar"] [data-lang-block="ar"] { display: block; }
+body[data-lang="en"] [data-lang-block="en"] { display: block; }
+
+/* ── Conteneur commun (base.css/layout.css ne le définissent pas) ── */
+.container { width: min(1180px, 92%); margin-inline: auto; }
+
+/* ── Structure générale ──────────────────────────────── */
+.mem-page { max-width: 1180px; margin: 0 auto; padding: 0 var(--sp-5) var(--sp-8); }
+.mem-topbar {
+  display: flex; justify-content: space-between; gap: var(--sp-4);
+  background: var(--surface-solid); color: var(--text);
+  padding: var(--sp-2) var(--sp-5); padding-right: 150px;
+  font: 700 var(--fs-xs)/1.2 var(--font-sans);
+  text-transform: uppercase; letter-spacing: .08em;
+}
+.mem-topbar span:last-child { color: var(--text-muted); font-weight: 600; }
+
+.mem-brand {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-4); padding: var(--sp-5) 0 var(--sp-3);
+  border-bottom: 1px solid var(--border); margin-bottom: var(--sp-6);
+}
+.mem-logo { font: 800 var(--fs-2xl)/1 var(--font-sans); color: var(--text); letter-spacing: -.04em; }
+.mem-logo span { color: var(--brand); }
+.mem-tagline { color: var(--text-muted); font-style: italic; font-size: var(--fs-md); }
+
+/* Barre de navigation : sticky, verre, scroll horizontal sur mobile. */
+.mem-nav {
+  position: sticky; top: 0; z-index: 55;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+  margin-bottom: var(--sp-6);
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+:root[data-theme="dark"] .mem-nav, :root[data-theme="glass"] .mem-nav,
+:root[data-theme="nuit"] .mem-nav {
+  box-shadow: 0 1px 0 var(--border);
+}
+
+/* ── thème clair de CETTE page : blanc classique ───────
+   Les tokens du site (light) utilisent un fond azuré (#f1f6fd) :
+   sur la page Mémoire, où l'image du héros et le fond azuré se
+   mélangent, on veut un vrai blanc, sobre et lisible. */
+:root[data-theme="light"] body,
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-soft: #f5f7fb;
+  --surface-hover: #f7fafc;
+}
+:root[data-theme="light"] body { background: var(--bg); }
+.mem-nav > .container {
+  display: flex; gap: var(--sp-2) var(--sp-4); align-items: center;
+  overflow-x: auto; scrollbar-width: none;
+  padding-block: var(--sp-3);
+}
+.mem-nav > .container::-webkit-scrollbar { display: none; }
+.mem-nav a {
+  color: var(--text-muted); text-decoration: none; font-weight: 700;
+  font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em;
+  padding: var(--sp-2) 0; border-bottom: 2px solid transparent;
+  white-space: nowrap; flex: 0 0 auto;
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.mem-nav a:hover { color: var(--text); }
+.mem-nav a[aria-current="page"] { color: var(--accent-ink); border-bottom-color: var(--brand); }
+
+/* Bouton de thème flottant (même famille que le sélecteur de langue). */
+.theme-switch {
+  position: fixed; bottom: 16px; right: 14px; z-index: 60;
+  display: flex; align-items: center; gap: 6px; padding: 8px 14px;
+  background: var(--surface-solid); border: 1px solid var(--border-strong);
+  border-radius: 999px; box-shadow: var(--shadow-lg); cursor: pointer;
+  color: var(--text); font: 700 var(--fs-xs)/1 var(--font-sans);
+}
+.theme-switch:hover { border-color: var(--brand); color: var(--brand); }
+.theme-switch .ic { width: 16px; height: 16px; }
+
+/* ── Héro : photo du port d'Alger vue de la Casbah (sans texte) + plaque
+   de titre lisible, comme les héros de section du site : coins arrondis 20 px,
+   ombre, plaque en verre clair/sombre selon les tokens du thème. */
+.mem-hero { position: relative; border-radius: 20px; overflow: hidden; background: var(--bg-soft); box-shadow: var(--shadow-lg); }
+.mem-hero img { display: block; width: 100%; height: clamp(200px, 30vw, 340px); object-fit: cover; object-position: 50% 40%; }
+.mem-hero-copy { position: absolute; inset: 0; display: flex; align-items: flex-end; }
+.mem-hero-copy > .container { display: flex; }
+.mem-hero-box {
+  margin: var(--sp-4) 0; max-width: min(560px, 100%);
+  padding: var(--sp-3) var(--sp-5); border-radius: 16px;
+  background: color-mix(in srgb, var(--surface-solid) 94%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid var(--border); box-shadow: var(--shadow-md);
+}
+.mem-hero-box h1 { margin: 0 0 2px; font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.15; color: var(--text); }
+.mem-hero-box p { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.45; }
+
+.mem-credit { margin: var(--sp-2) 0 0; font-size: var(--fs-xs); color: var(--text-muted); line-height: 1.5; }
+.mem-credit a { color: inherit; text-decoration: underline; }
+.mem-credit a:hover { color: var(--text); }
+
+/* ── Intro ───────────────────────────────────────────── */
+.mem-kicker {
+  color: var(--accent-ink); font-weight: 800; text-transform: uppercase;
+  letter-spacing: .12em; font-size: var(--fs-xs); margin-bottom: var(--sp-2);
+}
+.mem-intro { padding: var(--sp-7) 0 var(--sp-5); text-align: center; }
+.mem-intro h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-xl); color: var(--text); }
+.mem-intro .lead { margin: 0 auto; max-width: 62ch; color: var(--text-muted); line-height: 1.7; }
+
+/* ── Cartes (grille du site) ─────────────────────────── */
+.mem-cards {
+  display: grid; gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  width: 100%; max-width: 1080px; margin-inline: auto;
+  margin-block: var(--sp-5) var(--sp-7);
+}
+.mem-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: var(--sp-5);
+  box-shadow: var(--card-shadow, var(--shadow-md));
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.mem-card:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.mem-card .icon { font-size: 1.6rem; margin-bottom: var(--sp-2); }
+.mem-card h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-lg); color: var(--text); }
+.mem-card p { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.65; }
+
+/* ── Archives ────────────────────────────────────────── */
+.mem-archive-wrap { margin-bottom: var(--sp-7); }
+.mem-archive-wrap .archive-grid {
+  display: grid; gap: var(--sp-6);
+  grid-template-columns: 1.1fr 1fr;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 24px; padding: var(--sp-6);
+}
+.mem-archive-wrap h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-xl); color: var(--text); }
+.mem-archive-wrap > .archive-grid > div > p { margin: 0; color: var(--text-muted); line-height: 1.7; }
+.mem-archive-list { display: grid; gap: var(--sp-2); align-content: start; }
+.mem-archive-list a {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3);
+  color: var(--text); text-decoration: none;
+  background: var(--surface-hover); border: 1px solid var(--border);
+  border-radius: 12px; padding: var(--sp-3) var(--sp-4);
+  font-weight: 700; font-size: var(--fs-sm);
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.mem-archive-list a:hover { border-color: var(--brand); color: var(--brand); }
+.mem-archive-list a span:last-child { color: var(--brand); }
+
+/* ── Section histoire du Chaâbi ──────────────────────── */
+.mem-history { padding: var(--sp-6) 0 var(--sp-4); }
+.mem-history__title { margin: 0 0 var(--sp-3); font-size: var(--fs-xl); color: var(--text); }
+.mem-history__lead { margin: 0 0 var(--sp-5); color: var(--text-muted); line-height: 1.7; }
+.mem-history__grid {
+  display: grid; gap: var(--sp-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mem-history__card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: var(--sp-5);
+}
+.mem-history__card--full { grid-column: 1 / -1; }
+.mem-history__card h3 { margin: 0 0 var(--sp-3); font-size: var(--fs-lg); color: var(--text); }
+.mem-history__card h3 small { color: var(--text-muted); font-weight: 600; font-size: var(--fs-sm); }
+.mem-history__card ul, .mem-history__card ol { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--sp-2); }
+.mem-history__card li { color: var(--text-muted); line-height: 1.65; font-size: var(--fs-sm); }
+.mem-history__card li strong { color: var(--text); }
+.mem-history__card > p { margin: var(--sp-3) 0 0; color: var(--text-muted); line-height: 1.65; font-size: var(--fs-sm); }
+.mem-history__two-col { display: grid; gap: var(--sp-5); grid-template-columns: 1fr 1fr; }
+.mem-history__quote {
+  margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4);
+  border-left: 3px solid var(--brand); background: var(--surface-hover);
+  border-radius: 0 12px 12px 0; color: var(--text); font-style: italic; line-height: 1.65; font-size: var(--fs-sm);
+}
+[dir="rtl"] .mem-history__quote { border-left: 0; border-right: 3px solid var(--brand); border-radius: 12px 0 0 12px; }
+
+/* Timeline « Évolution » */
+.mem-timeline { list-style: none; padding: 0 !important; counter-reset: era; position: relative; }
+.mem-timeline li {
+  position: relative; padding: 0 0 var(--sp-3) var(--sp-6);
+  border-left: 2px solid var(--border);
+}
+.mem-timeline li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.mem-timeline li::before {
+  content: ""; position: absolute; left: -7px; top: 4px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--brand); box-shadow: 0 0 0 3px var(--surface);
+}
+.mem-timeline__era {
+  display: inline-block; margin-left: -1.55rem; margin-right: var(--sp-2);
+  background: var(--brand-strong); color: var(--brand-ink);
+  font-weight: 800; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em;
+  padding: 2px 10px; border-radius: 999px; vertical-align: middle;
+}
+[dir="rtl"] .mem-timeline li { padding: 0 var(--sp-6) var(--sp-3) 0; border-left: 0; border-right: 2px solid var(--border); }
+[dir="rtl"] .mem-timeline li::before { left: auto; right: -7px; }
+[dir="rtl"] .mem-timeline__era { margin-left: var(--sp-2); margin-right: -1.55rem; }
+
+/* ── Appel à contribution ────────────────────────────── */
+.mem-cta { text-align: center; padding: var(--sp-5) 0 var(--sp-6); }
+.mem-cta h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-xl); color: var(--text); }
+.mem-cta .lead { margin: 0 auto var(--sp-5); max-width: 56ch; color: var(--text-muted); line-height: 1.7; }
+.mem-btn {
+  display: inline-block; padding: var(--sp-3) var(--sp-6);
+  background: var(--brand); color: var(--brand-ink);
+  font-weight: 800; border-radius: 999px; text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.mem-btn:hover { background: var(--brand-strong); }
+.mem-btn--ghost { background: transparent; color: var(--text); border: 1px solid var(--border-strong); }
+.mem-btn--ghost:hover { border-color: var(--brand); color: var(--brand); background: var(--surface-hover); }
+.mem-cta-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; }
+
+
+/* ── Pied de page ────────────────────────────────────── */
+.mem-footer {
+  display: flex; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap;
+  border-top: 1px solid var(--border); padding-top: var(--sp-4);
+  color: var(--text-muted); font-size: var(--fs-xs);
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 860px) {
+  .mem-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mem-archive-wrap .archive-grid { grid-template-columns: 1fr; }
+  .mem-history__grid { grid-template-columns: 1fr; }
+  .mem-history__two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .mem-cards { grid-template-columns: 1fr; }
+  .mem-brand { flex-direction: column; align-items: flex-start; }
+  .mem-topbar span:last-child { display: none; }
+  .lang-switch { top: 8px; right: 8px; }
+  .mem-hero img { height: 190px; }
+  .mem-hero-box { margin: var(--sp-3) 0; padding: var(--sp-2) var(--sp-4); }
+  .mem-hero-box h1 { font-size: 1.25rem; }
+  .mem-hero-box p { font-size: var(--fs-xs); }
+
+  .mem-history__card { padding: var(--sp-4); }
+  .mem-timeline li { padding-left: var(--sp-5); }
+  .mem-timeline__era { display: block; margin-left: -1.35rem; margin-bottom: var(--sp-1); }
+  [dir="rtl"] .mem-timeline li { padding-left: 0; padding-right: var(--sp-5); }
+  [dir="rtl"] .mem-timeline__era { margin-left: 0; margin-right: -1.35rem; }
+}

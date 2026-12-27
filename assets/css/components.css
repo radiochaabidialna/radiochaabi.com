@@ -1,0 +1,2472 @@
+/* =========================================================
+   Radio Chaabi v2 — COMPOSANTS
+   Un composant = une définition. Zéro !important, zéro surcharge
+   par emplacement : la carte s'adapte à son CONTENEUR.
+   ========================================================= */
+
+/* ── Icônes (sprite SVG locale, aucun CDN) ────────────── */
+.ic {
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ic--sm { width: 0.95em; height: 0.95em; }
+
+/* ═══════════════════════ BOUTONS ═══════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r-full);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.btn:active { transform: scale(0.97); }
+
+/* Dégradé commun des boutons pleins : assez sombre pour que le libellé
+   (--brand-ink) garde ≥ 4,5:1 dans les thèmes où la marque est verte. */
+.btn--primary,
+.btn--round {
+  background: linear-gradient(135deg, var(--brand-strong), color-mix(in srgb, var(--brand-strong) 78%, #000));
+  color: var(--brand-ink);
+}
+
+.btn--primary { box-shadow: var(--shadow-sm); }
+
+.btn--primary:hover { filter: brightness(1.06); color: var(--brand-ink); }
+
+.btn--ghost {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.btn--ghost:hover { background: var(--surface-hover); color: var(--text); }
+
+.btn--icon {
+  padding: 0;
+  width: 44px;
+  min-width: 44px;
+  border-radius: var(--r-full);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.btn--icon:hover { color: var(--text); background: var(--surface-hover); }
+
+.btn--icon.is-active { color: var(--accent-ink); border-color: var(--border-strong); }
+
+.btn--round {
+  width: 52px;
+  min-width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: var(--r-full);
+  box-shadow: var(--shadow-md);
+}
+
+/* ═══════════════════════ CARTE ═════════════════════════ */
+/* Le composant central : s'adapte à la largeur de SON conteneur. */
+.card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--sp-2);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: var(--surface-blur);
+  box-shadow: var(--card-shadow, var(--glass-edge));
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.card.is-playing {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 1px var(--brand), var(--shadow-md);
+}
+
+.card__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--bg-soft);
+  /* cible tactile : toute la surface */
+  min-height: 0;
+}
+
+.card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur) var(--ease);
+}
+
+/* <picture> WebP : même boîte que l'image seule. */
+.card__pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Vignette de repli (carte sans image ou URL cassée) ──
+   Le fond reprend le dégradé de la marque + une note de musique dorée
+   (SVG inline en data URI : aucune requête réseau). */
+.card__media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  background-color: var(--bg-soft);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M27 44V22l16-3v20' fill='none' stroke='%23f5b942' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='44' r='4' fill='%23f5b942'/%3E%3Ccircle cx='40' cy='39' r='4' fill='%23f5b942'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, color-mix(in srgb, var(--brand) 22%, var(--bg-soft)), var(--bg-soft));
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 44% 44%, 100% 100%;
+}
+
+.card__media:has(.card__img--placeholder)::before,
+.card__media.is-broken::before { display: block; }
+
+.card__img--placeholder,
+.card__media.is-broken .card__img {
+  visibility: hidden;
+}
+
+/* Image cassée hors carte (« Coup de cœur » de l'accueil) : on masque
+   l'image morte et on affiche la même vignette note dorée. */
+.panel__media.is-broken::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-md);
+  background-color: var(--bg-soft);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M27 44V22l16-3v20' fill='none' stroke='%23f5b942' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='44' r='4' fill='%23f5b942'/%3E%3Ccircle cx='40' cy='39' r='4' fill='%23f5b942'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, color-mix(in srgb, var(--brand) 22%, var(--bg-soft)), var(--bg-soft));
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 70% 70%, 100% 100%;
+}
+.panel__media.is-broken img { display: none; }
+
+/* Portraits d'artistes : cadrage sur le visage */
+.card[data-kind="artiste"] .card__img { object-position: center 22%; }
+
+.card:hover .card__img { transform: scale(1.04); }
+
+/* Voile dégradé au survol : donne de la profondeur à la vignette et détache
+   la pastille de lecture / la durée, quel que soit le fond de l'image. */
+.card__media::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 48%;
+  z-index: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 10, 16, 0.5) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.card:hover .card__media::after,
+.card:focus-within .card__media::after { opacity: 1; }
+
+.card__play {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: var(--sp-2);
+  inset-inline-end: var(--sp-2);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-full);
+  background: var(--brand-strong);
+  color: var(--brand-ink);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.card:hover .card__play,
+.card:focus-within .card__play { opacity: 1; transform: none; }
+
+/* Sur tablette tactile, la pastille play est toujours visible */
+@media (hover: none) {
+  .card__play { opacity: 1; transform: none; }
+}
+
+.card__dur {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: var(--sp-2);
+  inset-inline-start: var(--sp-2);
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-full);
+  background: rgba(10, 12, 18, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* ── TOP ÉCOUTES : pastilles de classement (/top) ──
+   Le wrapper .top-slot porte la pastille en surimpression de la carte ;
+   les trois premiers arborent une médaille (or/argent/bronze), les autres
+   prennent simplement la couleur d'accent du thème actif. */
+.top-slot { position: relative; }
+
+.top-rank {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: var(--sp-2);
+  inset-inline-end: var(--sp-2);
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.top-rank--1 { background: #f0b429; border-color: #f0b429; color: #14161c; }
+.top-rank--2 { background: #c3cad6; border-color: #c3cad6; color: #14161c; }
+.top-rank--3 { background: #cd8a56; border-color: #cd8a56; color: #14161c; }
+
+.card__title {
+  /* Deux lignes maximum : les titres longs (« SOIRÉE COMPLÈTE À EL HARRACHE »,
+     « Émission n°139 »…) restent lisibles sans casser l'alignement des cartes
+     voisines — la hauteur de deux lignes est réservée quelle que soit la
+     longueur réelle, donc les pieds de carte restent alignés sur une ligne. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+}
+
+.card__sub {
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+/* Bouton « Écouter » de la carte : écoute directe depuis la liste. */
+.card__listen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+  margin-top: var(--sp-2);
+}
+.card__listen .btn {
+  gap: 6px;
+}
+.card__listen-ic {
+  display: inline-flex;
+}
+.card.is-playing .card__listen-btn {
+  background: var(--accent-ink);
+  color: #fff;
+}
+
+.card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-2);
+  /* `auto` pousse le pied au bas de la carte : les cartes d'une même ligne
+     (étirées à la hauteur de la plus haute) gardent leurs compteurs alignés,
+     sans réserver une ligne vide sous les titres courts. */
+  margin-top: auto;
+  padding-top: var(--sp-2);
+}
+
+/* Invités d'une émission : une pastille cliquable par nom */
+.card__guests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
+}
+
+.guest-chip {
+  min-width: auto;
+  min-height: 26px;
+  padding: 1px var(--sp-2);
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guest-chip:hover { border-color: var(--border-strong); }
+
+/* Rangée de mesures de la carte : vues, « j’aime », commentaires. */
+.card__stats {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.card__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 2px var(--sp-1);
+  white-space: nowrap;
+}
+
+/* Compteurs INTERACTIFS : mêmes mesures que .card__stat, mais ce sont des
+   boutons (vue enregistrée côté API, « j’aime » public) — donc curseur, focus
+   et état actif visibles. */
+.stat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+  min-height: 30px;
+  padding: 2px var(--sp-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-full);
+  background: none;
+  color: inherit;
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.stat-btn:hover { background: var(--surface-hover); color: var(--text); }
+
+.stat-btn.is-active {
+  color: var(--accent-ink);
+  border-color: var(--border-strong);
+  background: var(--accent-soft);
+}
+
+/* Un cœur « aimé » se remplit : l’état ne dépend pas seulement d’une couleur. */
+.stat-btn--like.is-active .ic { fill: currentColor; }
+
+.stat-btn__n { font-weight: 700; }
+
+/* Signature d’un commentaire ou d’une dédicace : le NOM est l’information
+   principale, la date passe au second plan. */
+.byline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.byline__label {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.byline__name { color: var(--text); font-size: var(--fs-md); }
+
+.card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  flex: 0 0 auto;
+}
+
+/* Boutons d'action compacts (favori / partage) dans une carte */
+.btn--mini {
+  width: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: var(--r-full);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+}
+
+.btn--mini:hover { color: var(--text); background: var(--surface-hover); }
+.btn--mini[aria-pressed="true"] { color: var(--accent-ink); }
+.btn--mini.is-active { color: var(--accent-ink); }
+
+/* `--mini` est réservé aux boutons d'icône (34 px carrés) : un bouton qui
+   porte un libellé se compacte avec `--sm`, qui garde le texte lisible. */
+.btn--sm {
+  min-height: 36px;
+  padding: var(--sp-1) var(--sp-3);
+  font-size: var(--fs-xs);
+}
+
+/* Au delà de 220 px de conteneur, on peut afficher plus d'infos.
+   Container query : la carte s'adapte à sa colonne, pas au viewport. */
+@container (min-width: 220px) {
+  .card { padding: var(--sp-3); }
+  .card__title { font-size: var(--fs-md); }
+  .card__sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; }
+}
+
+/* Colonnes vraiment étroites : on masque les mesures plutôt que de les
+   tasser. Le seuil est bas car la container query mesure la zone de
+   CONTENU de la carte (largeur moins le rembourrage). */
+@container (max-width: 129px) {
+  .card__stats { display: none; }
+}
+
+/* ═══════════════════════ PASTILLES ═════════════════════ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+}
+
+/* ═══════════════════════ COMPTEUR DE VISITES ═════════════
+   Posé sous le bandeau de chiffres du héros. Il n'est affiché qu'à l'admin
+   connecté (le serveur renvoie `admin:false` à tout autre visiteur) : la
+   pastille n'apparaît donc jamais dans une capture d'un simple visiteur. */
+.visits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1) var(--sp-4);
+  width: fit-content;
+  margin: var(--sp-3) auto 0;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.visits__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+}
+
+.visits__item b {
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.chip--accent {
+    /* Fond blanc assez opaque pour que le bleu nuit reste lisible (≥ 4,5:1)
+       même posé sur une surface sombre (thèmes dark, glass, nuit). */
+    background: rgb(255 255 255 / 86%);
+    border-color: var(--border-strong);
+    color: #153178;
+}
+
+/* Bandeau de chiffres de l'accueil : volontairement DISCRET — la donnée est
+   informative, elle ne doit pas dominer le héros (chiffres plus petits qu'un
+   titre de section, casse compacte). */
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 64px;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.stat__value {
+  font-size: var(--fs-md);
+  font-weight: 900;
+  line-height: var(--lh-tight);
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__label {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-full);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* Pastille « direct » */
+.dot-live {
+  position: relative;
+  display: inline-flex;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--r-full);
+  background: var(--live);
+}
+
+.dot-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--live);
+  animation: pulse 1.6s var(--ease) infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Égaliseur animé */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.eq i {
+  width: 3px;
+  height: 30%;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: eq 1s var(--ease) infinite alternate;
+}
+
+.eq i:nth-child(2) { animation-delay: 0.15s; }
+.eq i:nth-child(3) { animation-delay: 0.3s; }
+.eq i:nth-child(4) { animation-delay: 0.45s; }
+
+.eq.is-paused i { animation-play-state: paused; height: 30%; }
+
+@keyframes eq {
+  from { height: 25%; }
+  to { height: 100%; }
+}
+
+/* ═══════════════════════ PANNEAUX ══════════════════════ */
+.panel {
+  padding: var(--sp-4);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: var(--surface-blur);
+  box-shadow: var(--card-shadow, var(--glass-edge));
+}
+
+.panel--prose { max-width: none; }
+
+.panel__label {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-ink);
+}
+
+/* Bouqalla : chaque langue porte SA couleur — l'arabe, la phonétique et le
+   français ne se confondent plus. */
+.panel__ar {
+  display: block;
+  /* Bouqalla : mot vedette → Amiri (plus grand, plus de caractère). */
+  font-family: var(--font-ar-title);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-loose);
+  margin-block: var(--sp-2);
+  color: var(--bouq-ar);
+}
+
+.panel__ph {
+  display: block;
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--bouq-ph);
+  border-inline-start: 3px solid var(--bouq-ph);
+  padding-inline-start: var(--sp-3);
+}
+
+.panel__fr {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-loose);
+  color: var(--bouq-fr);
+}
+
+/* Traduction anglaise de la bouqalla : même structure que le français,
+   couleur de thème distincte (une couleur par langue). */
+.panel__en {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-loose);
+  color: var(--bouq-en);
+}
+
+.quote {
+  font-size: var(--fs-md);
+  line-height: var(--lh-loose);
+}
+
+.quote__meta {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.rating { color: var(--brand); letter-spacing: 2px; }
+
+/* ═══════════════════════ LISTE (résultats) ═════════════ */
+.rows { display: grid; gap: var(--sp-2); }
+
+/* Sur une fiche (artiste, invité), une liste en UNE colonne laissait un grand
+   vide à droite. On répartit les rangées en colonnes : les passages
+   (émissions / interviews) sur deux colonnes, le répertoire sur trois.
+   Sur écran étroit, tout repasse en une seule colonne. */
+.rows--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rows--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 720px) {
+  .rows--2,
+  .rows--3 { grid-template-columns: 1fr; }
+}
+
+/* Passages mis en avant (émissions et interviews d'une fiche) : le rang devient
+   une vraie carte accentue, plus grande que les listes ordinaires. */
+.rows--feature { gap: var(--sp-3); }
+
+.rows--feature .row-item {
+  padding: var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow, var(--glass-edge));
+}
+
+.rows--feature .row-item:hover {
+  border-color: var(--border-strong);
+  border-inline-start-color: var(--accent-ink);
+}
+
+.rows--feature .row-item__img {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-md);
+}
+
+.rows--feature .row-item__title { font-size: var(--fs-md); }
+.rows--feature .row-item__sub { font-size: var(--fs-sm); }
+
+.row-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-2);
+  border-radius: var(--card-radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  text-align: start;
+  transition: background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.row-item:hover { background: var(--surface-hover); border-color: var(--border); }
+
+.row-item__img {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--r-sm);
+  object-fit: cover;
+}
+
+/* Titre et sous-titre l'un SOUS l'autre : sans `display: block`, les deux
+   spans se collaient sur la même ligne (« YOUM EL DJEMAAAbdelkader chaou »). */
+.row-item__main { min-width: 0; flex: 1 1 auto; display: block; }
+.row-item__title { display: block; font-size: var(--fs-sm); font-weight: 700; }
+.row-item__sub { display: block; font-size: var(--fs-xs); color: var(--text-muted); }
+
+/* Ligne + signet favori : le bouton est un FRÈRE de la ligne (lien/bouton
+   principal) — jamais imbriqué (HTML invalide). */
+.row-wrap { display: flex; align-items: stretch; gap: var(--sp-1); min-width: 0; }
+.row-wrap .row-item { flex: 1 1 auto; min-width: 0; }
+.row-wrap .btn--mini { flex: 0 0 auto; align-self: center; }
+
+/* ══════════════ PETIT CADRE (piles sauvegardées) ═══════
+   Sur l'accueil, « Mes favoris » et « Derniers écoutés » tiennent côte à côte,
+   chacun dans son petit cadre — l'esprit du « petit cadre » de la v1. Un cadre
+   = un titre compact, un bouton « Vider » discret et sa liste de lignes.
+   Les deux piles étaient auparavant empilées pleine largeur, ce qui donnait une
+   page déséquilibrée. */
+.saved-pair {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .saved-pair { grid-template-columns: 1fr 1fr; }
+}
+
+/* Une seule pile remplie : son cadre occupe toute la largeur au lieu de
+   laisser une case vide à côté (l'autre cadre est masqué). */
+.saved-pair--single { grid-template-columns: 1fr; }
+
+.frame {
+  padding: var(--sp-3) var(--sp-3) var(--sp-2);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: var(--surface-blur);
+  box-shadow: var(--card-shadow, var(--glass-edge));
+}
+
+.frame__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+  padding-inline: var(--sp-2);
+}
+
+.frame__title {
+  font-size: var(--fs-md);
+  font-weight: 800;
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: var(--sp-2);
+}
+
+/* Un lien texte, pas un bouton 44 px : le « Vider » reste discret dans le
+   cadre. L'override de min-width/hauteur bat la règle tactile globale de
+   base.css sans !important (spécificité de classe). */
+.frame__clear {
+  margin-inline-start: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--accent-ink);
+  border-radius: var(--r-sm);
+}
+
+.frame__clear:hover { background: var(--accent-soft); }
+
+/* ═══════════════════════ SQUELETTE ════════════════════ */
+.skeleton {
+  border-radius: var(--r-md);
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-hover) 50%, var(--surface) 75%);
+  background-size: 220% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
+}
+
+.skeleton-card { aspect-ratio: 3 / 4; }
+.skeleton-panel { height: 168px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .eq i, .dot-live::after { animation: none; }
+}
+
+/* ═══════════════════════ BARRE DE PROGRESSION ══════════ */
+.seek {
+  position: relative;
+  flex: 1 1 auto;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  min-width: 60px;
+  cursor: pointer;
+}
+
+.seek__track {
+  width: 100%;
+  height: 5px;
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+
+.seek__fill {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand), var(--brand-strong));
+}
+
+.seek__knob {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--r-full);
+  background: var(--brand);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+  pointer-events: none;
+}
+
+.seek:hover .seek__knob,
+.seek:focus-visible .seek__knob { opacity: 1; }
+
+input[type="range"].volume {
+  width: 84px;
+  accent-color: var(--brand);
+  min-height: 24px;
+}
+
+/* ═══════════════════════ TOAST ════════════════════════ */
+.toast {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(var(--player-h, 0px) + var(--bn-h, 0px) + var(--sp-4));
+  z-index: var(--z-toast);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast__msg {
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-full);
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+/* ═══════════════════════ MODALE ═══════════════════════ */
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .dialog { align-items: center; padding: var(--sp-4); }
+}
+
+.dialog__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 14, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.dialog__panel {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 86dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 640px) {
+  .dialog__panel { border-radius: var(--r-lg); }
+}
+
+.dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.dialog__body { padding: var(--sp-4); overflow-y: auto; }
+
+/* ═══════════════════════ FORMULAIRES ══════════════════ */
+.field { display: grid; gap: var(--sp-1); }
+
+.field label { font-size: var(--fs-xs); font-weight: 700; color: var(--text-muted); }
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: var(--fs-sm);
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible { border-color: var(--border-strong); }
+
+/* Un champ posé DANS une rangée partage la ligne avec son bouton : sans cette
+   règle, `width: 100%` du champ repoussait le bouton à la ligne suivante. */
+.row > .input,
+.row > .select,
+.row > .textarea {
+  flex: 1 1 220px;
+  width: auto;
+  min-width: 0;
+}
+
+/* ── Formulaires « sympathiques » ───────────────────────
+   Deux colonnes sur grand écran (moins de défilement, moins monotone), une
+   seule sur mobile. Les libellés réagissent au focus, les champs obligatoires
+   portent un astérisque discret, et le regroupement « arabe » est séparé par
+   un filet : on comprend d'un coup d'œil quoi remplir et dans quel ordre. */
+.form-grid {
+  display: grid;
+  gap: var(--sp-3) var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.field--full { grid-column: 1 / -1; }
+
+.field:focus-within label { color: var(--text); }
+
+.field label .req {
+  color: var(--accent-ink);
+  font-weight: 800;
+  margin-inline-start: 2px;
+}
+
+.input::placeholder,
+.textarea::placeholder { color: var(--text-muted); opacity: 0.72; }
+
+.input:hover,
+.textarea:hover { border-color: var(--border-strong); }
+
+/* Titre de sous-section à l'intérieur d'un formulaire (ex. « en arabe »). */
+.form-group-label {
+  grid-column: 1 / -1;
+  margin-top: var(--sp-1);
+  padding-top: var(--sp-3);
+  border-top: 1px dashed var(--border);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.form-group-label .opt {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+/* Le bouton d'envoi occupe toute la largeur : cible large, claire. */
+.form-actions { display: flex; }
+.form-actions .btn { width: 100%; justify-content: center; }
+
+.form-privacy {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.form-privacy svg { flex: 0 0 auto; }
+
+/* Un formulaire ne s'étale jamais sur toute la page : largeur confortable
+   (une colonne de lecture), centré quand il est seul, et hauteur bornée —
+   « plein écran dans les deux sens », ce n'était pas très visuel. */
+form.panel {
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+  max-height: none;
+}
+
+/* Dans une grille à plusieurs panneaux, le formulaire partage la ligne avec
+   ses voisins : il remplit alors sa colonne (pas de plafond). */
+.grid-panels > form.panel { max-width: none; }
+
+/* Les zones de texte restent compactes : au-delà, le formulaire s'étire sur
+   toute la hauteur de l'écran sans rien apporter. L'utilisateur peut toujours
+   agrandir verticalement s'il le souhaite. */
+.textarea { resize: vertical; max-height: 220px; }
+
+/* ── Formulaires : langues repliées, note en étoiles, retour d'envoi ── */
+.form-more {
+  grid-column: 1 / -1;
+  border-top: 1px dashed var(--border);
+  padding-top: var(--sp-3);
+}
+.form-more > summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: var(--sp-2);
+  font-size: var(--fs-xs); font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease);
+}
+.form-more > summary::-webkit-details-marker { display: none; }
+.form-more > summary::after {
+  content: '+'; font-size: 1rem; line-height: 1; color: var(--brand);
+}
+.form-more[open] > summary { color: var(--text); margin-bottom: var(--sp-3); }
+.form-more[open] > summary::after { content: '−'; }
+.form-more > summary:hover { color: var(--text); }
+.form-more > summary:focus-visible {
+  outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px;
+}
+.form-more > .form-grid { margin-top: var(--sp-2); }
+
+.form-ok {
+  display: flex; align-items: center; gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid color-mix(in srgb, var(--ok) 55%, var(--border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ok) 14%, var(--surface));
+  color: var(--text); font-weight: 700; font-size: var(--fs-sm);
+}
+
+.rate { border: 0; padding: 0; margin: 0; }
+.rate legend {
+  padding: 0; margin-bottom: var(--sp-1);
+  font-size: var(--fs-sm); font-weight: 700; color: var(--text);
+}
+.rate__stars { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 2px; }
+.rate__opt { position: relative; cursor: pointer; display: inline-flex; }
+.rate__opt input {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; opacity: 0; cursor: pointer;
+}
+.rate__opt span[aria-hidden] {
+  font-size: 1.8rem; line-height: 1; color: var(--border-strong);
+  transition: color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.rate__opt:hover span[aria-hidden] { transform: scale(1.1); }
+.rate__opt input:checked ~ .rate__opt span[aria-hidden], .rate__opt input:checked + span[aria-hidden] {
+  color: #d99a00;
+}
+.rate__opt input:focus-visible + span[aria-hidden] {
+  outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px;
+}
+
+/* Barre de tri / filtre des pages de liste (chansons, émissions, qacidates). */
+.list-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: center;
+}
+.list-tools__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.list-tools__select {
+  width: auto;
+  min-width: 150px;
+  max-width: 100%;
+  padding-block: 8px;
+}
+
+.list-meta {
+  margin: 0; color: var(--text-muted); font-size: var(--fs-sm); font-weight: 600;
+}
+.link-list { display: grid; gap: var(--sp-2); }
+.link-row {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3);
+  color: var(--text); text-decoration: none;
+  background: var(--surface-hover); border: 1px solid var(--border);
+  border-radius: 12px; padding: var(--sp-3) var(--sp-4);
+  font-weight: 700; font-size: var(--fs-sm);
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.link-row:hover { border-color: var(--brand); color: var(--brand); }
+.link-row span:last-child { color: var(--brand); }
+
+/* ═══════════════════════ ÉTAT VIDE / ERREUR ═══════════ */
+.empty {
+  padding: var(--sp-5);
+  border-radius: var(--r-md);
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+  text-align: center;
+  font-size: var(--fs-sm);
+}
+
+/* ── Ma radio : enrichissements ────────────────────────── */
+/* Récap personnel sous le hero (2 puces + astuce si vide). */
+.mr-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.mr-summary__item b {
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+  margin-inline-end: 4px;
+}
+.mr-summary__sep { color: var(--text-muted); opacity: .6; }
+.mr-summary__hint { flex-basis: 100%; font-size: var(--fs-xs); }
+
+/* Bandeau « Continuer l’écoute » : ligne + bouton reprendre. */
+/* Suggestions en grille : 2 cartes par ligne sur écran étroit, 3 au-delà
+   (container query, comme .grid-auto — 100 % fluide, aucune media query). */
+/* .rows-grid : la même grille réutilisable PARTOUT on veut des « mini-cartes
+   » (favoris, derniers écoutés, recherche, antenne…). Découplée de Ma radio
+   pour servir sur toutes les pages. */
+.mr-suggest-grid,
+.rows-grid {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+@container (min-width: 900px) {
+  .mr-suggest-grid,
+  .rows-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  }
+}
+.mr-suggest-grid .row-item,
+.rows-grid .row-item { height: 100%; }
+.mr-continue {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+.mr-continue .row-item { flex: 1; background: transparent; }
+
+/* États vides illustrés (Ma radio) : icône + texte + geste. */
+.mr-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-6) var(--sp-4);
+}
+.mr-empty .ic { width: 28px; height: 28px; opacity: .55; }
+.mr-empty__cta { margin-top: var(--sp-1); }
+
+/* Bloc « Mes données » (Ma radio) : deux boutons de remise à zéro. */
+.mr-data {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+/* ═══════════════════════ QACIDATES ════════════════════ */
+.hero-fiche {
+  display: grid;
+  gap: var(--sp-4);
+  align-items: center;
+}
+
+@media (min-width: 720px) {
+  .hero-fiche { grid-template-columns: 220px minmax(0, 1fr); }
+}
+
+.hero-fiche__cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border-strong);
+}
+
+.hero-fiche__title { font-size: var(--fs-2xl); font-weight: 900; }
+.hero-fiche__ar {
+  /* Titre arabe des fiches (chanson, artiste, qacidate) → Amiri. */
+  font-family: var(--font-ar-title);
+  font-size: var(--fs-xl);
+  color: var(--accent-ink);
+  margin-top: var(--sp-1);
+}
+.hero-fiche__sub { font-size: var(--fs-md); color: var(--text-muted); margin-top: var(--sp-2); }
+
+/* Fiche émission « recommandée » (30/10) : hero resserré — la couverture
+   ne vole plus la vedette au lecteur — puis bandeau d'écoute pleine largeur.
+   @720px la grille passe à 180px : il reste largement la place du n°/date. */
+@media (min-width: 720px) {
+  .hero-fiche--compact { grid-template-columns: 180px minmax(0, 1fr); }
+}
+
+.fiche-listen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+  padding: var(--sp-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+/* Le bouton principal s'étale : c'est l'action reine de la fiche MP3. */
+.fiche-listen .btn--primary {
+  flex: 1 1 240px;
+  min-width: 240px;
+  justify-content: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-lg);
+  padding-block: var(--sp-3);
+}
+
+/* Nuage de mesures clés (Instruments, Poésie, Thème…) — 4 colonnes au plus. */
+.facts {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(200px, var(--col-tight))), 1fr));
+}
+.fact__label {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-ink);
+}
+.fact__value { font-size: var(--fs-sm); margin-top: var(--sp-1); }
+
+/* Chronologie des sections d'une qacidate */
+.stanza {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.stanza__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.stanza__num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 900;
+  font-size: var(--fs-sm);
+}
+
+.stanza__label { font-weight: 800; font-size: var(--fs-md); }
+.stanza__label-ar { font-family: var(--font-ar); color: var(--text-muted); }
+
+.stanza__ar {
+  font-family: var(--font-ar);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-loose);
+  white-space: pre-line;
+}
+
+.stanza__fr { line-height: var(--lh-loose); white-space: pre-line; color: var(--text-muted); }
+
+.stanza__img {
+  width: 100%;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+}
+
+/* Grille de noms cités dans la qacidate — 4 colonnes au plus. */
+.names-grid {
+  display: grid;
+  gap: var(--sp-2);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(200px, calc((100% - 3 * var(--sp-2)) / 4))), 1fr));
+}
+
+.name-card {
+  display: flex;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.name-card__emoji { font-size: var(--fs-lg); }
+.name-card__fr { font-weight: 700; font-size: var(--fs-sm); }
+.name-card__desc { font-size: var(--fs-xs); color: var(--text-muted); }
+.name-card__ar { font-family: var(--font-ar); font-size: var(--fs-sm); }
+
+/* Navigation précédent / suivant */
+.pager {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  min-width: 0;
+  flex: 1 1 220px;
+}
+.pager__link:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+.pager__dir { font-size: var(--fs-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.pager__title { font-weight: 700; font-size: var(--fs-sm); }
+.pager__link--next { text-align: end; }
+
+/* Pagination numérotée des listes (chansons, artistes, bouqalla, etc.) :
+   une barre arrondie unique, « Précédent » et « Suivant » de chaque côté. */
+.paging {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--sp-5) auto 0;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+.paging__nums {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.paging__btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.paging__btn:hover:not(:disabled):not(.is-current) {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.paging__btn.is-current {
+  background: linear-gradient(135deg, var(--accent), var(--accent-ink));
+  color: #fff;
+  font-weight: 800;
+  cursor: default;
+  box-shadow: 0 6px 14px -6px var(--accent);
+}
+.paging__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.paging__nav:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.paging__nav:disabled { opacity: 0.38; cursor: default; }
+.paging__arrow { font-size: 1.2rem; line-height: 1; margin-top: -2px; }
+.paging__btn:focus-visible,
+.paging__nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.paging__gap { padding: 0 0.15rem; color: var(--text-muted); user-select: none; }
+@media (max-width: 600px) {
+  .paging { border-radius: 22px; gap: 2px; padding: 5px; }
+  .paging__label { display: none; }
+  .paging__nav { padding: 0 11px; }
+  .paging__btn { min-width: 34px; height: 34px; }
+  .paging__nav { height: 34px; }
+}
+
+/* ═══════════════════ POÈME (qacidate) ═════════════════ */
+/* Le texte d'abord : titre arabe dominant, puis chapitres, refrain,
+   feuillets bilingues (arabe / français) et barre de lecture.
+   L'audio n'occupe qu'une action secondaire dans l'en-tête du poème. */
+.poem { display: grid; gap: var(--sp-5); }
+
+.poem__back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.poem__back:hover { color: var(--accent-ink); }
+
+.poem__hero {
+  display: grid;
+  gap: var(--sp-2);
+  justify-items: center;
+  text-align: center;
+  padding: var(--sp-5);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.poem__theme {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--accent-ink);
+}
+.poem__title-ar {
+  font-family: var(--font-ar);
+  font-size: var(--fs-2xl);
+  line-height: 1.35;
+}
+.poem__title-fr { font-size: var(--fs-lg); color: var(--text-muted); }
+.poem__sub { font-size: var(--fs-md); font-style: italic; color: var(--text-muted); }
+.poem__by {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-4);
+  margin-top: var(--sp-3);
+}
+.poem__person { display: flex; align-items: center; gap: var(--sp-2); text-align: start; }
+.poem__person img {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-full);
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-soft);
+}
+.poem__person span {
+  display: block;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+.poem__person strong { display: block; font-size: var(--fs-md); }
+.poem__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+.poem__stats { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); }
+
+/* Sommaire cliquable des chapitres.
+   STICKY pendant la lecture : la barre se colle sous l'en-tête ET la barre
+   « en ce moment » (toutes deux collées au-dessus) — le lecteur ne remonte
+   plus la page pour changer de chant. Le fond opaque + flou masquent le
+   texte qui défile dessous ; l'ombre rassure sur « c'est une barre ».
+   En haut de page (avant de scroller) elle reste dans le flux normal, sans
+   décalage visuel grâce à `scroll-margin-top` posé sur les chants. */
+.chapitres {
+  position: sticky;
+  top: calc(var(--header-h, 60px) + var(--live-h, 0px));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  overflow-x: auto;
+  padding-block: var(--sp-2);
+  background: var(--bg-soft);
+  backdrop-filter: blur(10px) saturate(140%);
+  border-block: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.chapitres__lead {
+  flex: 0 0 auto;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+.chap-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: auto;
+  min-height: auto;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  white-space: nowrap;
+}
+.chap-btn:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+/* Chapitre actuellement à l'écran (IntersectionObserver côté views.js) :
+   repère immédiat de « où en suis-je » dans le poème. */
+.chap-btn.is-active {
+  border-color: var(--accent-ink);
+  background: var(--accent-soft, var(--surface-hover));
+}
+.chap-btn.is-active .chap-btn__t { color: var(--accent-ink); font-weight: 700; }
+.chap-btn__num { color: var(--accent-ink); font-weight: 900; font-size: var(--fs-xs); }
+.chap-btn__t { font-size: var(--fs-xs); color: var(--text-muted); }
+/* Chant : quand on saute à un chapitre, on ne se retrouve jamais DERRIÈRE
+   la barre chapitres collée (header + live-bar + chapitres). */
+.chant { scroll-margin-top: calc(var(--header-h, 60px) + var(--live-h, 0px) + 3.2rem); }
+
+/* Refrain : une CARTE teintée, arrondie et ombrée, nettement détachée des
+   chants (surfaces neutres). L'arabe (texte source) occupe TOUJOURS la colonne
+   de droite, la traduction (langue active) celle de gauche — quel que soit le
+   sens de l'interface. L'étiquette « Refrain » devient une pastille de marque. */
+.refrain {
+  position: relative;
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  border-radius: var(--r-lg);
+  /* Voile de marque dans le coin, posé sur la surface du thème : la carte reste
+     lisible dans les quatre thèmes (sombre, clair, ios, glass). */
+  background:
+    radial-gradient(120% 150% at 100% 0%, var(--accent-soft), transparent 62%),
+    var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+/* Filet de marque en tête de carte. */
+.refrain::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-strong) 48%, transparent);
+}
+.refrain__label {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-full);
+  background: linear-gradient(135deg, var(--brand-strong), color-mix(in srgb, var(--brand-strong) 78%, #000));
+  color: var(--brand-ink);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  box-shadow: var(--shadow-sm);
+}
+/* Guillemet ornemental en tête de pastille. */
+.refrain__label::before {
+  content: "❝";
+  font-size: 1.1em;
+  line-height: 1;
+  letter-spacing: 0;
+  opacity: 0.9;
+}
+.refrain__grid { display: grid; gap: var(--sp-4); grid-template-columns: 1fr; }
+/* Une seule colonne disponible (refrain non traduit) : la carte reste pleine,
+   y compris au-delà du point de rupture (spécificité > .refrain__grid). */
+.refrain__grid.refrain__grid--single { grid-template-columns: 1fr; }
+@media (min-width: 860px) {
+  .refrain__grid { grid-template-columns: 1fr 1fr; }
+  /* L'arabe doit occuper la colonne PHYSIQUE de droite. En interface LTR, le
+     DOM (arabe en premier) le poserait à gauche : on échange l'ordre. En RTL,
+     la première colonne de la grille est déjà celle de droite — rien à faire.
+     En dessous de 860px, l'ordre naturel (arabe d'abord) est conservé. */
+  [dir="ltr"] .refrain__col--ar { order: 2; }
+  [dir="ltr"] .refrain__col--tr { order: 1; }
+  /* Filet séparateur entre les deux colonnes : propriétés PHYSIQUES, car la
+     disposition est elle-même physique (le bord gauche de l'arabe fait
+     toujours face à la traduction, aussi bien en LTR qu'en RTL). */
+  .refrain__col--ar { padding-left: var(--sp-4); border-left: 1px solid var(--border); }
+}
+.refrain__col h3 {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-ink);
+  margin-bottom: var(--sp-1);
+}
+/* Le titre de colonne arabe n'est pas « mis en capitales » : on annule
+   l'interlettrage latin, inadapté à l'écriture arabe. */
+.refrain__col--ar h3 { font-family: var(--font-ar); letter-spacing: 0; text-transform: none; text-align: right; }
+.refrain__ar { font-family: var(--font-ar); font-size: calc(1.35rem * var(--poem-fs, 1)); line-height: 2; color: var(--text); }
+.refrain__fr { line-height: 1.8; color: var(--text-muted); }
+.refrain__ar p, .refrain__fr p { margin: 0; }
+.refrain__ar p + p, .refrain__fr p + p { margin-top: var(--sp-2); }
+
+/* Un chant = un feuillet arabe + un feuillet français */
+.chant {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.chant[id] { scroll-margin-top: 96px; }
+.chant__head { text-align: center; }
+.chant__num {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent-ink);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-full);
+  padding: 2px var(--sp-3);
+  margin-bottom: var(--sp-2);
+}
+.chant__label-ar { font-family: var(--font-ar-title); font-size: var(--fs-xl); }
+.chant__label-fr { font-size: var(--fs-lg); font-style: italic; color: var(--text-muted); margin-top: var(--sp-1); }
+
+.leaves { display: grid; gap: var(--sp-4); grid-template-columns: 1fr; }
+@media (min-width: 860px) {
+  .leaves { grid-template-columns: 1fr 1fr; }
+  /* Trois feuillets (arabe + français + anglais) : colonnes qui se replient
+     d'elles-mêmes, sans écraser les textes. */
+  .leaves--3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  /* L'arabe est TOUJOURS le feuillet de droite, les traductions (fr/en) à
+     gauche — même consigne que le refrain. `order` agit sur la pose dans la
+     grille et ne s'applique qu'en interface LTR (en RTL, la première colonne
+     est déjà celle de droite) ni sur le sens de lecture interne des textes. */
+  [dir="ltr"] .leaves .leaf--fr,
+  [dir="ltr"] .leaves .leaf--en { order: 1; }
+  [dir="ltr"] .leaves .leaf--ar { order: 2; }
+}
+.leaf {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+/* Les accents marquent le bord INTÉRIEUR des feuillets (vers la traduction),
+   l'arabe occupant la colonne de droite et ses traductions celle de gauche.
+   Propriétés PHYSIQUES : la disposition est physique, le rendu des filets doit
+   donc être identique en interface LTR et RTL. */
+.leaf--ar { border-left: 4px solid var(--brand); }
+.leaf--fr { border-right: 4px solid var(--accent); }
+/* Troisième feuillet : la traduction anglaise (accent de marque). */
+.leaf--en { border-left: 4px solid var(--brand); }
+/* En-tête du feuillet arabe aligné à droite, comme son contenu, dans les deux
+   sens de lecture (la disposition des feuillets est physique). */
+.leaves .leaf--ar .leaf__tag { text-align: right; }
+.leaf.is-empty { border-style: dashed; }
+.leaf__tag {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+.leaf__body { line-height: 2; }
+.leaf__body p { margin: 0; }
+.leaf__body p + p { margin-top: var(--sp-2); }
+.leaf--ar .leaf__body { font-family: var(--font-ar); font-size: calc(1.25rem * var(--poem-fs, 1)); line-height: 2.2; }
+.leaf--fr .leaf__body { font-size: calc(1rem * var(--poem-fs, 1)); color: var(--text-muted); }
+.leaf--en .leaf__body { font-size: calc(1rem * var(--poem-fs, 1)); color: var(--text-muted); }
+.leaf__empty { font-style: italic; color: var(--text-muted); }
+.leaf__manuscript { display: grid; gap: var(--sp-3); }
+.leaf__manuscript img { width: 100%; border-radius: var(--r-sm); border: 1px solid var(--border); }
+.leaf__manuscript figcaption { font-size: var(--fs-xs); color: var(--text-muted); margin-top: var(--sp-1); }
+.manuscript-note { font-size: var(--fs-xs); color: var(--text-muted); }
+/* Manuscrit replié sous les feuillets quand le texte arabe ET le scan
+   existent : le lecteur garde l'accès à l'original sans alourdir le chant. */
+.chant__manuscript { margin-top: var(--sp-3); }
+.chant__manuscript > summary {
+  cursor: pointer;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+.chant__manuscript > summary:hover { color: var(--accent-ink); }
+.chant__manuscript[open] > summary { margin-bottom: var(--sp-2); }
+.chant__manuscript .leaf__manuscript { margin-top: var(--sp-2); }
+
+/* Modes de lecture : bilingue / arabe seul / français seul / anglais seul */
+.poem.mode-ar .leaf--fr,
+.poem.mode-ar .leaf--en { display: none; }
+.poem.mode-fr .leaf--ar,
+.poem.mode-fr .leaf--en { display: none; }
+.poem.mode-en .leaf--ar,
+.poem.mode-en .leaf--fr { display: none; }
+/* Bilingue (défaut) : arabe + la LANGUE ACTIVE — jamais les trois feuillets.
+   Le repère `data-lang` est posé sur .poem au rendu (views.js).
+   En anglais, le français n'est masqué que là où un feuillet anglais EXISTE
+   (`.leaves--3`) : un poème non traduit garde arabe + français. */
+.poem.mode-both[data-lang="fr"] .leaf--en,
+.poem.mode-both[data-lang="ar"] .leaf--en { display: none; }
+.poem.mode-both[data-lang="en"] .leaves--3 .leaf--fr { display: none; }
+.poem.mode-ar .leaves,
+.poem.mode-fr .leaves,
+.poem.mode-en .leaves { grid-template-columns: 1fr; }
+
+/* Barre de lecture, collée au-dessus du lecteur (et de la barre des
+   dédicaces quand elle est fixe, ex. thème Vertige). */
+.reader-bar {
+  position: sticky;
+  bottom: calc(var(--player-h, 0px) + var(--ded-h, 0px) + var(--bn-h, 0px) + var(--sp-3));
+  z-index: var(--z-sticky);
+  display: flex;
+  justify-content: center;
+}
+.reader-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-full);
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+.reader-bar button {
+  min-width: auto;
+  min-height: 34px;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-full);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.reader-bar button:hover { color: var(--text); background: var(--surface-hover); }
+.reader-bar__sep { width: 1px; height: 20px; background: var(--border); }
+/* Barre de progression de lecture (fiche qacidate) : un repère discret qui
+   suit le défilement du poème, posé au ras du haut — au-dessus de l'en-tête
+   collant (z-header = 100). Invisible tant qu'aucune fiche n'est ouverte. */
+.read-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  z-index: 130;
+  pointer-events: none;
+  background: transparent;
+}
+.read-progress > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--brand), var(--brand-strong));
+  transition: width 0.08s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .read-progress > span { transition: none; }
+}
+
+.readmode { display: inline-flex; gap: 2px; }
+.readmode__btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; }
+
+/* Nom cliquable : invité d'émission ou nom cité dans un poème */
+.name-card--link { width: 100%; min-height: 44px; text-align: start; }
+.name-card--link:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+.name-card__img {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-full);
+  object-fit: cover;
+  object-position: top center;
+  background: var(--bg-soft);
+}
+.name-card__main { min-width: 0; display: grid; }
+
+/* Mention arabe secondaire dans l'en-tête d'un poème */
+.poem__person em { font-style: normal; font-family: var(--font-ar); color: var(--text-muted); }
+
+/* Filtres de thème */
+.chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.chips button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--border-strong); color: var(--accent-ink); }
+
+/* ═══════════════════════════════════════════════════════════
+   FACETTES DE QACIDATES
+   Interprètes, auteurs, thèmes et glossaire : les quatre autres
+   portes d'entrée du fonds, à côté de la liste chronologique.
+   ═══════════════════════════════════════════════════════════ */
+
+/* Sous-navigation d'une section : une seule barre, défilable au doigt. */
+.subnav {
+  display: flex;
+  gap: var(--sp-2);
+  overflow-x: auto;
+  padding-block: var(--sp-1);
+  scrollbar-width: thin;
+}
+
+.subnav__link {
+  flex: 0 0 auto;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text-muted);
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.subnav__link:hover { color: var(--text); border-color: var(--border-strong); }
+
+.subnav__link.is-active {
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+  color: var(--accent-ink);
+}
+
+/* Grille de portraits / vignettes cliquables — 4 colonnes au plus : c'est la
+   même règle que les cartes (interprètes, auteurs, thèmes, glossaire). */
+.tiles {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(150px, var(--col-tight))), 1fr));
+}
+
+.tile {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.tile:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+
+.tile__img,
+.tile__emoji {
+  width: 84px;
+  height: 84px;
+  border-radius: var(--r-full);
+  object-fit: cover;
+  object-position: top center;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.tile__name,
+.tile__ar {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.tile__name { font-size: var(--fs-sm); font-weight: 700; }
+.tile__ar { font-family: var(--font-ar-title); font-size: var(--fs-lg); color: var(--text-muted); }
+.tile__sub { font-size: var(--fs-xs); color: var(--accent-ink); font-weight: 700; }
+
+/* En-tête de fiche facette (un interprète, un auteur, un thème). */
+.facet-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.facet-hero__img {
+  flex: 0 0 auto;
+  width: 128px;
+  height: 128px;
+  border-radius: var(--r-full);
+  object-fit: cover;
+  object-position: top center;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+}
+
+.facet-hero__emoji {
+  flex: 0 0 auto;
+  width: 128px;
+  height: 128px;
+  border-radius: var(--r-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+.facet-hero__body { flex: 1 1 260px; min-width: 0; display: grid; gap: var(--sp-1); }
+.facet-hero__kicker {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-ink);
+}
+.facet-hero__title { font-size: var(--fs-xl); line-height: var(--lh-tight); }
+.facet-hero__ar { font-family: var(--font-ar); font-size: var(--fs-lg); color: var(--text-muted); }
+
+/* Frise chronologique d'un invité : rail continu + nœuds (émissions,
+   interviews). Propriétés logiques → s'inverse automatiquement en RTL. */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  inset-block: 8px;
+  inset-inline-start: 13px;
+  width: 2px;
+  background: linear-gradient(var(--border-strong), var(--border));
+}
+
+.timeline__year {
+  padding-inline-start: 36px;
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+  margin-block: var(--sp-2) 0;
+}
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: var(--sp-3);
+  align-items: start;
+}
+
+.timeline__dot {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  margin-block-start: 2px;
+  border-radius: var(--r-full);
+  display: inline-grid;
+  place-items: center;
+  font-size: 13px;
+  line-height: 1;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+}
+
+.timeline__dot[data-type="interview"] { border-color: var(--accent-ink); }
+.timeline__body { min-width: 0; }
+
+/* Notice biographique : deux colonnes FR / AR, jamais plus. */
+.biography {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(300px, calc((100% - var(--sp-3)) / 2))), 1fr));
+}
+
+.biography__col {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.biography__col .prose { white-space: pre-line; }
+
+/* Glossaire : index alphabétique, groupes, définitions. */
+.gloss-index { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-2); }
+
+.gloss-index__btn {
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.gloss-index__btn:hover { color: var(--accent-ink); border-color: var(--border-strong); }
+
+.gloss-group { scroll-margin-top: calc(var(--header-h, 0px) + var(--sp-5)); }
+
+.gloss-group__title {
+  font-size: var(--fs-lg);
+  color: var(--accent-ink);
+  margin-block: var(--sp-4) var(--sp-2);
+}
+
+.gloss-list { display: grid; gap: var(--sp-2); }
+
+.gloss-item {
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.gloss-item__mot { font-weight: 800; font-size: var(--fs-md); }
+.gloss-item__def { margin-top: var(--sp-1); font-size: var(--fs-sm); line-height: var(--lh-loose); color: var(--text-muted); white-space: pre-line; }
+
+/* Aperçu du glossaire sur l'accueil : trois termes, pas plus. */
+.gloss-teaser { display: grid; gap: var(--sp-2); }
+
+.gloss-teaser__item dt { font-weight: 800; font-size: var(--fs-sm); color: var(--accent-ink); }
+.gloss-teaser__item dd { font-size: var(--fs-xs); line-height: var(--lh-normal); color: var(--text-muted); }
+
+/* Coup de cœur de la semaine, sur l'accueil. */
+.panel__media { position: relative; display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-2); }
+.panel__media img { flex: 0 0 auto; width: 64px; height: 64px; border-radius: var(--r-md); object-fit: cover; background: var(--bg-soft); }
+.panel__title { font-weight: 800; font-size: var(--fs-md); }
+/* Numéro d'atelier (bouqalla, coup de cœur) : simple étiquette grise avant,
+   désormais « gravé » en filigrane doré — le repère N° fait partie du jeu. */
+.panel__num {
+  display: inline-block;
+  margin-top: var(--sp-1);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.4px var(--accent);
+  opacity: 0.9;
+  letter-spacing: 0.02em;
+}
+@supports not (-webkit-text-stroke: 1px red) {
+  .panel__num { color: var(--accent-ink); opacity: 0.65; }
+}
+
+/* ═════ « Rendez-vous du jour » (accueil) ═════
+   Chaque panneau reçoit sa couleur signature (liseré + étiquette) et une
+   icône filigrane en coin. Borné aux id de l'accueil : les autres
+   panneaux .panel (bouqalla, formulaires) gardent leur rendu neutre. */
+#home-featured    { --pc: #f0b429; --pe: '🎧'; }
+#home-dedicace    { --pc: #e8799b; --pe: '❤️'; }
+#home-commentaire { --pc: #7fb3ff; --pe: '💬'; }
+#home-bouqalla    { --pc: #34d399; --pe: '🎤'; }
+#home-glossary    { --pc: #c4b5fd; --pe: '📖'; }
+
+#home-featured .panel,
+#home-dedicace .panel,
+#home-commentaire .panel,
+#home-bouqalla .panel,
+#home-glossary .panel {
+  position: relative;
+  overflow: hidden;
+  border-inline-start: 4px solid var(--pc);
+}
+
+#home-featured .panel__label,
+#home-dedicace .panel__label,
+#home-commentaire .panel__label,
+#home-bouqalla .panel__label,
+#home-glossary .panel__label {
+  color: var(--pc);
+}
+
+#home-featured .panel::before,
+#home-dedicace .panel::before,
+#home-commentaire .panel::before,
+#home-bouqalla .panel::before,
+#home-glossary .panel::before {
+  content: var(--pe, '');
+  position: absolute;
+  inset-block-start: var(--sp-2);
+  inset-inline-end: var(--sp-3);
+  font-size: 2.4rem;
+  line-height: 1;
+  opacity: 0.16;
+  transform: rotate(6deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ═════ Micro-animations d'entrée ═════
+   Grilles et rangées apparaissent en fondu décalé (40 ms par élément) :
+   les listes vivent sans rechargement. Les personnes sensibles au
+   mouvement (prefers-reduced-motion) restent sur un affichage instantané. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  .grid-auto > *,
+  .rows > * {
+    animation: card-in 0.4s var(--ease) both;
+  }
+  .grid-auto > :nth-child(2), .rows > :nth-child(2) { animation-delay: 0.04s; }
+  .grid-auto > :nth-child(3), .rows > :nth-child(3) { animation-delay: 0.08s; }
+  .grid-auto > :nth-child(4), .rows > :nth-child(4) { animation-delay: 0.12s; }
+  .grid-auto > :nth-child(5), .rows > :nth-child(5) { animation-delay: 0.16s; }
+  .grid-auto > :nth-child(6), .rows > :nth-child(6) { animation-delay: 0.20s; }
+  .grid-auto > :nth-child(7), .rows > :nth-child(7) { animation-delay: 0.24s; }
+  .grid-auto > :nth-child(8), .rows > :nth-child(8) { animation-delay: 0.28s; }
+  /* Au-delà de 12 éléments, plus d'animation individuelle : une grille
+     entière ne doit pas « scintiller » quand on défile. */
+  .grid-auto > :nth-child(n + 13), .rows > :nth-child(n + 13) { animation: none; }
+}
+
+/* ═══════════ LECTEUR AGRANDI « EN CE MOMENT » ═══════════
+   Vue plein écran de la piste courante : pochette floutée en fond
+   d'ambiance, cover centrée, ondes animées, contrôles complets, favori
+   et partage. Ouverte par le bouton « expand » du dock, fermée par ✕
+   ou Échap (fermeture JS). Une seule définition de composant. */
+.np {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  overflow: hidden;
+  animation: np-in 0.25s var(--ease);
+}
+.np[hidden] { display: none; }
+@keyframes np-in { from { opacity: 0; } }
+
+/* Fond d'ambiance : la pochette elle-même, hors focus. */
+.np__bg {
+  position: absolute;
+  inset: -12%;
+  background-position: center;
+  background-size: cover;
+  filter: blur(56px) saturate(150%);
+  opacity: 0.3;
+  transform: scale(1.15);
+}
+
+.np__inner {
+  position: relative;
+  display: grid;
+  gap: var(--sp-4);
+  justify-items: center;
+  text-align: center;
+  width: min(560px, 100%);
+  max-height: 100dvh;
+  overflow-y: auto;
+  padding: var(--sp-5) var(--sp-4) var(--sp-6);
+}
+
+/* La page derrière ne scrolle plus pendant que la vue est ouverte. */
+html.np-open body { overflow: hidden; }
+
+.np__top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.np__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.np__art { position: relative; display: grid; justify-items: center; gap: var(--sp-3); }
+.np__cover {
+  width: min(300px, 62vw);
+  aspect-ratio: 1;
+  border-radius: var(--r-lg);
+  object-fit: cover;
+  box-shadow: var(--shadow-lg);
+  background: var(--surface-solid);
+}
+/* La pochette « respire » pendant la lecture : la vue paraît vivante. */
+.np.is-playing .np__cover { animation: np-breathe 3.2s var(--ease) infinite alternate; }
+@keyframes np-breathe { from { transform: scale(1); } to { transform: scale(1.02); } }
+
+/* Ondes : reposées à 30 % quand rien ne joue, dansantes en lecture. */
+.np__waves { display: flex; align-items: flex-end; gap: 5px; height: 26px; opacity: 0.35; }
+.np__waves i { width: 4px; height: 30%; border-radius: var(--r-full); background: var(--accent); }
+.np.is-playing .np__waves { opacity: 1; }
+.np.is-playing .np__waves i { animation: eq 0.8s ease-in-out infinite alternate; }
+.np.is-playing .np__waves i:nth-child(2) { animation-delay: 0.12s; }
+.np.is-playing .np__waves i:nth-child(3) { animation-delay: 0.24s; }
+.np.is-playing .np__waves i:nth-child(4) { animation-delay: 0.06s; }
+.np.is-playing .np__waves i:nth-child(5) { animation-delay: 0.3s; }
+.np.is-playing .np__waves i:nth-child(6) { animation-delay: 0.18s; }
+.np.is-playing .np__waves i:nth-child(7) { animation-delay: 0.36s; }
+
+.np__texts { display: grid; gap: var(--sp-1); max-width: 100%; }
+.np__title { font-size: var(--fs-xl); font-weight: 800; line-height: var(--lh-tight); }
+.np__artist { color: var(--text-muted); font-size: var(--fs-md); }
+
+.np__timeline { width: 100%; display: flex; align-items: center; gap: var(--sp-3); }
+.np__timeline .seek { flex: 1; }
+.np__time { font-size: var(--fs-xs); color: var(--text-muted); min-width: 40px; }
+
+.np__controls { display: flex; align-items: center; justify-content: center; gap: var(--sp-4); }
+/* Le bouton lecture devient la vedette : plus grand que dans le dock. */
+#np-play { width: 64px; height: 64px; }
+
+.np__extras {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  width: 100%;
+}
+/* Favori : le cœur se « remplie » quand la piste est enregistrée. */
+#np-fav.is-on svg { fill: var(--live); color: var(--live); }
+
+/* Mouvement réduit : ni respiration, ni ondes, ni fondu d'ouverture. */
+@media (prefers-reduced-motion: reduce) {
+  .np { animation: none; }
+  .np.is-playing .np__cover,
+  .np.is-playing .np__waves i { animation: none; }
+}
+
+/* (L'ancien composant `.person` des fenêtres modales a disparu : les fiches
+   artiste et invité sont devenues des pages et réutilisent `.facet-hero`.) */
+
+/* Auteur / interprète cliquable dans l'en-tête d'un poème. */
+.poem__person--link { text-decoration: none; color: inherit; border-radius: var(--r-md); padding: var(--sp-1) var(--sp-2); }
+.poem__person--link:hover { background: var(--surface-hover); }
+
+/* Notation d'une émission : des étoiles qui sont de vrais boutons. */
+.stars-row { display: flex; gap: var(--sp-1); margin-top: var(--sp-2); }
+
+.star-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  font-size: 1.65rem;
+  line-height: 1;
+  padding: 0 var(--sp-1);
+  min-height: 40px;
+  /* Étoile vide : gris lisible (≥ 4,5:1), pas un filet translucide. */
+  color: var(--text-muted);
+}
+
+.star-btn:hover,
+.star-btn.is-on { color: var(--accent-ink); }
+
+/* ═══════════════ INFO-BULLES DES ICÔNES ══════════════
+   Chaque icône-bouton (loupe, thème, langue, menu, stats, actions de carte)
+   dit ce qu'elle FAIT, dans une bulle rapide et stylée.
+   Le texte vient de `data-tip`, posé par applyI18n() depuis `data-i18n-title`
+   (donc traduite FR/AR automatiquement).
+   Portée volontairement limitée aux appareils à survol réel : sur écran
+   tactile il n'y a pas de « survol », une bulle resterait collée. Les zones
+   média des cartes, dont l'image est rognée par `overflow: hidden`, gardent
+   l'attribut `title` natif (rendu hors du conteneur, donc jamais rogné). */
+@media (hover: hover) {
+  [data-tip] {
+    position: relative;
+  }
+
+  [data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    z-index: var(--z-toast);
+    left: 50%;
+    bottom: calc(100% + 9px);
+    transform: translate(-50%, 4px);
+    max-width: 20ch;
+    padding: 6px 10px;
+    border-radius: var(--r-sm);
+    background: var(--surface-solid);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-md);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+
+  [data-tip]:hover::after,
+  [data-tip]:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* En-tête collé en haut de l'écran : la bulle s'ouvre SOUS le bouton et
+     s'aligne sur son bord droit (les boutons d'en-tête sont tous à droite).
+     Avant, elle s'ouvrait au-dessus : hors de l'écran, donc invisible. */
+  .site-header [data-tip]::after {
+    left: auto;
+    right: 0;
+    bottom: auto;
+    top: calc(100% + 10px);
+    transform: translateY(-4px);
+  }
+
+  .site-header [data-tip]:hover::after,
+  .site-header [data-tip]:focus-visible::after {
+    transform: translateY(0);
+  }
+
+  /* Menu déroulant ouvert (thème, langue, Plus) : la bulle du résumé
+     s'efface, le menu est déjà affiché. */
+  details[open] > summary[data-tip]::after {
+    opacity: 0;
+  }
+}
+
+/* Mouvement réduit : pas de glissement, juste l'apparition. */
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  [data-tip]::after { transition: opacity 0.01ms; transform: translate(-50%, 0); }
+  .site-header [data-tip]::after { transform: translateY(0); }
+}

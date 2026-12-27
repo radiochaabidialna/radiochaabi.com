@@ -1,0 +1,571 @@
+/* =========================================================
+   Radio Chaabi v2 — THÈME « VERTIGE » (thème par défaut)
+   Palette et disposition inspirées de vertigeradio.com :
+   rouge #ed0505, bleu nuit #1e3a5f, fond clair #f4f5f7,
+   cartes blanches à bord fin, en-tête et titres de blocs sombres.
+   Accueil en deux colonnes : contenu + colonne latérale
+   « Ça vient de passer / Podcasts / Nous écouter ».
+   ========================================================= */
+
+:root[data-theme="vertige"] {
+  --brand: #ed0505;
+  --brand-strong: #c40404;
+  --brand-ink: #ffffff;
+  --bg: #ffffff;
+  --bg-soft: #f4f5f7;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-hover: #f4f5f7;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(237, 5, 5, 0.4);
+  --text: #1a1a2e;
+  --text-muted: #5d6273;
+  --text-invert: #ffffff;
+  --accent: #ed0505;
+  --accent-ink: #c40404;
+  --accent-soft: rgba(237, 5, 5, 0.08);
+  --live: #ed0505;
+  --shadow-sm: 0 1px 2px rgba(20, 22, 28, 0.06);
+  --shadow-md: 0 2px 10px rgba(20, 22, 28, 0.08);
+  --shadow-lg: 0 12px 30px rgba(20, 22, 28, 0.14);
+  --card-shadow: 0 1px 2px rgba(20, 22, 28, 0.06);
+  --card-radius: 10px;
+  --r-md: 10px;
+  --r-lg: 10px;
+  --surface-blur: none;
+  --glass-edge: none;
+  --hero-scrim: linear-gradient(180deg, rgba(244, 245, 247, 0.05) 0%, rgba(244, 245, 247, 0.72) 100%);
+  --hero-plate: linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.72));
+  --hero-plate-border: rgba(0, 0, 0, 0.08);
+  --hero-plate-shadow: 0 10px 24px rgba(20, 22, 28, 0.14);
+  --hero-text: #1a1a2e;
+  --hero-band: rgba(255, 255, 255, 0.5);
+  --bouq-ar: #047857;
+  --bouq-ph: #b45309;
+  --bouq-fr: #ed0505;
+  --bouq-en: #1e3a5f;
+  /* Barre d'infos : blanche, accent rouge, bordure bleu nuit (Vertige). */
+  --infos-bg-1: #ffffff;
+  --infos-bg-2: #f4f5f7;
+  --infos-ink: #1a1a2e;
+  --infos-label: #c40404;
+  --infos-gold: #1e3a5f;
+  color-scheme: light;
+}
+
+/* En-tête noir, texte blanc, accents rouges (comme Vertige Radio). */
+:root[data-theme="vertige"] .site-header {
+  background: #000;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+:root[data-theme="vertige"] .brand__name,
+:root[data-theme="vertige"] .brand__name b { color: #ffffff; }
+:root[data-theme="vertige"] .brand__sub { color: rgba(255, 255, 255, 0.72); }
+:root[data-theme="vertige"] .brand__mark {
+  background: #ed0505;
+  color: #ffffff;
+}
+:root[data-theme="vertige"] .nav__link { color: rgba(255, 255, 255, 0.86); }
+:root[data-theme="vertige"] .nav__link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+:root[data-theme="vertige"] .nav__link[aria-current="page"] {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 -2px 0 #ed0505;
+}
+/* Boutons d'action de l'en-tête : pastille translucide blanche sur le bleu
+   nuit (avant : fond blanc du thème + icône blanche = invisible). */
+:root[data-theme="vertige"] .site-header .btn--icon {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+:root[data-theme="vertige"] .site-header .btn--icon:hover {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+:root[data-theme="vertige"] .site-header .lang-menu[open] > summary,
+:root[data-theme="vertige"] .site-header .theme-menu[open] > summary {
+  background: #ffffff;
+  color: #1e3a5f;
+}
+:root[data-theme="vertige"] .nav-more__menu { color: #1a1a2e; }
+:root[data-theme="vertige"] .nav-more__menu .nav__link { color: #1a1a2e; }
+:root[data-theme="vertige"] .nav-more__menu .nav__link:hover {
+  background: rgba(237, 5, 5, 0.08);
+  color: #ed0505;
+}
+:root[data-theme="vertige"] .mobile-nav {
+  background: #ffffff;
+  color: #1a1a2e;
+}
+:root[data-theme="vertige"] .mobile-nav .nav__link { color: #1a1a2e; }
+
+/* Titres de sections : filet rouge. */
+:root[data-theme="vertige"] .section__title { border-inline-start-color: #ed0505; }
+
+/* Plaques de héros en verre dépoli : accueil (.hero__plate) et héros de
+   section (.page-hero__body). */
+:root[data-theme="vertige"] .hero__plate,
+:root[data-theme="vertige"] .page-hero__body {
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 32px rgba(20, 22, 28, 0.22);
+}
+:root[data-theme="vertige"] .hero__plate { background: rgba(255, 255, 255, 0.42); }
+/* Héros de section : verre plus opaque → texte foncé (#1a1a2e) lisible
+   même sur une photo sombre. */
+:root[data-theme="vertige"] .page-hero__body { background: rgba(255, 255, 255, 0.94); }
+
+/* Pied de page noir, texte clair, accents rouges. */
+:root[data-theme="vertige"] .site-footer {
+  background: #0e1014;
+  border-top-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+:root[data-theme="vertige"] .site-footer::before {
+  background: linear-gradient(90deg, transparent, #ed0505 22%, #ffffff 50%, #ed0505 78%, transparent);
+  opacity: 0.85;
+}
+:root[data-theme="vertige"] .site-footer__main { border-bottom-color: rgba(255, 255, 255, 0.1); }
+:root[data-theme="vertige"] .site-footer__brand { color: #ffffff; }
+:root[data-theme="vertige"] .site-footer__about,
+:root[data-theme="vertige"] .site-footer__legal { color: rgba(255, 255, 255, 0.72); }
+:root[data-theme="vertige"] .site-footer h2 { color: #ed0505; }
+:root[data-theme="vertige"] .site-footer a:not(.btn):not(.site-footer__soc) { color: rgba(255, 255, 255, 0.78); }
+:root[data-theme="vertige"] .site-footer a:not(.btn):not(.site-footer__soc):hover { color: #ffffff; }
+:root[data-theme="vertige"] .site-footer__soc {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+:root[data-theme="vertige"] .site-footer__soc:hover {
+  background: #ed0505;
+  border-color: #ed0505;
+  color: #ffffff;
+}
+:root[data-theme="vertige"] .site-footer__to-top { color: rgba(255, 255, 255, 0.78); }
+:root[data-theme="vertige"] .site-footer__to-top:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Accueil : contenu + colonne latérale (uniquement en Vertige) ── */
+.home-grid { display: block; }
+.vr-aside { display: none; }
+
+:root[data-theme="vertige"] .home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--sp-5) var(--sp-4) var(--sp-7);
+  align-items: start;
+}
+:root[data-theme="vertige"] .home-main,
+:root[data-theme="vertige"] .vr-aside {
+  min-width: 0;
+}
+/* Les sections du contenu principal remplissent leur colonne. */
+:root[data-theme="vertige"] .home-grid .page {
+  max-width: none;
+  width: auto;
+  padding-inline: 0;
+}
+:root[data-theme="vertige"] .home-grid .section--tint {
+  background: transparent;
+  border: 0;
+}
+:root[data-theme="vertige"] .vr-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  position: sticky;
+  top: 84px;
+}
+@media (max-width: 992px) {
+  :root[data-theme="vertige"] .home-grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  :root[data-theme="vertige"] .vr-aside { position: static; }
+}
+
+/* ── Blocs de la colonne latérale ── */
+.vr-aside .vr-block {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(20, 22, 28, 0.06);
+}
+.vr-block__title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 13px 16px;
+  background: #14161c;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.vr-block__title .ic { width: 16px; height: 16px; color: #ed0505; }
+.vr-block__more {
+  display: block;
+  padding: 11px;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ed0505;
+  text-decoration: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+.vr-block__more:hover { background: rgba(0, 0, 0, 0.03); }
+
+/* « Ça vient de passer » : heure rouge, pochette, titre, artiste. */
+.vr-play {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.vr-play:last-child { border-bottom: 0; }
+.vr-play__time {
+  flex-shrink: 0;
+  width: 42px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ed0505;
+  font-variant-numeric: tabular-nums;
+}
+.vr-play__cover {
+  width: 46px;
+  height: 46px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #e9ecef;
+}
+.vr-play__meta { min-width: 0; }
+.vr-play__title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  color: #1a1a2e;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vr-play__artist {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #7b8092;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Podcasts : vignette + nom + date. */
+.vr-side-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  color: inherit;
+  text-decoration: none;
+}
+.vr-side-item:last-child { border-bottom: 0; }
+.vr-side-item:hover { background: #f7f8fa; }
+.vr-side-thumb {
+  width: 54px;
+  height: 54px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #e9ecef;
+}
+.vr-side-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1a1a2e;
+}
+.vr-side-guests {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #5d6273;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vr-side-date {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #7b8092;
+}
+
+/* Nous écouter : phrase d'accroche + bouton rouge « Écouter en direct ». */
+.vr-listen { padding: 15px 16px; }
+.vr-listen__tag {
+  margin: 0 0 12px;
+  font-weight: 600;
+  color: #ed0505;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.vr-listen__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #ed0505;
+  color: #ffffff;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.vr-listen__btn:hover { filter: brightness(1.08); color: #ffffff; }
+.vr-listen__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+}
+.vr-listen__links a { color: #1e3a5f; font-weight: 700; text-decoration: none; }
+.vr-listen__links a:hover { text-decoration: underline; }
+.vr-empty {
+  margin: 0;
+  padding: 14px;
+  font-size: 0.84rem;
+  color: #7b8092;
+}
+
+/* ── Barres fixes rouges : « En ce moment » en haut, dédicaces en bas ── */
+:root[data-theme="vertige"] .live-bar {
+  background: #ed0505;
+  border-bottom-color: rgba(0, 0, 0, 0.18);
+  color: #ffffff;
+}
+:root[data-theme="vertige"] .live-bar__label,
+:root[data-theme="vertige"] .live-bar__track,
+:root[data-theme="vertige"] .live-bar__inner #live-listeners,
+:root[data-theme="vertige"] .live-bar .muted {
+  color: #ffffff;
+}
+:root[data-theme="vertige"] .live-bar .dot-live,
+:root[data-theme="vertige"] .live-bar .dot-live::after {
+  background: #ffffff;
+}
+:root[data-theme="vertige"] .live-bar__track::before,
+:root[data-theme="vertige"] .live-bar__track::after {
+  background: #ed0505;
+}
+:root[data-theme="vertige"] .live-media {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+}
+:root[data-theme="vertige"] .live-media .ic,
+:root[data-theme="vertige"] .live-media b,
+:root[data-theme="vertige"] .live-media__sub {
+  color: #ffffff;
+}
+:root[data-theme="vertige"] .page-listeners {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* Dédicaces : barre rouge fixe tout en bas (au-dessus de la barre basse
+   mobile). Le lecteur ouvert se pose AU-DESSUS d'elle. */
+:root[data-theme="vertige"] .dedicace-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--bn-h, 0px);
+  z-index: var(--z-live);
+  background: #ed0505;
+  border-top: 1px solid rgba(0, 0, 0, 0.18);
+  border-bottom: 0;
+  color: #ffffff;
+  box-shadow: 0 -2px 10px rgba(20, 22, 28, 0.18);
+}
+
+/* Lecteur et boutons flottants au-dessus de la barre des dédicaces. */
+:root[data-theme="vertige"] .player {
+  bottom: calc(var(--bn-h, 0px) + var(--ded-h, 0px));
+}
+:root[data-theme="vertige"] .fab-stack {
+  bottom: calc(var(--player-h, 0px) + var(--ded-h, 0px) + var(--bn-h, 0px) + var(--sp-4));
+}
+:root[data-theme="vertige"] .dedicace-bar__label,
+:root[data-theme="vertige"] .ticker .dedicace-item,
+:root[data-theme="vertige"] .ticker .dedicace-item strong,
+:root[data-theme="vertige"] .ticker .dedicace-msg {
+  color: #ffffff;
+}
+:root[data-theme="vertige"] .ticker .dedicace-label { color: rgba(255, 255, 255, 0.86); }
+:root[data-theme="vertige"] .ticker .dedicace-sep { color: #ffffff; opacity: 0.72; }
+
+/* Réserve sous le contenu quand la barre dédicaces est affichée : portée
+   par le pied de page (dernier élément), pas par main — sinon un grand vide
+   blanc sépare la fin du contenu du pied de page. */
+:root[data-theme="vertige"] body:has(.dedicace-bar:not([hidden])) .site-footer {
+  padding-block-end: calc(var(--sp-5) + var(--bn-h, 0px) + var(--ded-h, 0px) + var(--player-h, 0px));
+}
+
+/* ── Cartes : plus nettes, plus lisibles (thème Vertige) ── */
+:root[data-theme="vertige"] .card {
+  padding: 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border-color: rgba(20, 22, 28, 0.09);
+  box-shadow: 0 1px 3px rgba(20, 22, 28, 0.06);
+}
+:root[data-theme="vertige"] .card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(237, 5, 5, 0.35);
+  box-shadow: 0 10px 26px rgba(20, 22, 28, 0.12);
+}
+:root[data-theme="vertige"] .card.is-playing {
+  border-color: #ed0505;
+  box-shadow: 0 0 0 1px #ed0505, 0 10px 24px rgba(237, 5, 5, 0.18);
+}
+:root[data-theme="vertige"] .card__media { border-radius: 8px; }
+:root[data-theme="vertige"] .card__play {
+  width: 36px;
+  height: 36px;
+  background: #ed0505;
+  color: #ffffff;
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 4px 12px rgba(20, 22, 28, 0.28);
+}
+:root[data-theme="vertige"] .card:hover .card__play { background: #c40404; }
+:root[data-theme="vertige"] .card__dur {
+  background: rgba(20, 22, 28, 0.82);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+:root[data-theme="vertige"] .card__title {
+  margin-top: 10px;
+  font-weight: 800;
+  color: #1a1a2e;
+}
+:root[data-theme="vertige"] .card__sub { color: #6b7284; }
+:root[data-theme="vertige"] .card__foot {
+  padding-top: 8px;
+  border-top: 1px solid rgba(20, 22, 28, 0.07);
+}
+:root[data-theme="vertige"] .card__stats { gap: 2px; }
+:root[data-theme="vertige"] .stat-btn {
+  min-height: 28px;
+  padding: 2px 6px;
+}
+:root[data-theme="vertige"] .stat-btn:hover {
+  background: #f4f5f7;
+  color: #c40404;
+}
+:root[data-theme="vertige"] .stat-btn.is-active {
+  color: #c40404;
+  background: rgba(237, 5, 5, 0.08);
+  border-color: rgba(237, 5, 5, 0.35);
+}
+:root[data-theme="vertige"] .btn--mini:hover {
+  color: #ed0505;
+  background: rgba(237, 5, 5, 0.08);
+}
+:root[data-theme="vertige"] .btn--mini[aria-pressed="true"],
+:root[data-theme="vertige"] .btn--mini.is-active { color: #c40404; }
+
+/* ── Panneaux « Rendez-vous du jour » : même hauteur visuelle et même fini ── */
+:root[data-theme="vertige"] .daily-col > div > .panel {
+  padding: 16px 18px;
+  border-radius: 12px;
+}
+
+/* ── Lecteur : verre dépoli (glassmorphisme), accents rouges ── */
+:root[data-theme="vertige"] .pcard,
+:root[data-theme="vertige"] .npcard {
+  /* Le flou d'arrière-plan vient du style de base du lecteur (player-skin).
+     Verre assez opaque (84 %) pour que textes et pastille rouges restent
+     lisibles même quand le lecteur passe devant le pied de page noir. */
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #1a1a2e;
+  box-shadow: 0 12px 36px rgba(20, 22, 28, 0.22);
+  --gold: #ed0505;
+  --gold-2: #c40404;
+  --ink-muted: #4b5563;
+}
+:root[data-theme="vertige"] .pcard {
+  width: min(680px, calc(100vw - 32px));
+  border-radius: 14px;
+}
+:root[data-theme="vertige"] .npcard {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme="vertige"] .pcard__cover,
+:root[data-theme="vertige"] .npcard .np__cover {
+  border-radius: 8px;
+  border-color: rgba(20, 22, 28, 0.1);
+  background: #f4f5f7;
+}
+:root[data-theme="vertige"] .pcard__title {
+  color: #1a1a2e;
+  text-shadow: none;
+}
+/* Le sous-titre suit --ink-muted (#4b5563) ; seule l'ombre claire de base
+   est retirée sur le verre blanc. */
+:root[data-theme="vertige"] .pcard__sub { text-shadow: none; }
+:root[data-theme="vertige"] .pcard__brand,
+:root[data-theme="vertige"] .npcard__brand {
+  color: #b30000;
+}
+:root[data-theme="vertige"] .pcard__more {
+  background: #f4f5f7;
+  color: #1e3a5f;
+  border-radius: 999px;
+}
+:root[data-theme="vertige"] .pcard .btn--icon,
+:root[data-theme="vertige"] .npcard .btn--icon {
+  color: #1e3a5f;
+  background: #f4f5f7;
+  border: 1px solid rgba(20, 22, 28, 0.08);
+}
+:root[data-theme="vertige"] .pcard .btn--icon:hover,
+:root[data-theme="vertige"] .npcard .btn--icon:hover {
+  color: #ed0505;
+  background: #eceef2;
+}
+:root[data-theme="vertige"] .pcard .btn--round,
+:root[data-theme="vertige"] .npcard .btn--round {
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(237, 5, 5, 0.32);
+}
+:root[data-theme="vertige"] .pcard .seek__track::before,
+:root[data-theme="vertige"] .npcard .seek__track::before {
+  background: repeating-linear-gradient(90deg, rgba(30, 58, 95, 0.28) 0 2px, transparent 2px 5px);
+}
+:root[data-theme="vertige"] .pcard .seek__knob,
+:root[data-theme="vertige"] .npcard .seek__knob {
+  border-color: #ffffff;
+}

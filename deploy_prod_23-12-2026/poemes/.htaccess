@@ -1,0 +1,51 @@
+# poemes — URLs propres + sécurité
+# Sous-dossier (ex. /chaabi-radio/news_radiochaabi/poemes/) : ne PAS forcer RewriteBase /poemes/
+# Laisse Apache calculer la base, ou décommente et adapte :
+# RewriteBase /chaabi-radio/news_radiochaabi/poemes/
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Favicon demandé depuis une route profonde (/q/…, /auteur/…) : le navigateur
+  # cherche « ../favicon.svg » relatif → on sert celui du module.
+  RewriteRule ^(.*/)?favicon\.svg$ assets/favicon.svg [L]
+
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  RewriteRule ^q/(?!(?:.*/)?favicon\.svg$)([^/]+)/?$ q.php?slug=$1 [L,QSA]
+  RewriteRule ^auteur/([^/]+)/?$ auteur.php?nom=$1 [L,QSA]
+  RewriteRule ^interprete/([^/]+)/?$ interprete.php?nom=$1 [L,QSA]
+
+  RewriteRule ^themes/?$ themes.php [L,QSA]
+  RewriteRule ^auteurs/?$ auteurs.php [L,QSA]
+  RewriteRule ^interpretes/?$ interpretes.php [L,QSA]
+  RewriteRule ^glossaire/?$ glossaire.php [L,QSA]
+  RewriteRule ^hasard/?$ hasard.php [L,QSA]
+  RewriteRule ^apropos/?$ apropos.php [L,QSA]
+  RewriteRule ^mes-qacidates/?$ mes-qacidates.php [L,QSA]
+</IfModule>
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteRule ^config/ - [F,L]
+</IfModule>
+<FilesMatch "\.(env|log|sql|bak)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  # CSP PROPRE AU MODULE : écrase celle du .htaccess racine (Header « always set »
+  # s'applique à tout l'arbre, or ce module a DEUX scripts inline légitimes —
+  # choix de l'API et injection du lecteur — plus un style inline de secours
+  # sur la fiche poème. Sans cet override, LiteSpeed/Apache bloquait ces
+  # scripts en production (l'orientation clavier/élec du sous-site mourait).
+  # Hashes calculés sur le contenu exact des blocs <script> de _layout.php
+  # et q.php (voir SEO-RAPPORT).
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; media-src 'self'; script-src 'self' 'sha256-AnF8hvBGm3hH2X9cwTfeAnppWR5/pZoRunON7vMu2b4=' 'sha256-DSWif9Fouejd3DThBL/5WNI9QauiUkLjxYT8/AUuTWc=' 'sha256-jCaKEWVuGIK1UVvpQc74kF8+jLJF9Kwm/n3Ph84Ps9k=' 'sha256-Y8Du7O7N3bd67f1QwmNdEX0WG1YtVqUXk77KAosPlsg=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; frame-ancestors 'self'"
+</IfModule>

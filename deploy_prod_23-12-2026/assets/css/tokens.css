@@ -1,0 +1,455 @@
+/* =========================================================
+   Radio Chaabi v2 — TOKENS
+   Source unique de vérité : couleurs, typographie, espacements,
+   rayons, ombres, plan de superposition (z-index).
+
+   Règles du design system v2 :
+   - aucun !important
+   - aucun @layer
+   - un composant = une définition (dans components.css)
+   - un thème = une redéfinition de tokens, jamais de sélecteur composant
+   ========================================================= */
+
+:root {
+  /* ── Typographie ─────────────────────────────────── */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  /* Arabe : une seule famille chargée sur toutes les pages — Noto Naskh Arabic.
+     Amiri (titres) n'est chargé que si la langue de la page est l'arabe
+     (fonts-amiri.css injecté par i18n.js) ; sinon Noto Naskh sert de repli. */
+  --font-ar: "Noto Naskh Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-ar-title: "Amiri", "Noto Naskh Arabic", "Segoe UI", sans-serif;
+
+  /* Échelle fluide : plus de media queries pour la taille du texte */
+  --fs-xs: clamp(0.70rem, 0.68rem + 0.10vw, 0.78rem);
+  --fs-sm: clamp(0.80rem, 0.77rem + 0.14vw, 0.90rem);
+  --fs-md: clamp(0.92rem, 0.88rem + 0.20vw, 1.02rem);
+  --fs-lg: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --fs-xl: clamp(1.25rem, 1.10rem + 0.70vw, 1.60rem);
+  --fs-2xl: clamp(1.55rem, 1.25rem + 1.40vw, 2.40rem);
+
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-loose: 1.75;
+
+  /* ── Espacements (échelle 4 px) ───────────────────── */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+
+  /* ── Rayons ──────────────────────────────────────── */
+  --r-sm: 0.5rem;
+  --r-md: 0.85rem;
+  --r-lg: 1.25rem;
+  --r-full: 999px;
+
+  /* ── Largeurs ────────────────────────────────────── */
+  /* 1080px : harmonisé avec --max (home.css) ; la grille de cartes et les
+     bandeaux partagent désormais la même largeur utile → plus de vide
+     inesthétique à droite des rangées de cartes. */
+  --w-page: 1080px;
+  --w-prose: 68ch;
+  --w-player: 1000px;
+
+  /* ── Grilles ─────────────────────────────────────── */
+  /* Règle unique du design system : JAMAIS plus de 6 colonnes, quelle que
+     soit la largeur de l'écran. La piste d'une colonne vaut donc au moins le
+     sixième de la largeur disponible ; `max(<minimum>, var(--col-max))`
+     donne aux grilles la même limite sans media query. Le plafond est de 6
+     colonnes : sur un écran large, les cartes devenaient énormes (« les
+     images sont trop grandes ») ; cinq-six les ramènent à une vignette raisonnable.
+     `--col-tight` garde le plafond de 4 pour les grilles resserrées (facts,
+     tiles) où les gouttières sont plus fines. */
+  --col-max: calc((100% - 5 * var(--sp-4)) / 6);
+  --col-tight: calc((100% - 4 * var(--sp-3)) / 5);
+
+  /* ── Plan de superposition : UNE seule échelle ────── */
+  --z-base: 1;
+  --z-sticky: 50;
+  /* La barre « en ce moment » passe SOUS l'en-tête : le menu « Plus » de
+     l'en-tête reste ainsi au-dessus d'elle. */
+  --z-live: 90;
+  --z-header: 100;
+  --z-header-bar: 110;
+  --z-fab: 150;
+  --z-player: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* ── Marque (inchangée d'un thème à l'autre) ────────
+     Vert émeraude « Fraîcheur citadine » : la fraîcheur des jardins du
+     Hamma et des zelliges de Tlemcen. Remplace le bleu andalou partout où
+     la marque s'exprime (boutons, badges, bordures, focus, lecteur). */
+  --brand: #0f8a6d;
+  --brand-strong: #0b6a55;
+  --brand-ink: #f2fbf8;
+  /* Variant texte de la marque : lisible (AA, ≥ 4,5:1) sur les surfaces de
+     chaque thème — vert clair sur fond sombre, vert foncé sur fond clair. */
+  --accent-ink: #34d399;
+  --ok: #34d399;
+  --live: #ef4444;
+
+  /* ── Mouvement ───────────────────────────────────── */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur-fast: 0.15s;
+  --dur: 0.25s;
+
+  /* ── Couleurs sémantiques (valeurs du thème sombre) ─ */
+  --bg: #10131a;
+  --bg-soft: #161a24;
+  --surface: rgba(34, 40, 54, 0.72);
+  --surface-solid: #1b2029;
+  --surface-hover: rgba(48, 56, 74, 0.85);
+  --border: rgba(15, 138, 109, 0.20);
+  --border-strong: rgba(15, 138, 109, 0.52);
+  --text: #f4f6fa;
+  --text-muted: #9aa6ba;
+  --text-invert: #14161c;
+  --accent: var(--brand);
+  --accent-soft: rgba(15, 138, 109, 0.16);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.42);
+  /* Voile des héros : volontairement LÉGER en haut pour que la photo reste
+     lisible (« on ne voit pas très bien l'image ») et n'assombrit qu'en bas,
+     là où se pose le titre. */
+  --hero-scrim: linear-gradient(180deg, rgba(8, 10, 16, 0.04) 0%, rgba(8, 10, 16, 0.30) 52%, rgba(8, 10, 16, 0.74) 100%);
+  /* Effet verre : discret par défaut, poussé à fond dans les thèmes verre. */
+  --surface-blur: blur(10px);
+  --glass-edge: none;
+  /* Ombre des cartes, par thème (dark = rendu historique sans ombre diffuse). */
+  --card-shadow: none;
+  --card-radius: var(--r-md);
+  /* Plaque de verre sous le texte du héros : garde le titre lisible sans
+     assombrir toute la photo. Un peu plus dense qu'avant : sur les photos
+     claires, le titre « n'était pas très visible ». */
+  --hero-plate: linear-gradient(165deg, rgba(20, 26, 42, 0.74), rgba(9, 12, 20, 0.56));
+  --hero-plate-border: rgba(255, 255, 255, 0.10);
+  --hero-plate-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+  /* Couleur du TEXTE du héros (titre, sous-titre, arabe) : token de thème.
+     Le titre n'est plus un dégradé clippé mais une couleur pleine lisible
+     sur la bande translucide, quel que soit le thème. */
+  --hero-text: #eaf1ff;
+  /* Teinte de la BANDE du héros (translucide : la photo reste visible). */
+  --hero-band: rgba(10, 13, 22, 0.42);
+  /* Bouqalla : une couleur par langue (arabe / phonétique / français). */
+  --bouq-ar: #6ee7b7;
+  --bouq-ph: #fcd34d;
+  --bouq-fr: #93c5fd;
+  --bouq-en: #c4b5fd;
+  /* Barre d'infos de l'accueil (components.css : .infos-bar). */
+  --infos-bg-1: #0a2438;
+  --infos-bg-2: #123a5c;
+  --infos-ink: #f5e7c8;
+  --infos-label: #7fe3dc;
+  --infos-gold: #c9a44c;
+  color-scheme: dark;
+}
+
+/* ── Thème clair : papier azuré (frais, bleu andalou) ──── */
+:root[data-theme="light"] {
+/* Papier « Fraîcheur citadine » : fond blanc-vert très léger, cartes
+   blanches à rayons doux, marque émeraude, accents soleil. */
+  --bg: #f2f7f5;
+  --bg-soft: #e8f2ee;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-hover: #eef7f3;
+  --border: rgba(15, 138, 109, 0.16);
+  --border-strong: rgba(15, 138, 109, 0.46);
+  --text: #17342b;
+  --text-muted: #4d6b61; /* AA : 5,2:1 sur --bg (était 4,33:1) */
+  --text-invert: #ffffff;
+  --accent: #0f8a6d;
+  --accent-ink: #0a6b53; /* 5,5:1 sur --bg-soft et --surface */
+  --accent-soft: rgba(15, 138, 109, 0.12);
+  /* Clair « classique » : cartes BLANCHES épaisses au détour d'une ombre
+     portée douce et diffuse (papier) — pas de « verre » aplat. Les cartes
+     se détachent du fond azuré, restent arrondies et lisibles. */
+  --shadow-sm: 0 1px 2px rgba(15, 90, 70, 0.10), 0 2px 8px rgba(15, 90, 70, 0.08);
+  --shadow-md: 0 6px 18px rgba(15, 90, 70, 0.14), 0 2px 6px rgba(15, 90, 70, 0.08);
+  --shadow-lg: 0 18px 40px rgba(15, 90, 70, 0.20), 0 4px 12px rgba(15, 90, 70, 0.10);
+  /* Chaque « carte » (panel, card, frame, row-item, récap, bandeau) portes
+     l'ombre par défaut — plus aucun composant plat en thème clair. */
+  --card-shadow: var(--shadow-md);
+  --card-radius: 1rem;
+  --hero-scrim: linear-gradient(180deg, rgba(240, 246, 255, 0.05) 0%, rgba(241, 246, 253, 0.72) 100%);
+  --hero-plate: linear-gradient(165deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.66));
+  --hero-plate-border: rgba(23, 32, 51, 0.08);
+  --hero-plate-shadow: 0 14px 32px rgba(15, 90, 70, 0.16);
+  --hero-text: #17342b;
+  --hero-band: rgba(255, 255, 255, 0.46);
+  --bouq-ar: #047857;
+  --bouq-ph: #b45309;
+  --bouq-fr: #0f8a6d;
+  --bouq-en: #b45309;
+  /* Barre d'infos : version papier crème (lisible sur fond clair). */
+  --infos-bg-1: #f7f1e3;
+  --infos-bg-2: #eadfc2;
+  --infos-ink: #2b2414;
+  --infos-label: #0a6b53;
+  --infos-gold: #a9812c;
+  color-scheme: light;
+}
+
+/* ── Thème iOS : verre lumineux sur dégradé vibrant ───── */
+:root[data-theme="ios"] {
+  --bg: #eef1fb;
+  --bg-soft: #e6ebfa;
+  --surface: rgba(255, 255, 255, 0.66);
+  --surface-solid: #ffffff;
+  --surface-hover: rgba(255, 255, 255, 0.82);
+  --border: rgba(255, 255, 255, 0.85);
+  --border-strong: rgba(0, 122, 255, 0.5);
+  --text: #14161c;
+  --text-muted: #444d61; /* AA sur tout le dégradé pastel */
+  --text-invert: #ffffff;
+  --accent: #007aff;
+  --accent-ink: #00438f; /* bleu foncé : AA sur le verre clair et les pastilles */
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --shadow-sm: 0 1px 2px rgba(31, 38, 135, 0.08);
+  --shadow-md: 0 8px 26px rgba(31, 38, 135, 0.14);
+  --shadow-lg: 0 18px 44px rgba(31, 38, 135, 0.2);
+  --hero-scrim: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(238, 241, 251, 0.72));
+  --hero-plate: linear-gradient(165deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.48));
+  --hero-plate-border: rgba(255, 255, 255, 0.75);
+  --hero-plate-shadow: 0 14px 34px rgba(31, 38, 135, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --hero-text: #14161c;
+  --hero-band: rgba(255, 255, 255, 0.38);
+  --surface-blur: blur(16px) saturate(160%);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    --card-shadow: var(--shadow-md);
+  --card-radius: 1rem;
+  /* Barre d'infos : clair bleu (accent iOS). */
+  --infos-bg-1: #f3f6ff;
+  --infos-bg-2: #e3ebff;
+  --infos-ink: #12203a;
+  --infos-label: #00438f;
+  --infos-gold: #b8912f;
+  color-scheme: light;
+
+}
+
+/* Le thème iOS pose un fond dégradé fixe (une seule définition). */
+:root[data-theme="ios"] body {
+  background-image: linear-gradient(
+    155deg,
+    #a7d8ff 0%,
+    #b9c6ff 28%,
+    #d9b8f5 56%,
+    #ffc2e2 80%,
+    #ffd9c2 100%
+  );
+  background-attachment: fixed;
+}
+
+/* ── Thème « glass » : le verre assumé — fond dégradé profond, surfaces
+   translucides très floutées, liseré lumineux. C'est le thème glassmorphisme
+   poussé à fond, distinct du thème iOS (clair) et du thème sombre (mat). ── */
+:root[data-theme="glass"] {
+  --bg: #0a0e1c;
+  --bg-soft: rgba(22, 28, 50, 0.55);
+  --surface: rgba(255, 255, 255, 0.10);
+  --surface-solid: rgba(20, 26, 46, 0.80);
+  --surface-hover: rgba(255, 255, 255, 0.18);
+  --border: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.42);
+  --text: #f2f5ff;
+  --text-muted: #aeb8d8;
+  --text-invert: #10131a;
+  --accent: #9ab7ff;
+  --accent-ink: #9ab7ff;
+  --accent-soft: rgba(154, 183, 255, 0.18);
+  --shadow-sm: 0 1px 2px rgba(4, 8, 20, 0.4);
+  --shadow-md: 0 10px 30px rgba(4, 8, 20, 0.45);
+  --shadow-lg: 0 26px 60px rgba(4, 8, 20, 0.55);
+  --hero-scrim: linear-gradient(180deg, rgba(6, 10, 24, 0.05) 0%, rgba(6, 10, 24, 0.30) 50%, rgba(6, 10, 24, 0.78) 100%);
+  --surface-blur: blur(20px) saturate(180%);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --card-shadow: var(--shadow-md);
+  --card-radius: 1rem;
+  --hero-plate: linear-gradient(165deg, rgba(34, 44, 76, 0.46), rgba(12, 16, 34, 0.34));
+  --hero-plate-border: rgba(255, 255, 255, 0.22);
+  --hero-plate-shadow: 0 20px 48px rgba(4, 8, 20, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --hero-text: #eef2ff;
+  --hero-band: rgba(12, 16, 34, 0.36);
+  --bouq-ar: #7ef0c0;
+  --bouq-ph: #ffd86b;
+  --bouq-fr: #a9c4ff;
+  --bouq-en: #cbb9ff;
+  /* Barre d'infos : verre bleu profond (accent glass). */
+  --infos-bg-1: #0d1430;
+  --infos-bg-2: #1b2848;
+  --infos-ink: #eef2ff;
+  --infos-label: #9ab7ff;
+  --infos-gold: #9ab7ff;
+  color-scheme: dark;
+}
+
+/* Fond « aurore boréale » fixe : la transparence des surfaces a de quoi se
+   nourrir, sinon le verre ne se voit pas. */
+:root[data-theme="glass"] body {
+  background-image:
+    radial-gradient(60% 55% at 12% 8%, rgba(122, 90, 255, 0.55) 0%, transparent 70%),
+    radial-gradient(55% 50% at 88% 12%, rgba(38, 198, 218, 0.5) 0%, transparent 68%),
+    radial-gradient(70% 60% at 50% 100%, rgba(255, 94, 168, 0.45) 0%, transparent 72%),
+    linear-gradient(160deg, #0a0e1c 0%, #0d1430 45%, #0a0e1c 100%);
+  background-attachment: fixed;
+}
+
+/* ── Thème « nuit » : nuit chaâbi — fond presque noir teinté d'ambre, accent
+   doré (l'oud au clair de lampe), bordures champagne. Sombre et CHAUD,
+   distinct du sombre « mat » historique et du verre froid. ── */
+:root[data-theme="nuit"] {
+  --bg: #0d0b08;
+  --bg-soft: #17130d;
+  --surface: rgba(38, 31, 20, 0.72);
+  --surface-solid: #1d1811;
+  --surface-hover: rgba(58, 47, 28, 0.85);
+  --border: rgba(232, 176, 75, 0.22);
+  --border-strong: rgba(232, 176, 75, 0.55);
+  --text: #f6f1e6;
+  --text-muted: #b5a68c;
+  --text-invert: #171208;
+  --accent: #e8b04b;
+  --accent-ink: #e8b04b;
+  --accent-soft: rgba(232, 176, 75, 0.16);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.50);
+  --hero-scrim: linear-gradient(180deg, rgba(13, 10, 6, 0.05) 0%, rgba(13, 10, 6, 0.32) 52%, rgba(13, 10, 6, 0.78) 100%);
+  --surface-blur: blur(10px);
+  --glass-edge: none;
+  --card-shadow: none;
+  --card-radius: var(--r-md);
+  --hero-plate: linear-gradient(165deg, rgba(32, 24, 12, 0.78), rgba(18, 13, 6, 0.58));
+  --hero-plate-border: rgba(232, 176, 75, 0.18);
+  --hero-plate-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  --hero-text: #f8efd9;
+  --hero-band: rgba(20, 15, 7, 0.46);
+  --bouq-ar: #f0c674;
+  --bouq-ph: #ffd86b;
+  --bouq-fr: #a3c9b4;
+  --bouq-en: #d9b98c;
+  /* Barre d'infos : nuit chaâbi, ambre (accent nuit). */
+  --infos-bg-1: #1d1811;
+  --infos-bg-2: #2c2214;
+  --infos-ink: #f6ecd6;
+  --infos-label: #e8b04b;
+  --infos-gold: #e8b04b;
+  color-scheme: dark;
+}
+
+/* Halo d'ambre au-dessus de la page : la lampe du musicien. */
+:root[data-theme="nuit"] body {
+  background-image:
+    radial-gradient(70% 45% at 50% 0%, rgba(232, 176, 75, 0.10) 0%, transparent 70%),
+    linear-gradient(170deg, #0d0b08 0%, #12100a 45%, #0d0b08 100%);
+  background-attachment: fixed;
+}
+
+/* ── Thème « casbah » : bleu nuit profond et or (maquette Casbah).
+   Fond marine, accents dorés, titres en serif (voir theme-maquettes.css). ── */
+:root[data-theme="casbah"] {
+  --brand: #d4a24a;
+  --brand-strong: #bd8a32;
+  --brand-ink: #10233f;
+  --bg: #0a1b31;
+  --bg-soft: #0e2440;
+  --surface: #102a48;
+  --surface-solid: #102a48;
+  --surface-hover: #16375c;
+  --border: rgba(212, 162, 74, 0.26);
+  --border-strong: rgba(212, 162, 74, 0.60);
+  --text: #f4ead6;
+  --text-muted: #b9b2a0;
+  --text-invert: #0a1b31;
+  --accent: #e0b25a;
+  --accent-ink: #e8be6c;
+  --accent-soft: rgba(224, 178, 90, 0.14);
+  --live: #e5484d;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.50);
+  --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --card-radius: 12px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --surface-blur: none;
+  --glass-edge: none;
+  --hero-scrim: linear-gradient(180deg, rgba(6, 16, 30, 0.06) 0%, rgba(6, 16, 30, 0.34) 55%, rgba(6, 16, 30, 0.80) 100%);
+  --hero-plate: linear-gradient(165deg, rgba(10, 29, 53, 0.90), rgba(7, 20, 38, 0.76));
+  --hero-plate-border: rgba(212, 162, 74, 0.45);
+  --hero-plate-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  --hero-text: #f8edd6;
+  --hero-band: rgba(7, 20, 38, 0.50);
+  --bouq-ar: #e8be6c;
+  --bouq-ph: #f3d38a;
+  --bouq-fr: #a9c6e8;
+  --bouq-en: #d9c7a8;
+  --infos-bg-1: #0b1e38;
+  --infos-bg-2: #14345a;
+  --infos-ink: #f1e2c4;
+  --infos-label: #e0b25a;
+  --infos-gold: #d4a24a;
+  color-scheme: dark;
+}
+
+/* ── Thème « blanche » : crème et vert (maquette Alger la Blanche).
+   Papier crème, cartes blanches, vert émeraude foncé, touche d'or. ── */
+:root[data-theme="blanche"] {
+  --brand: #0f6b4f;
+  --brand-strong: #0b5540;
+  --brand-ink: #ffffff;
+  --bg: #fbf8f0;
+  --bg-soft: #f4eee1;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-hover: #f5f0e4;
+  --border: rgba(15, 107, 79, 0.14);
+  --border-strong: rgba(15, 107, 79, 0.46);
+  --text: #12322a;
+  --text-muted: #5b6f66;
+  --text-invert: #ffffff;
+  --accent: #0f6b4f;
+  --accent-ink: #0b5540;
+  --accent-soft: rgba(15, 107, 79, 0.10);
+  --live: #d94a3d;
+  --shadow-sm: 0 1px 2px rgba(60, 50, 20, 0.08);
+  --shadow-md: 0 6px 18px rgba(60, 50, 20, 0.12);
+  --shadow-lg: 0 18px 40px rgba(60, 50, 20, 0.18);
+  --card-shadow: 0 2px 10px rgba(60, 50, 20, 0.08);
+  --card-radius: 14px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --surface-blur: none;
+  --glass-edge: none;
+  --hero-scrim: linear-gradient(180deg, rgba(251, 248, 240, 0.05) 0%, rgba(251, 248, 240, 0.72) 100%);
+  --hero-plate: linear-gradient(165deg, rgba(255, 253, 247, 0.94), rgba(255, 253, 247, 0.76));
+  --hero-plate-border: rgba(15, 107, 79, 0.16);
+  --hero-plate-shadow: 0 10px 26px rgba(60, 50, 20, 0.14);
+  --hero-text: #12322a;
+  --hero-band: rgba(255, 253, 247, 0.50);
+  --bouq-ar: #0b6b4f;
+  --bouq-ph: #a26a12;
+  --bouq-fr: #0f6b4f;
+  --bouq-en: #8a6a1f;
+  --infos-bg-1: #fffdf8;
+  --infos-bg-2: #f2ebdb;
+  --infos-ink: #12322a;
+  --infos-label: #0b5540;
+  --infos-gold: #b28a3a;
+  color-scheme: light;
+}
+
+/* ── Accessibilité : mouvement réduit ─────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur: 0.01ms;
+  }
+}
