@@ -21,7 +21,9 @@ Apports de cette version :
   `offline.*`, `sitemap.php`, `podcast-feed.php`, `img_qacidates/`, `media/`
   (18 fichiers : héros, og, 2 miniatures), `admin/` (2 fichiers), `poemes/`
   (3 fichiers).
-- Cache service worker : `chaabi-v2-182`.
+- Barre d'infos allégée : `barre-infos.css?v=20261228e`, `barre-infos.js?v=20261228e`
+  (cache local d'une heure, défilement seulement si le texte dépasse, pause onglet masqué).
+- Cache service worker : `chaabi-v2-187`.
 
 ## 2. Avant la copie
 
@@ -35,6 +37,22 @@ Apports de cette version :
       `<base>`). Il doit répondre OK sans modifier de fichier.
 - [ ] Vérifier que `config/` en prod ne contient aucun `*.local.php` accessible
       (le `.htaccess` du dossier les refuse).
+
+### Barre d'infos (local, avant la copie)
+
+- [ ] Ouvrir `http://localhost/projet_radiochaabi/reel/` : une seule barre en bas
+      (`document.querySelectorAll('.rc-info-bar').length` vaut 1).
+- [ ] Le texte défile (classes `is-scrolling` sur la barre, 2 copies identiques du
+      texte dans `#rc-info-track`, la 2e avec `aria-hidden="true"`).
+- [ ] Passer à un autre onglet : la barre prend `is-paused` et le défilement
+      s'arrête (onglet masqué) ; revenir : le défilement reprend.
+- [ ] Texte court sans défilement : vider `rc2.infosBarre` dans le stockage local,
+      mettre temporairement dans `infos-barre.json` une seule info courte
+      (ex. `{"toujours":[{"fr":"Bonjour"}],"parDate":{}}`), recharger :
+      pas de classe `is-scrolling`, animation `none`, une seule copie du texte
+      (2 séparateurs `✦`, aucun doublon). Remettre ensuite le vrai `infos-barre.json`
+      et vider de nouveau `rc2.infosBarre`.
+- [ ] Aucune erreur CSP dans la console (F12).
 
 ## 3. Vérifications après la copie
 
@@ -66,11 +84,34 @@ Apports de cette version :
 - [ ] Accueil, `/chansons`, `/artistes`, `/emissions`, `/qacidates` s'affichent.
 - [ ] Recherche dans l'interface : `anka`, `العنقة`, `gueroubi`, `bouqala`.
       Vérifier que les résultats approchés apparaissent et qu'il n'y a pas de doublons.
-- [ ] `inspecter` les versions : `player.js?v=68`, `app.js?v=132`, `i18n.js?v=86`,
-      `site.css?v=20261228c`.
+- [ ] `inspecter` les versions : `player.js?v=68`, `app.js?v=133`, `i18n.js?v=88`,
+      `site.css?v=20261228f`, `barre-infos.css?v=20261228e`,
+      `barre-infos.js?v=20261228e`.
 - [ ] `https://www.radiochaabi.com/histoire.html` : `histoire.css` et l'image
       `music/img_hero/casbah_port_1920x640.jpg` chargent (200).
 - [ ] F12 → Réseau : aucune 404 sur `media/` (miniatures `media/t/...` comprises).
+
+- [ ] Accueil : la carte « À venir » s'affiche (prochaine date après aujourd'hui,
+      badge « À venir », boutons « Écouter en direct » et « Voir les programmes »),
+      en plus de la barre d'infos. Le texte de la carte n'est pas celui du jour
+      affiché dans la barre (pas de doublon).
+
+### Barre d'infos (après la copie, en HTTPS)
+
+- [ ] F12 → Éléments : `barre-infos.css?v=20261228e` et `barre-infos.js?v=20261228e`
+      sont chargés (pas les anciennes versions en cache).
+- [ ] Sur téléphone, ouvrir `https://www.radiochaabi.com/` : une seule barre en bas.
+      Dans la console : `document.querySelectorAll('.rc-info-bar').length` vaut 1
+      et `document.querySelectorAll('#rc-info-track').length` vaut 1.
+- [ ] Le texte défile (la barre porte `is-scrolling`).
+- [ ] Passer à une autre application puis revenir : le défilement s'arrête onglet
+      masqué (`is-paused`) et reprend au retour.
+- [ ] Texte court sans défilement : avec un texte plus court que la barre, pas de
+      classe `is-scrolling`, pas de 2e copie du texte, pas de défilement.
+- [ ] Console F12 : aucune erreur CSP.
+- [ ] Le stockage local contient `rc2.infosBarre` (une entrée par heure) : une seule
+      requête `infos-barre.json` par heure, pas une par page.
+- [ ] Même contrôle sur `https://www.radiochaabi.com/onair` (une seule barre).
 
 ### Lecteur et Media Session (Chrome Android ou ordinateur)
 
@@ -83,7 +124,7 @@ Apports de cette version :
 
 ### PWA
 
-- [ ] `sw.js` actif en `chaabi-v2-182` (DevTools → Application → Service Workers).
+- [ ] `sw.js` actif en `chaabi-v2-187` (DevTools → Application → Service Workers).
 - [ ] Recharger deux fois : la nouvelle version est servie.
 - [ ] Tester `https://www.radiochaabi.com/offline.html`.
 
