@@ -42,10 +42,10 @@
   };
 
   var track = document.getElementById("rc-info-track");
-  if (!track) return;
-  var bar = track.closest ? track.closest(".rc-info-bar") : null;
-  var viewport = bar ? bar.querySelector(".rc-info-bar__viewport") : null;
-  var labelEl = bar ? bar.querySelector(".rc-info-bar__label-text") : null;
+  var bar = track && track.closest(".rc-info-bar");
+  var viewport = bar && bar.querySelector(".rc-info-bar__viewport");
+  if (!track || !bar || !viewport) return;
+  var labelEl = bar.querySelector(".rc-info-bar__label-text");
 
   /* Langue active : lue sur <html lang> (posé par theme-boot et i18n.js),
      puis dans le stockage local, puis français. */
@@ -86,11 +86,8 @@
 
   function lireCache() {
     try {
-      var raw = localStorage.getItem(CLE_CACHE);
-      if (!raw) return null;
-      var j = JSON.parse(raw);
-      if (!j || j.h !== heure || !j.data || typeof j.data !== "object") return null;
-      return j.data;
+      var j = JSON.parse(localStorage.getItem(CLE_CACHE) || "null");
+      return j && j.h === heure && j.data && typeof j.data === "object" ? j.data : null;
     } catch (e) {
       return null;
     }
@@ -101,35 +98,29 @@
     } catch (e) {}
   }
 
+  /* Une copie du texte : séparateur, info, … et un séparateur de fin. */
   function build(infos) {
     var frag = document.createDocumentFragment();
+    function sep() {
+      var s = document.createElement("span");
+      s.className = "rc-info-sep";
+      s.setAttribute("aria-hidden", "true");
+      s.textContent = "✦";
+      frag.appendChild(s);
+    }
     infos.forEach(function (info) {
-      var sep = document.createElement("span");
-      sep.className = "rc-info-sep";
-      sep.setAttribute("aria-hidden", "true");
-      sep.textContent = "✦";
-      frag.appendChild(sep);
+      sep();
       var span = document.createElement("span");
       /* Chaque info garde son propre sens de lecture (arabe ou latin). */
       span.setAttribute("dir", "auto");
       span.textContent = info;
       frag.appendChild(span);
     });
-    var sepFin = document.createElement("span");
-    sepFin.className = "rc-info-sep";
-    sepFin.setAttribute("aria-hidden", "true");
-    sepFin.textContent = "✦";
-    frag.appendChild(sepFin);
+    sep();
     return frag;
   }
 
-  function mouvementReduit() {
-    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }
-
-  var signature = "";
-
-  function afficher(force) {
+  function afficher() {
     var lang = langue();
     var txt = TEXTES[lang] || TEXTES.fr;
     var now = new Date();
@@ -144,10 +135,6 @@
     if (!toujours.length) toujours = listeSure(SECOURS.toujours, lang);
     var infos = duJour.concat(toujours);
 
-    var sig = lang + "|" + infos.length + "|" + infos.join("|");
-    if (!force && sig === signature) return;
-    signature = sig;
-
     /* Le défilement va toujours vers la gauche, même en arabe. */
     track.setAttribute("dir", "ltr");
     track.setAttribute("lang", lang);
@@ -156,39 +143,33 @@
 
     /* Défilement seulement si le texte dépasse la barre (et si l'utilisateur
        n'a pas demandé moins d'animations). Un seul exemplaire sinon. */
-    var defile = false;
-    if (!mouvementReduit()) {
-      defile = viewport ? track.scrollWidth > viewport.clientWidth + 2 : true;
-    }
-    if (bar) bar.classList.toggle("is-scrolling", defile);
+    var reduit = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var defile = !reduit && track.scrollWidth > viewport.clientWidth + 2;
+    bar.classList.toggle("is-scrolling", defile);
     if (defile) {
       /* Doublé pour un défilement sans couture ; la 2e copie est masquée aux
          lecteurs d'écran. */
       var second = build(infos);
-      Array.prototype.forEach.call(second.childNodes, function (n) {
-        if (n.setAttribute) n.setAttribute("aria-hidden", "true");
+      Array.prototype.forEach.call(second.children, function (n) {
+        n.setAttribute("aria-hidden", "true");
       });
       track.appendChild(second);
     }
 
     if (labelEl) labelEl.textContent = txt.titre;
-    if (bar) {
-      bar.setAttribute("lang", lang);
-      bar.setAttribute("aria-label", txt.region);
-    }
+    bar.setAttribute("lang", lang);
+    bar.setAttribute("aria-label", txt.region);
   }
 
   var cache = lireCache();
   if (cache) donnees = cache;
-  afficher(true);
+  afficher();
 
-  window.addEventListener("rc:lang", function () {
-    afficher(true);
-  });
+  window.addEventListener("rc:lang", afficher);
 
   /* Pause de l'animation quand l'onglet est masqué (économie de batterie). */
   function pause() {
-    if (bar) bar.classList.toggle("is-paused", document.hidden === true);
+    bar.classList.toggle("is-paused", document.hidden);
   }
   document.addEventListener("visibilitychange", pause);
   pause();
@@ -198,17 +179,14 @@
   var resizeT = 0;
   window.addEventListener("resize", function () {
     clearTimeout(resizeT);
-    resizeT = setTimeout(function () {
-      afficher(true);
-    }, 200);
+    resizeT = setTimeout(afficher, 200);
   });
 
   if (cache) return; /* déjà à jour pour cette heure : aucun appel réseau */
 
   /* Le paramètre « h » (numéro d'heure) change l'URL à chaque heure et
      « no-store » interdit la copie en cache HTTP : le fichier remplacé
-     chaque semaine est relu sans purger aucun cache ni toucher au code.
-     La copie locale (ci-dessus) évite de le relire à chaque page. */
+     chaque semaine est relu sans purger aucun cache ni toucher au code. */
   fetch("infos-barre.json?h=" + heure, { credentials: "omit", cache: "no-store" })
     .then(function (r) {
       if (!r.ok) throw new Error(String(r.status));
@@ -219,7 +197,7 @@
         donnees = data;
         ecrireCache(data);
       }
-      afficher(true);
+      afficher();
     })
     .catch(function () {
       /* on garde les infos de secours */

@@ -66,14 +66,21 @@
   animation: rc-info-scroll 30s linear infinite;
   will-change: transform;
 }
-.rc-info-bar.is-scrolling:hover .rc-info-track,
-.rc-info-bar.is-scrolling:focus-within .rc-info-track,
+/* Pause : onglet masqué (classe posée par barre-infos.js) ou survol à la
+   souris uniquement (pas de pause collante au toucher sur mobile). */
 .rc-info-bar.is-paused .rc-info-track {
   animation-play-state: paused;
 }
+@media (hover: hover) {
+  .rc-info-bar.is-scrolling:hover .rc-info-track {
+    animation-play-state: paused;
+  }
+}
 @keyframes rc-info-scroll {
+  /* -50 % du rail = une copie ; -0.625rem compense la moitié du gap entre
+     les deux copies (1.25rem) : la boucle ne saute pas. */
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translateX(calc(-50% - 0.625rem)); }
 }
 .rc-info-sep {
   color: #c9a44c;
