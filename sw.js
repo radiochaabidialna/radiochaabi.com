@@ -128,7 +128,7 @@
 /* v2-178 : morceaux de vues (views-*.js) ajoutés à SHELL : l'accueil complet
    et toutes les routes rendent hors ligne dès la première visite, même
    quand le service worker n'a pas encore intercepté le premier chargement. */
-const CACHE = 'chaabi-v2-182';
+const CACHE = 'chaabi-v2-183';
 
 /* Plafonds du cache (hors coquille pré-cachée) : au-delà, on évacue
    l'entrée la plus ancienne renvoyée par cache.keys() (ordre d'insertion). */
@@ -142,7 +142,7 @@ const SHELL = [
   /* CSS et JS : URL EXACTES de index.html (avec ?v=). Le navigateur demande
      ces URL-là, et put() les stocke sous la même clé : une seule copie par
      fichier, lue telle quelle hors ligne. */
-  './assets/css/site.css?v=20261228c',
+  './assets/css/site.css?v=20261228d',
   './assets/css/barre-infos.css?v=20261228b',
   './assets/css/theme-maquettes.css?v=20261228b',
   './assets/js/theme-boot.js?v=20261228b',
@@ -150,25 +150,25 @@ const SHELL = [
   './assets/fonts/cormorant-garamond-latin-italic-300-700.woff2',
   './assets/js/config.js?v=64',
   './assets/js/api.js?v=54',
-  './assets/js/i18n.js?v=86',
+  './assets/js/i18n.js?v=87',
   './assets/js/player.js?v=68',
   './assets/js/thumbs.js?v=3',
   './assets/js/cards.js?v=74',
   './assets/js/ui.js?v=64',
-  './assets/js/views.js?v=107',
+  './assets/js/views.js?v=108',
   './assets/js/router.js?v=101',
   './assets/js/seo.js?v=67',
   './assets/js/search.js?v=73',
   './assets/js/app.js?v=132',
   './assets/js/barre-infos.js?v=20261226a',
   /* Vues chargées à la demande (views.js, import() dynamique) : version
-     alignée sur views.js (?v=112). */
+     alignée sur views.js (?v=113). */
   './assets/js/views-core.js?v=112',
-  './assets/js/views-home.js?v=112',
-  './assets/js/views-lists.js?v=112',
-  './assets/js/views-people.js?v=112',
-  './assets/js/views-emissions.js?v=112',
-  './assets/js/views-qacidates.js?v=112',
+  './assets/js/views-home.js?v=113',
+  './assets/js/views-lists.js?v=113',
+  './assets/js/views-people.js?v=113',
+  './assets/js/views-emissions.js?v=113',
+  './assets/js/views-qacidates.js?v=113',
   /* Pages statiques utiles hors ligne */
   './offline.html',
   './offline.css',

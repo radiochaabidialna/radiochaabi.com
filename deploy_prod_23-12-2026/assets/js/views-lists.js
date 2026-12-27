@@ -1,7 +1,7 @@
 /* VUES — listings simples (chansons, artistes, émissions, interviews, qacidates). Chargé à la demande par router.js. */
 
 import { CONFIG, field, esc, humanDate, mediaUrl, store, getLang, slugify } from './config.js?v=64';
-import { t, applyI18n } from './i18n.js?v=86';
+import { t, applyI18n } from './i18n.js?v=87';
 import { api, asList, pagination, fireAndForget } from './api.js?v=54';
 import {
   gridHTML,

@@ -5,7 +5,7 @@
    Twitter et les données structurées JSON-LD.
    ========================================================= */
 
-import { t } from './i18n.js?v=86';
+import { t } from './i18n.js?v=87';
 import { getLang } from './config.js?v=64';
 
 /* URL publique de production : les URLs propres du site y seront servies. */

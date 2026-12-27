@@ -2,7 +2,7 @@
 
 import { CONFIG, field, esc, humanDate, mediaUrl, getLang } from './config.js?v=64';
 import { thumbPath } from './thumbs.js?v=3';
-import { t, applyI18n, mediaLabel } from './i18n.js?v=86';
+import { t, applyI18n, mediaLabel } from './i18n.js?v=87';
 import { api, asList, pagination } from './api.js?v=54';
 import { emptyHTML, skeletonHTML, starsHTML, icon, toTrack, toTracks, rowHTML, cardHTML, gridHTML, registerList } from './cards.js?v=74';
 import { favoritesList, historyList } from './player.js?v=67';
@@ -922,71 +922,6 @@ async function renderMaquetteHome(container, theme) {
   await Promise.all(jobs);
 }
 
-/* Bandeau « À venir » de l'accueil Vertige (et thèmes classiques), placé
-   sous « Dernier commentaire ». La prochaine info datée de infos-barre.json
-   (concert, anniversaire…) devient un cadre arrondi ombré avec deux actions.
-   Le contenu reste trilingue : même source que la barre d'infos.
-   Si le fichier est absent ou sans date à venir, le bandeau est masqué. */
-function upcomingLang() {
-  const l = (getLang() || 'fr').slice(0, 2).toLowerCase();
-  return l === 'ar' || l === 'en' ? l : 'fr';
-}
-
-async function loadUpcoming() {
-  const box = document.getElementById('home-upcoming');
-  if (!box) return;
-  const sec = box.closest('.section');
-  try {
-    const res = await fetch('infos-barre.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error('infos');
-    const data = await res.json();
-    const parDate = (data && data.parDate) || {};
-    const lang = upcomingLang();
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const dates = Object.keys(parDate)
-      .filter((d) => {
-        const t = new Date(d + 'T00:00:00');
-        return !isNaN(t.getTime()) && t >= today && Array.isArray(parDate[d]) && parDate[d].length;
-      })
-      .sort();
-    if (!dates.length) { if (sec) sec.hidden = true; return; }
-    const dateKey = dates[0];
-    const entries = parDate[dateKey];
-    /* Une info « 🎶 » (concert, soirée) passe avant les autres. */
-    const pick = entries.find((e) => typeof (e[lang] || e.fr) === 'string' && (e[lang] || e.fr).includes('🎶')) || entries[0];
-    const texte = typeof pick === 'string' ? pick : pick[lang] || pick.fr || pick.en || pick.ar || '';
-    const when = new Date(dateKey + 'T12:00:00');
-    let dateLabel = dateKey;
-    try {
-      dateLabel = new Intl.DateTimeFormat(lang === 'ar' ? 'ar' : lang === 'en' ? 'en-GB' : 'fr-FR', {
-        day: 'numeric', month: 'long', year: 'numeric',
-      }).format(when);
-    } catch { /* date brute si Intl indisponible */ }
-    const thumbs = ['news_hero/alger-640.webp', 'news_hero/artistes-640.webp', 'news_hero/bouqalla-640.webp'];
-    box.innerHTML =
-      '<article class="rc-upcoming">' +
-      '<div class="rc-upcoming__copy">' +
-      '<span class="rc-upcoming__badge" data-i18n="upcoming_badge"></span>' +
-      '<h2 class="rc-upcoming__title" dir="auto">' + esc(texte) + '</h2>' +
-      '<p class="rc-upcoming__date">' + icon('calendar', 'ic--sm') +
-      '<time datetime="' + esc(dateKey) + '">' + esc(dateLabel) + '</time></p>' +
-      '<div class="hero__actions">' +
-      '<button type="button" class="btn btn--primary" data-action="play-radio" data-hero-live data-img="' +
-      esc(CONFIG.liveImage) + '">' + icon('play', 'ic--sm') +
-      '<span data-i18n="vr_listen_live"></span></button>' +
-      '<a class="btn btn--ghost" href="#/emissions">' + icon('calendar', 'ic--sm') +
-      '<span data-i18n="mq_programs"></span></a>' +
-      '</div></div>' +
-      '<div class="rc-upcoming__thumbs" aria-hidden="true">' +
-      thumbs.map((t) => '<img src="' + esc(mediaUrl(t)) + '" alt="" width="84" height="84" loading="lazy" decoding="async">').join('') +
-      '</div></article>';
-    applyI18n(box);
-  } catch {
-    if (sec) sec.hidden = true;
-  }
-}
-
 export async function renderHome(container) {
   const mqTheme = document.documentElement.getAttribute('data-theme');
   if (mqTheme === 'casbah' || mqTheme === 'blanche') {
@@ -1030,8 +965,6 @@ export async function renderHome(container) {
       '<div id="home-glossary"><div class="skeleton skeleton-panel"></div></div>' +
       '</div>' +
       '</div></div></section>' +
-      /* Bandeau « À venir » : sous « Dernier commentaire » (cadre arrondi ombré). */
-      '<section class="section"><div class="page"><div id="home-upcoming"><div class="skeleton skeleton-panel"></div></div></div></section>' +
       '</div>' +
       vrAsideHTML() +
       '</div>'
@@ -1070,7 +1003,6 @@ export async function renderHome(container) {
     loadCommentPanel(home ? home.commentaires : undefined),
     loadBouqallaPanel(home ? home.bouqalla_jour : undefined),
     loadGlossairePanel(),
-    loadUpcoming(),
   ]);
 }
 

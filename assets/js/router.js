@@ -6,8 +6,8 @@
    page n'est rechargée : le lecteur survit à la navigation.
    ========================================================= */
 
-import { routes } from './views.js?v=107';
-import { t } from './i18n.js?v=86';
+import { routes } from './views.js?v=108';
+import { t } from './i18n.js?v=87';
 import { applySeo, SITE_URL } from './seo.js?v=67';
 import { toast } from './ui.js?v=64';
 
