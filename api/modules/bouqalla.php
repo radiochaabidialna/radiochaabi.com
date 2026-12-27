@@ -25,8 +25,7 @@ function chaabi_module_bouqalla(PDO $pdo, string $action, int $page, int $limit,
                     $st->execute($params);
                     $sqlRows = $st->fetchAll(PDO::FETCH_ASSOC);
                     $all = $pdo->query("SELECT id, num, arabe, phonetic, francais, anglais FROM bouqalla ORDER BY num ASC")->fetchAll(PDO::FETCH_ASSOC);
-                    $page = chaabi_search_merge_paginate($sqlRows, $all, $qTerm, ['arabe', 'phonetic', 'francais', 'anglais'], 'id', $offset, $limit);
-                    echo json_encode($page);
+                    echo json_encode(chaabi_search_merge_paginate($sqlRows, $all, $qTerm, ['arabe', 'phonetic', 'francais', 'anglais'], 'id', $offset, $limit));
                     break;
                 }
                 $q = "SELECT id, num, arabe, phonetic, francais, anglais FROM bouqalla WHERE $where ORDER BY num ASC";

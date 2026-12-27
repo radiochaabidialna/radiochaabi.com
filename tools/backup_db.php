@@ -309,8 +309,8 @@ if ($offsiteDir !== '') {
 /* ── 4. Copie rclone optionnelle ─────────────────────────── */
 $target = trim((string)$cfg['rclone_target']);
 if ($target !== '') {
-    $rclone = trim((string)shell_exec('where rclone 2>NUL') ?: trim((string)shell_exec('which rclone 2>/dev/null')));
-    $rclone = trim(explode("\n", $rclone)[0] ?? '');
+    $which = stripos(PHP_OS_FAMILY, 'Windows') !== false ? 'where rclone 2>NUL' : 'command -v rclone 2>/dev/null';
+    $rclone = trim(explode("\n", trim((string)shell_exec($which)))[0] ?? '');
     if ($rclone === '') {
         rc_fail('Copie rclone demandée mais l\'outil rclone est introuvable.');
     }

@@ -47,6 +47,7 @@ function chaabi_module_emissions(PDO $pdo, string $action, int $page, int $limit
                 $orderSql = 'ORDER BY FIELD(e.numero_emission, ' . implode(',', $nums) . '), e.numero_emission DESC';
             }
             $qTerm = isset($_GET['q']) ? trim((string)$_GET['q']) : '';
+            $qText = '';
             if ($qTerm !== '') {
                 /* Numéro d'émission explicite : « #9 », « n°9 » ou « Nº9 ».
                    On cherche le numéro EXACT — comme la recherche globale —
@@ -85,20 +86,25 @@ function chaabi_module_emissions(PDO $pdo, string $action, int $page, int $limit
                       WHERE $where
                       $orderSql";
             }
-            $c = "SELECT COUNT(*) FROM emissions e WHERE $where";
-            if (!empty($qText)) {
+            if ($qText !== '') {
                 /* Recherche tolérante : résultats SQL directs d'abord, puis
                    émissions retrouvées par squelette arabe/latin ou faute. */
                 require_once __DIR__ . '/../../config/search.php';
                 $st = $pdo->prepare($q);
                 $st->execute($params);
                 $sqlRows = $st->fetchAll(PDO::FETCH_ASSOC);
-                $allQ = str_replace('WHERE ' . $where, "WHERE e.status = 'published'", $q);
+                $allQ = "SELECT e.id, e.numero_emission, e.titre, e.titre_ar, e.titre_en, e.image, e.audio, e.views, e.likes, e.date_emission, e.duree,
+                                 inv.invites_noms, inv.invites_noms_ar, inv.invites_noms_en
+                          FROM emissions e
+                          LEFT JOIN " . chaabiInvitesSubquery() . " inv ON inv.emission_id = e.id
+                          WHERE e.status = 'published'
+                          $orderSql";
                 $allRows = $pdo->query($allQ)->fetchAll(PDO::FETCH_ASSOC);
                 echo json_encode(chaabi_search_merge_paginate($sqlRows, $allRows, $qText,
                     ['titre', 'titre_ar', 'titre_en', 'invites_noms', 'invites_noms_ar', 'invites_noms_en'], 'id', $offset, $limit));
                 break;
             }
+            $c = "SELECT COUNT(*) FROM emissions e WHERE $where";
             echo json_encode(getPaginatedData($pdo, $q, $c, $params, $offset, $limit));
             break;
         case 'get_emission_invites':

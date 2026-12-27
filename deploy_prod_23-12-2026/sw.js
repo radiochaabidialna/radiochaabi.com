@@ -128,7 +128,7 @@
 /* v2-178 : morceaux de vues (views-*.js) ajoutés à SHELL : l'accueil complet
    et toutes les routes rendent hors ligne dès la première visite, même
    quand le service worker n'a pas encore intercepté le premier chargement. */
-const CACHE = 'chaabi-v2-181';
+const CACHE = 'chaabi-v2-182';
 
 /* Plafonds du cache (hors coquille pré-cachée) : au-delà, on évacue
    l'entrée la plus ancienne renvoyée par cache.keys() (ordre d'insertion). */
@@ -151,7 +151,7 @@ const SHELL = [
   './assets/js/config.js?v=64',
   './assets/js/api.js?v=54',
   './assets/js/i18n.js?v=86',
-  './assets/js/player.js?v=67',
+  './assets/js/player.js?v=68',
   './assets/js/thumbs.js?v=3',
   './assets/js/cards.js?v=74',
   './assets/js/ui.js?v=64',

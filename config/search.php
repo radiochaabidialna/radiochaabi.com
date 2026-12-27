@@ -13,6 +13,9 @@
  *   - chaabi_search_match()    : vrai si le terme ressemble à l'un des champs
  *                                (squelette contenu, ou petite faute de frappe
  *                                acceptée selon la longueur).
+ *   - chaabi_search_merge_paginate() / chaabi_search_append() : fusionnent
+ *                                les résultats SQL (en tête) et les
+ *                                correspondances approchées, sans doublon.
  *
  * Exemples : « elanka », « el anka », « anka » → El Hadj Mohamed El Anka ;
  *            « gueroubi » → El Hachemi Guerouabi ;
@@ -61,14 +64,14 @@ if (!function_exists('chaabi_search_clean')) {
             'خ' => 'kh', 'د' => 'd', 'ذ' => 'd', 'ر' => 'r', 'ز' => 'z', 'س' => 's',
             'ش' => 'sh', 'ص' => 's', 'ض' => 'd', 'ط' => 't', 'ظ' => 'z', 'ع' => 'a',
             'غ' => 'gh', 'ف' => 'f', 'ق' => 'k', 'ك' => 'k', 'ل' => 'l', 'م' => 'm',
-            'ن' => 'n', 'ه' => 'h', 'و' => 'w', 'ي' => 'y', 'ه' => 'h',
+            'ن' => 'n', 'ه' => 'h', 'و' => 'w', 'ي' => 'y',
         ]);
-        /* Sons latins → même écriture que la translittération arabe. */
+        /* Sons latins → même écriture que la translittération arabe.
+           (Les accents sont déjà tombés dans chaabi_search_clean().) */
         $s = strtr($s, [
-            'ch' => 'sh', 'dj' => 'j', 'ph' => 'f', 'th' => 't', 'ou' => 'w',
-            'au' => 'w', 'eau' => 'w', 'qu' => 'k', 'gu' => 'k', 'gn' => 'ny',
-            'c' => 'k', 'q' => 'k', 'x' => 'ks', 'g' => 'k', 'ç' => 's',
-            'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e', 'à' => 'a', 'â' => 'a',
+            'eau' => 'w', 'ch' => 'sh', 'dj' => 'j', 'ph' => 'f', 'th' => 't',
+            'ou' => 'w', 'au' => 'w', 'qu' => 'k', 'gu' => 'k', 'gn' => 'ny',
+            'c' => 'k', 'q' => 'k', 'x' => 'ks', 'g' => 'k',
         ]);
         /* Le i final (Guerouabi, Ezzahi) correspond au ي arabe → y. */
         $s = str_replace('i', 'y', $s);
@@ -123,39 +126,6 @@ if (!function_exists('chaabi_search_clean')) {
             }
         }
         return false;
-    }
-
-    /**
-     * Filtre des lignes déjà en mémoire et renvoie la page au format de
-     * getPaginatedData() (data + pagination). Les petites tables du site
-     * (≤ 450 lignes) le permettent sans requête supplémentaire.
-     *
-     * @param array  $rows   lignes complètes (ordre déjà voulu)
-     * @param string $query  terme saisi
-     * @param array  $fields noms des colonnes à comparer
-     */
-    function chaabi_search_paginate(array $rows, string $query, array $fields, int $offset, int $limit): array
-    {
-        $qClean = chaabi_search_clean($query);
-        $qSkel = chaabi_search_skeleton($query);
-        $kept = [];
-        foreach ($rows as $row) {
-            $values = [];
-            foreach ($fields as $f) {
-                if (isset($row[$f])) $values[] = $row[$f];
-            }
-            if (chaabi_search_match($query, $values, $qClean, $qSkel)) $kept[] = $row;
-        }
-        $total = count($kept);
-        $limit = max(1, $limit);
-        return [
-            'data' => array_slice($kept, max(0, $offset), $limit),
-            'pagination' => [
-                'current_page' => (int)floor(max(0, $offset) / $limit) + 1,
-                'total_pages'  => (int)max(1, (int)ceil($total / $limit)),
-                'total_items'  => $total,
-            ],
-        ];
     }
 
     /**

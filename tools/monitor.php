@@ -91,7 +91,8 @@ function rc_http_get(string $url, int $timeout, int $maxBytes = 400000): array
     ]);
     curl_exec($ch);
     $errno = curl_errno($ch);
-    $err = $errno ? curl_error($ch) : '';
+    /* Erreur 23 (écriture coupée) quand on a atteint le plafond : normal. */
+    $err = ($errno && $errno !== 23) ? curl_error($ch) : '';
     $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
     curl_close($ch);
     return [$code, $body, $err];
@@ -221,7 +222,6 @@ if (is_readable($stateFile)) {
 }
 $now = time();
 $wasDown = !empty($state['down']);
-$prevAlert = (int)$state['last_alert'];
 $subject = '';
 $html = '';
 $mailResult = null;
@@ -255,9 +255,8 @@ if (!$allOk) {
             'Une anomalie a été détectée sur le site.<br><b>Détail :</b> ' . htmlspecialchars($state['last_error']) . '<br>');
     }
     $state['down'] = true;
-    /* last_alert n'est mis à jour qu'après un envoi réussi (plus bas) :
+    /* last_alert sera mis à jour seulement après un envoi réussi (plus bas) :
        si l'email échoue, la tentative est refaite au passage suivant. */
-    if ($needAlert) $state['last_alert'] = $now;
 } else {
     if ($wasDown) {
         $subject = '[Radio Chaabi] Surveillance : site rétabli';
@@ -281,10 +280,11 @@ if ($subject !== '') {
     $mailResult = chaabi_send_admin_mail($subject, $html);
     if (!empty($mailResult['ok'])) {
         echo "  Email envoyé : $subject\n";
+        if (!$allOk) $state['last_alert'] = $now;
     } else {
         echo "  ÉCHEC de l'email (« $subject ») : " . ($mailResult['error'] ?? 'inconnu') . "\n";
-        /* Envoi raté : on annule la marque d'alerte pour réessayer au prochain passage. */
-        if (!$allOk && isset($prevAlert)) $state['last_alert'] = $prevAlert;
+        /* Envoi raté : last_alert garde son ancienne valeur, la tentative
+           sera refaite au prochain passage. */
     }
 }
 

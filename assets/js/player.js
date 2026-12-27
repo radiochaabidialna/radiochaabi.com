@@ -237,7 +237,7 @@ function bindMediaSessionActions(t) {
   const ms = navigator.mediaSession;
   const isLive = !!t && t.type === 'live';
   const set = (name, fn) => { try { ms.setActionHandler(name, fn); } catch { /* action non supportée */ } };
-  set('play', () => { if (audio() && audio().paused) toggle(); else if (!audio() || !audio().src) toggle(); });
+  set('play', () => { const el = audio(); if (!el || el.paused) toggle(); });
   set('pause', () => { const el = audio(); if (el && !el.paused) toggle(); });
   set('stop', () => { stop(); setPlaybackState(); });
   set('previoustrack', isLive ? null : () => prev());
@@ -252,14 +252,16 @@ function bindMediaSessionActions(t) {
       updatePositionState();
     }
   });
-  set('seekbackward', isLive ? null : (d) => {
+  const seekBy = (delta) => {
     const el = audio();
-    if (el) { el.currentTime = Math.max(0, el.currentTime - ((d && d.seekOffset) || 10)); updatePositionState(); }
-  });
-  set('seekforward', isLive ? null : (d) => {
-    const el = audio();
-    if (el) { el.currentTime = Math.min(el.duration || Infinity, el.currentTime + ((d && d.seekOffset) || 10)); updatePositionState(); }
-  });
+    if (!el || !isFinite(el.duration)) return;
+    el.currentTime = Math.max(0, Math.min(el.duration, el.currentTime + delta));
+    state.savedSeek = el.currentTime;
+    persistSoon();
+    updatePositionState();
+  };
+  set('seekbackward', isLive ? null : (d) => seekBy(-((d && d.seekOffset) || 10)));
+  set('seekforward', isLive ? null : (d) => seekBy((d && d.seekOffset) || 10));
 }
 
 /** État lecture/pause visible sur l'écran verrouillé. */
@@ -596,6 +598,10 @@ export function initPlayer() {
     updatePositionState();
     emit();
   });
+
+  /* Déplacement de la barre (écran verrouillé ou lecteur) : mettre à jour
+     la position transmise tout de suite, sans attendre timeupdate. */
+  el.addEventListener('seeked', () => { if (MEDIA_SESSION) updatePositionState(); });
 
   el.addEventListener('pause', () => {
     state.playing = false;
