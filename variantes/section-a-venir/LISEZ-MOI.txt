@@ -1,0 +1,46 @@
+VARIANTE — Section « À venir » SANS la barre d'infos
+=====================================================
+
+Cette variante garde la section « À venir » de l'accueil et retire la
+barre d'infos. Elle est complète : les fichiers remplacent ceux du site.
+
+Contenu (mêmes chemins que le site)
+-----------------------------------
+index.html, onair.html, sw.js
+assets/css/layout.css, assets/css/site.css
+assets/js/ : app.js, cards.js, i18n.js, player.js, router.js, search.js,
+             seo.js, views.js, views-core.js, views-emissions.js,
+             views-home.js, views-lists.js, views-people.js,
+             views-qacidates.js
+
+Ce qui change par rapport à la version en ligne (barre d'infos)
+---------------------------------------------------------------
+- index.html / onair.html : plus de barre d'infos (ni CSS, ni HTML, ni JS).
+- views-home.js : section « À venir » rétablie sur l'accueil (Vertige,
+  Dark, Light, iOS). Elle lit infos-barre.json et affiche la prochaine
+  info datée, avec un bouton « Écouter en direct » et un lien « Émissions ».
+- layout.css / site.css : styles .rc-upcoming rétablis.
+- i18n.js : clé upcoming_badge rétablie (fr, ar, en).
+- Versions : site.css?v=20261228e, i18n.js?v=88, views.js?v=109,
+  vues ?v=114, cache service worker chaabi-v2-184.
+- infos-barre.json reste la seule source ; il n'est pas modifié.
+
+Ne sont pas chargés dans cette variante : assets/js/barre-infos.js et
+assets/css/barre-infos.css (fichiers laissés en place, sans effet).
+
+Limites de cette variante
+-------------------------
+- La section « À venir » n'apparaît que sur l'accueil, thèmes classiques
+  (pas Casbah ni Alger la Blanche).
+- Elle affiche une seule info : la prochaine date à venir.
+
+Appliquer la variante
+---------------------
+Copier le contenu de ce dossier à la racine du site (écraser).
+Lancer ensuite `php tools/check_base_hash.php` (non nécessaire ici :
+index.html et .htaccess n'ont pas changé de script <base>).
+
+Revenir à la version avec barre d'infos
+---------------------------------------
+Dans Git : `git checkout -- index.html onair.html sw.js assets`
+(ou recopier ces fichiers depuis la racine sauvegardée / le dépôt).

@@ -1,0 +1,1590 @@
+/* =========================================================
+   Radio Chaabi v2 — LAYOUT
+   Structure de la page : en-tête, navigation, héros, sections,
+   lecteur flottant, boutons flottants, pied de page.
+   Aucune règle de couleur de composant ici (voir components.css).
+   ========================================================= */
+
+/* ── En-tête ──────────────────────────────────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--surface);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+}
+
+/* En-tête noir sur tous les thèmes, texte et icônes clairs. */
+.site-header {
+  background: #000;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.site-header .brand__name { color: #fff; }
+.site-header .brand__name b { color: #34d399; }
+.site-header .brand__sub { color: rgba(255, 255, 255, 0.62); }
+.site-header .nav__link { color: rgba(255, 255, 255, 0.78); }
+.site-header .nav__link:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+.site-header .nav__link[aria-current="page"] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.site-header .nav-more[open] > summary { color: #fff; background: rgba(255, 255, 255, 0.12); }
+.site-header .btn--icon {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+.site-header .btn--icon:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.site-header .btn--icon.is-active { color: #34d399; border-color: rgba(255, 255, 255, 0.35); }
+.site-header .lang-menu[open] > summary,
+.site-header .theme-menu[open] > summary { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.site-header .theme-menu__list .theme-menu__item { color: var(--text); }
+.site-header .theme-menu__list .theme-menu__item:hover { color: var(--text); background: var(--surface-hover); }
+.site-header .nav-more__menu .nav__link { color: var(--text); }
+.site-header .nav-more__menu .nav__link:hover { color: var(--text); background: var(--surface-hover); }
+.site-header .nav-more__menu .nav__link[aria-current="page"] {
+  color: var(--text);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 60px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  flex: 0 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  /* Jamais comprimé : avec min-width:0, l'en-tête serré (1024-1100 px, zoom 125 %
+     de Windows) écrasait la boîte sous la largeur du texte « Radio Chaabi »,
+     qui débordait alors visuellement sur le lien « Accueil ». */
+  flex: 0 0 auto;
+  margin-inline-end: auto;
+}
+
+/* Éléments d'en-tête réservés aux thèmes maquettes (Casbah, Alger la Blanche).
+   theme-maquettes.css n'est chargé que pour ces deux thèmes : ces masques
+   doivent rester dans le bundle, sinon ces éléments s'affichent dans les
+   thèmes classiques et poussent les menus hors de l'écran sur mobile. */
+.brand-mq { display: none; }
+.mq-live-btn { display: none; }
+.nav-more__mq { display: none; }
+
+.brand__mark {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-full);
+  background: linear-gradient(135deg, var(--brand), var(--brand-strong));
+  color: var(--brand-ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.brand__name {
+  font-size: var(--fs-lg);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.brand__name b { color: var(--accent); font-weight: 900; }
+
+.brand__sub {
+  display: block;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--text-muted);
+}
+
+/* ── Navigation principale ────────────────────────────── */
+.nav {
+  display: none;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-full);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.nav__link:hover { color: var(--text); background: var(--accent-soft); }
+
+.nav__link[aria-current="page"] {
+  color: var(--text);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* Menu « Plus » : les pages secondaires sans allonger la barre (10 entrées
+   déborderaient). Un <details> suffit, sans JavaScript. */
+.nav-more { position: relative; }
+.nav-more > summary { list-style: none; cursor: pointer; }
+.nav-more > summary::-webkit-details-marker { display: none; }
+.nav-more[open] > summary { color: var(--text); background: var(--accent-soft); }
+
+.nav-more__menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + var(--sp-2));
+  z-index: var(--z-header-bar);
+  display: grid;
+  gap: 2px;
+  min-width: 190px;
+  padding: var(--sp-2);
+  border-radius: var(--r-md);
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.nav-more__menu .nav__link { border-radius: var(--r-sm); }
+
+/* Menu de langue : trois langues EXPLICITES. Le bouton-icône seul ne disait
+   pas quelle langue était proposée (le libellé était réservé aux lecteurs
+   d'écran), d'où l'impression que l'anglais manquait. Même langage visuel que
+   le menu « Plus ». */
+.lang-menu, .theme-menu { position: relative; }
+.lang-menu > summary, .theme-menu > summary { list-style: none; cursor: pointer; }
+.lang-menu > summary::-webkit-details-marker, .theme-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu[open] > summary, .theme-menu[open] > summary { color: var(--text); background: var(--accent-soft); }
+
+.lang-menu__list, .theme-menu__list {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + var(--sp-2));
+  z-index: var(--z-header-bar);
+  display: grid;
+  gap: 2px;
+  min-width: 168px;
+  padding: var(--sp-2);
+  border-radius: var(--r-md);
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+.theme-menu__list { min-width: 190px; }
+
+.lang-menu__item, .theme-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lang-menu__item:hover, .theme-menu__item:hover { background: var(--surface-hover); }
+.lang-menu__item[aria-current="true"], .theme-menu__item[aria-current="true"] { background: var(--accent-soft); font-weight: 700; }
+.lang-menu__item[aria-current="true"]::after, .theme-menu__item[aria-current="true"]::after { content: "\2713"; color: var(--accent); font-weight: 700; }
+
+/* ── Bascule « mobile ↔ bureau » : UN SEUL seuil pour tout le header.
+   Le menu-toggle suit exactement le même seuil que la barre de navigation :
+   dès que `.nav` est visible, le hamburger disparaît (et inversement).
+   1024 px couvre les écrans de bureau courants, y compris à 125 % de zoom
+   (1280 px physiques → 1024 px CSS) où le seuil 1080 px laissait le
+   hamburger affiché sur un PC. */
+@media (min-width: 1024px) {
+  .nav { display: flex; }
+  /* Spécificité 0-2-0 : `.btn--icon` (0-1-0, déclarée plus loin dans
+     components.css) posait `display:inline-flex` et gagnait le match.
+     On qualifie le sélecteur plutôt que d'ajouter un !important. */
+  .header-actions .menu-toggle { display: none; }
+}
+
+/* Fenêtres bureau étroites (1024–1365 px) : on resserre la barre pour que
+   les 10 entrées tiennent sur UNE seule ligne le plus souvent possible.
+   Mesure réelle à 1264 px : les liens en taille standard occupaient 833 px
+   pour ~832 px disponibles → « Ma radio » et « Plus » étaient rognés.
+   La version resserrée économise ~160 px de paddings → tient sur une ligne. */
+@media (min-width: 1024px) and (max-width: 1365px) {
+  .site-header__inner { gap: var(--sp-2); }
+  .nav { gap: 0; }
+  /* padding 6px au lieu de var(--sp-2) : à 1264 px, les 10 liens mesuraient
+     642 px pour 636 px disponibles → « Plus » tombait seul en 2e ligne. */
+  .nav__link { padding-inline: 6px; font-size: var(--fs-xs); }
+  .header-actions .btn--icon { width: 36px; padding-inline: 6px; }
+  .header-actions { gap: 2px; }
+}
+
+/* Header infaillible, v2 du correctif (2026-10-11) : la version précédente
+   rendait .nav scrollable horizontalement — quand les 10 entrées dépassaient
+   d'un pixel ou deux, la FIN de la liste (« Ma radio » et « Plus ») disparaissait
+   SILENCIEUSEMENT, et la marque compressée chevauchait « Accueil ».
+   Désormais :
+   - la marque ne se compresse JAMAIS (flex: 0 0 auto) → plus de chevauchement ;
+   - la nav passe sur DEUX LIGNES à l'intérieur de son espace (flex-wrap) au
+     lieu de rogner sa fin → tous les liens restent visibles et cliquables. */
+.site-header__inner {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.site-header__inner .brand {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+/* Garde-fou : un libellé trop long est tronqué avec des points de suspension,
+   il ne déborde plus JAMAIS sur le premier lien de la nav. */
+.site-header__inner .brand__name,
+.site-header__inner .brand__sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.site-header__inner .brand__name { max-width: 170px; }
+.site-header__inner .nav {
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.nav__link { white-space: nowrap; flex: 0 0 auto; }
+/* Les actions ne se compressent JAMAIS au point de sortir : taille fixe
+   garantie, dernier élément au bord du padding de la ligne. */
+.header-actions {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+.header-actions .btn--icon { flex: 0 0 auto; }
+
+@media (min-width: 1281px) {
+  .header-actions .btn--icon { padding-inline: var(--sp-2); }
+}
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .header-actions .btn--icon { width: 36px; padding-inline: 6px; }
+  /* Le hamburger reste CACHÉ : la règle .header-actions .menu-toggle
+     { display: inline-flex } antérieure à la bascule unique du header
+     (ligne ~179) ré-apparaissait en desktop étroit — « on voit le
+     hamburger » en 1024-1280. La nav est affichée à ce seuil, le
+     hamburger n'a rien à faire ici. */
+  .header-actions .menu-toggle { display: none !important; }
+}
+
+/* ── Menu mobile ──────────────────────────────────────── */
+.mobile-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--sp-2);
+  padding: var(--sp-3) 0 var(--sp-5);
+}
+
+.mobile-nav[hidden] { display: none; }
+
+@media (min-width: 1024px) {
+  .mobile-nav { display: none; }
+}
+
+/* ── Barre « en ce moment » ───────────────────────────── */
+/* Elle reste collée sous l'en-tête : visible sur toutes les pages et à
+   tout moment du défilement, quel que soit l'écran de l'internaute. */
+.live-bar {
+  position: sticky;
+  top: var(--header-h, 60px);
+  z-index: var(--z-live);
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.live-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-block: var(--sp-2);
+  overflow: hidden;
+}
+
+.live-bar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: 0 0 auto;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-ink);
+}
+
+/* Compteur d'auditeurs : la classe .live-bar__track (héritée du HTML) lui
+   appliquait `overflow:hidden + flex:1` → « 3 au » tronqué. Il n'est PAS
+   un ticker : cardinalité fixe, jamais rogné. */
+.live-bar__inner #live-listeners {
+  flex: 0 0 auto;
+  overflow: visible;
+  contain: none;
+  white-space: nowrap;
+}
+
+/* Compteur « N personnes écoutent cette page » : pastille distincte du
+   compteur global — à droite, teinte accent, lisible d'un coup d'œil. */
+.page-listeners {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.page-listeners[hidden] { display: none; }
+/* Écran étroit : moins de padding ; sur mobile la barre est trop étroite,
+   on masque la pastille (le compteur global « auditeur(s) » reste affiché). */
+@media (max-width: 1023px) {
+  .page-listeners { padding: 2px; }
+}
+@media (max-width: 600px) {
+  .page-listeners { display: none; }
+}
+
+.live-bar__track {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden; /* défilement AUTOMATIQUE (is-ticking) : jamais de 2e ligne */
+  /* CONTOUR PROPRE : le défilement est un CLIP sur la track elle-même,
+     pas sur le conteneur parent. Une track qui glisse (transform) ne
+     déborde plus sur le libellé « En ce moment » à sa gauche. */
+  contain: paint;
+  position: relative;
+}
+
+/* Mascarade : un masque en dégradé à chaque bord (gauche + droite) pour
+   que les pastilles entrent/sortent avec douceur au lieu d'être coupées
+   net au milieu d'un caractère. */
+.live-bar__track::before,
+.live-bar__track::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: var(--sp-5);
+  z-index: 2;
+  pointer-events: none;
+  background: var(--bg-soft);
+  transition: opacity var(--dur-fast) var(--ease);
+  opacity: 0;
+}
+.live-bar__track.is-ticking::before {
+  inset-inline-start: 0;
+  opacity: 1;
+  mask-image: linear-gradient(to right, transparent 0, var(--bg-soft) 80%);
+}
+.live-bar__track.is-ticking::after {
+  inset-inline-end: 0;
+  opacity: 1;
+  mask-image: linear-gradient(to left, transparent 0, var(--bg-soft) 80%);
+}
+
+.live-bar__track::-webkit-scrollbar { display: none; }
+
+/* Copie répétée des pastilles : brique du défilement continu. */
+.live-track__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: 0 0 auto;
+  padding-inline-end: var(--sp-4);
+}
+
+/* Défilement continu : la rangée glisse d'une copie vers la gauche puis
+   boucle (largeur = 1 copie mesurée en JS → var --copies posé par JS).
+   L'ANIMATION est sur la COPIE-SPAN (pas sur .live-bar__track) : le clip
+   reste fixe, seul le contenu bouge — le libellé « En ce moment » et le
+   compteur d'auditeurs sont intouchables. */
+.live-bar__track.is-ticking .live-track__copy {
+  animation: live-tick 30s linear infinite;
+  will-change: transform;
+}
+.live-bar__track.is-ticking:hover .live-track__copy,
+.live-bar__track.is-ticking:focus-within .live-track__copy {
+  animation-play-state: paused;
+}
+@keyframes live-tick {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+/* RTL : la langue arabe lit de droite à gauche — le sens du défilement s'inverse. */
+[dir="rtl"] .live-bar__track.is-ticking .live-track__copy {
+  animation-name: live-tick-rtl;
+}
+@keyframes live-tick-rtl {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+/* Respect des réglages « animations réduites » : défilement figé,
+   le début de la rangée reste lisible. */
+@media (prefers-reduced-motion: reduce) {
+  .live-bar__track.is-ticking .live-track__copy { animation: none; }
+}
+
+/* Une pastille par média en cours : fond teinté à la marque, liseré et icône
+   d'accent — le média se détache nettement du libellé « En ce moment » et du
+   compteur d'auditeurs. */
+.live-media {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: 0 0 auto;
+  padding: 3px var(--sp-3) 3px var(--sp-2);
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: var(--fs-xs);
+}
+
+.live-media .ic { color: var(--accent); }
+.live-media b { font-weight: 800; color: var(--text); }
+.live-media__sub { color: var(--text-muted); font-weight: 600; }
+.live-media__img {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-soft);
+}
+.live-media--jingle {
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+.live-media--jingle:hover,
+.live-media--jingle:focus-visible { filter: brightness(1.12); }
+
+/* Jingle seul dans la barre : pas de défilement, le bouton reste fixe et
+   donc facile à cliquer sur mobile. Le titre complet reste dans l'aria-label.
+   Sur écran étroit, le libellé « En ce moment » s'efface pour laisser la
+   place au bouton, et le texte se tronque proprement si besoin. */
+.live-bar__track.is-solo-jingle .live-track__copy {
+  min-width: 0;
+  max-width: 100%;
+  padding-inline-end: 0;
+}
+.live-bar__track.is-solo-jingle .live-media--jingle {
+  min-width: 0;
+  max-width: 100%;
+}
+.live-bar__track.is-solo-jingle .live-media--jingle b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .live-bar__inner.has-solo-jingle > .live-bar__label { display: none; }
+}
+
+/* Carte « Radio Chaabi » de l'accueil (jingle d'accueil, tous les thèmes). */
+.home-radio { padding-top: var(--sp-4); }
+.home-radio .panel__media { margin-top: 0; flex-wrap: wrap; }
+
+/* ── Bandeau dédicaces (5 dernières, défilantes) ──────── */
+.dedicace-bar {
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.dedicace-bar[hidden] { display: none; }
+
+.dedicace-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-block: var(--sp-2);
+}
+
+.dedicace-bar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: 0 0 auto;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-ink);
+}
+
+.dedicace-bar__viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Le contenu est répété plusieurs fois ; on translate d'exactement une copie
+   (`-100% / --copies`) pour une boucle sans saut. */
+.ticker {
+  display: inline-flex;
+  align-items: center;
+  /* largeur = contenu : sans ça, l'inline-flex se comprimait à la largeur
+     du viewport et ses enfants flex se rétractaient → le nom finissait
+     réduit à une lettre et les messages étaient coupés au milieu d'un mot. */
+  width: max-content;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  will-change: transform;
+  animation: ticker-scroll 55s linear infinite;
+}
+
+.ticker:hover { animation-play-state: paused; }
+
+.ticker__copy {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+/* Une dédicace = UNE seule ligne. `align-items: baseline` pose le libellé
+   (« DE », « POUR », « MESSAGE ») et sa donnée SUR la même ligne de base :
+   avec `center`, la petite capitale flottait au-dessus du texte. L'icône,
+   sans ligne de base, reste centrée. */
+.ticker .dedicace-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-1);
+  flex: 0 0 auto;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Aucun élément d'une dédicace ne se comprime (nom, message). */
+.ticker .dedicace-item > * { flex: 0 0 auto; }
+
+.ticker .dedicace-item .ic { align-self: center; }
+
+.ticker .dedicace-item strong { color: var(--text); font-weight: 700; }
+.ticker .dedicace-label {
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ticker .dedicace-msg { color: var(--text); }
+.ticker .dedicace-sep { color: var(--accent); opacity: 0.55; }
+.ticker .dedicace-sep--gap { margin-inline: var(--sp-5); }
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% / var(--copies, 2))); }
+}
+
+/* Mouvement réduit : on arrête l'animation et on laisse défiler à la main. */
+@media (prefers-reduced-motion: reduce) {
+  .dedicace-bar__viewport { overflow-x: auto; scrollbar-width: none; }
+  .dedicace-bar__viewport::-webkit-scrollbar { display: none; }
+  .ticker { animation: none; }
+}
+
+/* ── Héros ────────────────────────────────────────────── */
+/* Style « Mix Fraîcheur + photo » : le héros s'étend BORD À BORD de l'écran
+   (pas de cadre de 1080px, pas de coins visibles) — la photo occupe toute la
+   largeur, le texte reste centré sur la largeur utile du site. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Héros arrondi et détaché des bords dans tous les thèmes, aligné sur la
+     largeur utile du site (mêmes règles que le thème Vertige d'origine). */
+  width: min(100% - 2 * var(--sp-4), 1168px);
+  max-width: none;
+  margin: 16px auto 0;
+  /* Ratio natif 3:1 conservé, hauteur bornée pour ne pas manger l'écran :
+   sur un écran 1920, 3:1 = 640px → on plafonne à 340px et « cover » cadre
+   le centre de la photo. */
+  aspect-ratio: 3 / 1;
+  max-height: 280px;
+  min-height: 220px;
+  border-radius: 20px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(20, 22, 28, 0.14);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Pleine largeur : le contenu interne du héros reste aligné sur la largeur
+   utile du site (flex/min-height sont définis au bloc ci-dessous). */
+.hero__inner {
+  max-width: var(--w-page);
+  margin-inline: auto;
+  width: 100%;
+}
+
+.hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+/* Héros d'accueil « alger » : la partie haute (coupole, colline) est le sujet
+   → cadrage un peu plus haut que sur l'ancienne photo. */
+.hero[data-hero="alger"] .hero__img { object-position: center 18%; }
+
+/* Portraits des trois grands maîtres du chaabi, posés à droite du héros
+   d'accueil comme des tirages encadrés. Masqués sur écran étroit pour
+   laisser toute la place à la plaque de texte. */
+.hero__masters {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: clamp(18px, 5%, 56px);
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.hero__master {
+  display: block;
+  width: clamp(78px, 8.6vw, 116px);
+  aspect-ratio: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 4px solid #fff;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+}
+.hero__master img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero__master--1 { transform: rotate(-7deg); }
+.hero__master--2 { transform: rotate(1deg) translateY(-8px); margin-inline: -14px; z-index: 2; }
+.hero__master--3 { transform: rotate(6deg); }
+@media (max-width: 899px) {
+  .hero__masters { display: none; }
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  min-height: 220px;
+  padding-block: var(--sp-4);
+  /* Teinte de thème de la BANDE (token) : translucide, la photo reste visible. */
+ /* background: var(--hero-band); */
+  /* Couleur du TEXTE du héros : token de thème (fond sombre → texte clair,
+     et inversement), pour rester lisible sur les quatre thèmes. */
+  color: var(--hero-text);
+}
+
+/* Plaque de texte : l'image de fond porte déjà le logo « RadioChaabi.com »
+   au centre. La plaque est placée à GAUCHE et opaque (surface du thème) :
+   elle masque ce logo et ne laisse qu'UN titre lisible, celui du site. */
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(6, 20, 16, 0.55) 0%, rgba(6, 20, 16, 0.15) 55%, rgba(6, 20, 16, 0) 100%);
+  pointer-events: none;
+}
+
+.hero__plate {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  max-width: 100%;
+  padding: var(--sp-4);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--hero-plate-border);
+  background: color-mix(in srgb, var(--surface-solid) 94%, transparent);
+  backdrop-filter: var(--surface-blur);
+  box-shadow: var(--hero-plate-shadow);
+  text-align: center;
+}
+
+/* Les textes posés sur la plaque suivent la couleur du texte du thème. */
+.hero__plate .hero__kicker,
+.hero__plate .hero__ar { color: var(--text); }
+
+.hero__title {
+  font-size: var(--fs-xl);
+  font-weight: 900;
+  /* Couleur pleine (token de thème) : lisible sur la bande, contrairement à
+     l'ancien dégradé clippé qui pouvait se confondre avec la photo. */
+  color: var(--hero-text);
+}
+
+.hero__kicker {
+  max-width: 48ch;
+  font-size: var(--fs-md);
+  color: #ffffff;
+  opacity: 0.92;
+}
+
+.hero__ar {
+  /* Titre arabe du hero d'accueil → Amiri. */
+  font-family: var(--font-ar-title);
+  font-size: var(--fs-md);
+  color: #ffffff;
+  opacity: 0.85;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+}
+
+/* Écran étroit : héros compact pour voir les chiffres clés et le bouton
+   d'écoute sans défiler. On abandonne le ratio fixe et on masque la
+   description (déjà dans la meta description) ; le titre et les boutons
+   restent, la plaque opaque couvre le logo incrusté dans la photo. */
+@media (max-width: 719px) {
+  .hero {
+    aspect-ratio: auto;
+    max-height: 280px;
+    min-height: 0;
+  }
+  .hero__inner {
+    min-height: 0;
+    padding-block: var(--sp-3);
+  }
+  .hero__plate {
+    gap: var(--sp-1);
+    padding: var(--sp-3);
+    justify-self: stretch;
+  }
+  .hero__title { font-size: var(--fs-lg); }
+  .hero__kicker { display: none; }
+  .hero__ar { font-size: var(--fs-xs); }
+  /* Une seule ligne de boutons pour que le héros arrondi reste compact. */
+  .hero__actions { flex-wrap: nowrap; gap: 5px; }
+  .hero__actions .btn {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: var(--sp-1) 6px;
+    font-size: 0.7rem;
+  }
+}
+
+/* Très petits écrans (< 360 px, ex. 320 px) : on récupère de la place dans le
+   héros et on resserre encore les boutons pour les garder sur une ligne. */
+@media (max-width: 359px) {
+  .hero__inner {
+    padding-inline: var(--sp-2);
+  }
+  .hero__actions {
+    gap: 3px;
+  }
+  .hero__actions .btn {
+    padding-inline: 4px;
+    font-size: 0.65rem;
+  }
+}
+
+@media (min-width: 720px) {
+  /* Hauteur bornée, mais plus haute qu'avant : la plaque de texte ne remplissait
+     toute la bande et se faisait rogner par `overflow: hidden` (« la plaque est
+     mal placée »). On garde la photo visible autour de la plaque.
+     `min-height` et non `height` : si le contenu grandit, le héros grandit au
+     lieu de rogner la plaque. */
+  .hero { min-height: 280px; }
+  .hero__inner { min-height: 280px; padding-block: var(--sp-5); }
+  .hero__plate {
+    justify-items: start;
+    text-align: start;
+    max-width: 560px;
+    padding: var(--sp-4) var(--sp-5);
+  }
+  .hero__actions { justify-content: flex-start; }
+}
+
+/* ── Héros de section ─────────────────────────────────── */
+/* Bandeau photo (sans titre incrusté) + plaque de texte en bas à gauche.
+   La hauteur suit le contenu pour que la plaque ne soit jamais rognée,
+   même à 320 px. Coins arrondis et ombre douce dans tous les thèmes. */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  min-height: 190px;
+  padding: var(--sp-3);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(20, 22, 28, 0.14);
+}
+
+.page-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.page-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 34%;
+}
+
+/* Cadrage mobile PAR IMAGE (point 1 des héros).
+   Sur un écran étroit (≤ 600 px), la photo 3:1 est recadrée horizontalement :
+   tout le débordement est latéral, donc seule la valeur X d'object-position
+   choisit la zone visible (Y ne joue plus). Défaut = centre ; chaque héros
+   garde le sujet de SON image :
+     contacts     → téléphone + poste (sujets à gauche)
+     onair        → panneau ON AIR + micro (sujets à droite)
+     interviews   → visage du doyen + micro (décalé à droite)
+     dedicaces    → drapeau + fenêtre sur le port (à gauche)
+     ma_radio     → poste radio + cœur (léger décalage droite)
+     chansons, emissions, qacidates → musiciens / lampe / livres+mandole
+   Les autres (top, artistes, bouqalla, commentaires, recherche) restent
+   centrés : leur sujet occupe déjà le milieu. */
+@media (max-width: 600px) {
+  .hero__img { object-position: 46% 32%; }
+  /* Nouveau héros d'accueil « alger » : la coupole de Notre-Dame d'Afrique
+     est à gauche → cadrage à gauche pour ne pas la couper. */
+  .hero[data-hero="alger"] .hero__img { object-position: 20% 50%; }
+  .page-hero[data-hero="onair"] .page-hero__img { object-position: 62% 50%; }
+  /* Héros « À l'antenne » (photo crépuscule) : le minaret est au centre-droit. */
+  .page-hero[data-hero="media"] .page-hero__img { object-position: 58% 50%; }
+  .page-hero[data-hero="chansons"] .page-hero__img { object-position: 46% 50%; }
+  .page-hero[data-hero="top"] .page-hero__img { object-position: 50% 50%; }
+  .page-hero[data-hero="artistes"] .page-hero__img { object-position: 50% 50%; }
+  .page-hero[data-hero="emissions"] .page-hero__img { object-position: 45% 50%; }
+  .page-hero[data-hero="interviews"] .page-hero__img { object-position: 55% 50%; }
+  .page-hero[data-hero="qacidates"] .page-hero__img { object-position: 45% 50%; }
+  .page-hero[data-hero="bouqalla"] .page-hero__img { object-position: 50% 50%; }
+  .page-hero[data-hero="dedicaces"] .page-hero__img { object-position: 45% 50%; }
+  .page-hero[data-hero="ma_radio"] .page-hero__img { object-position: 52% 50%; }
+  .page-hero[data-hero="commentaires"] .page-hero__img { object-position: 50% 50%; }
+  .page-hero[data-hero="contacts"] .page-hero__img { object-position: 28% 50%; }
+  .page-hero[data-hero="recherche"] .page-hero__img { object-position: 50% 50%; }
+}
+
+/* Plaque de texte : à la taille de son contenu, en bas à gauche. */
+.page-hero__body {
+  display: grid;
+  gap: var(--sp-1);
+  width: auto;
+  max-width: min(100%, 560px);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-lg);
+  background: var(--hero-plate);
+  border: 1px solid var(--hero-plate-border);
+  box-shadow: var(--hero-plate-shadow);
+  color: var(--hero-text);
+}
+.page-hero__title {
+  font-size: var(--fs-xl);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--hero-text);
+}
+.page-hero__ar {
+  /* Titre arabe de section → Amiri (naskh classique). */
+  font-family: var(--font-ar-title);
+  font-size: var(--fs-lg);
+  color: var(--hero-text);
+}
+.page-hero__lead {
+  max-width: var(--w-prose);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  color: var(--hero-text);
+  opacity: 0.95;
+}
+
+/* Plaques assez opaques dans chaque thème : le texte garde ≥ 4,5:1 même
+   si la photo est très claire (ou très sombre) sous la plaque. */
+:root[data-theme="dark"] .page-hero__body,
+:root[data-theme="glass"] .page-hero__body {
+  background: linear-gradient(165deg, rgba(16, 21, 34, 0.92), rgba(8, 10, 17, 0.86));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+:root[data-theme="nuit"] .page-hero__body {
+  background: linear-gradient(165deg, rgba(26, 19, 9, 0.93), rgba(14, 10, 5, 0.88));
+}
+:root[data-theme="light"] .page-hero__body {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.86));
+}
+:root[data-theme="ios"] .page-hero__body {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.82));
+}
+
+@media (min-width: 720px) {
+  .page-hero { min-height: 240px; padding: var(--sp-5); }
+  .page-hero__body { padding: var(--sp-4) var(--sp-5); gap: var(--sp-2); }
+  .page-hero__title { font-size: var(--fs-2xl); }
+  .page-hero__lead { font-size: var(--fs-md); }
+}
+
+/* Ombre douce derrière les titres de héros : la lisibilité est garantie sur
+   n'importe quelle photo sans assombrir l'image (le scrim reste volontairement
+   léger). Sur les thèmes clairs, l'ombre devient un halo lumineux. */
+.hero__title {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 2px 16px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="light"] .hero__title,
+:root[data-theme="ios"] .hero__title {
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8), 0 2px 16px rgba(255, 255, 255, 0.6);
+}
+
+/* ── Sections ─────────────────────────────────────────── */
+.section {
+  padding-block: var(--sp-6);
+}
+
+.section--tint {
+  background: var(--bg-soft);
+  border-block: 1px solid var(--border);
+}
+
+.section__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+/* Titre de section dans un cadre arrondi et ombré, dans tous les thèmes. */
+.section__title {
+  display: inline-block;
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-inline-start: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.3rem 1rem;
+  background: var(--surface-solid, var(--bg-soft));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+/* « Voir tout » juste à côté du titre (comme le dashboard admin), plus
+   collé au bord droit : selon l'avis utilisateur, le lien suit le titre
+   dans le flux naturel — la largeur gagnée en profitant toute entière
+   sous le contenu (grille de cartes à 4 colonnes exactement). */
+.section__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  /* suit immédiatement le titre (pas de marge-poussoir) */
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+.section__more:hover { text-decoration: underline; }
+.section__more .ic { width: 14px; height: 14px; }
+
+/* ── Cartes de statistiques du héros ──────────────────── */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+
+@media (min-width: 900px) {
+  .stats { justify-content: flex-start; }
+}
+
+/* Bandeau de stats posé sous le héros (il ne le fait plus grandir) */
+.stats--bar { justify-content: center; margin-top: var(--sp-4); }
+
+@media (min-width: 720px) {
+  .stats--bar { justify-content: flex-start; }
+}
+
+/* ── Lecteur flottant ───────────────────────────────────
+   Une carte ARRONDIE posée au-dessus du bord, et non plus une barre pleine
+   largeur collée en bas. Deux rangées sur mobile (identité + boutons, puis
+   la progression), une seule au bureau. */
+.player {
+  position: fixed;
+  inset-inline: 0;
+  /* Par-dessus la barre basse mobile si elle est affichée (--bn-h mesuré
+     par app.js ; 0 sur desktop et quand le dock est masqué). */
+  bottom: var(--bn-h, 0px);
+  z-index: var(--z-player);
+  padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  /* Le pourtour de la carte laisse la page cliquable. */
+  pointer-events: none;
+  transition: transform var(--dur) var(--ease);
+}
+
+.player[hidden] { display: none; }
+
+.player__inner {
+  pointer-events: auto;
+  width: 100%;
+  max-width: var(--w-player);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "meta controls"
+    "timeline timeline";
+  column-gap: var(--sp-2);
+  row-gap: var(--sp-1);
+  align-items: center;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Options secondaires : masquées sur mobile, elles reviennent au bureau. */
+.player .player__opt { display: none; }
+
+.player__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.player__cover {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-full);
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.player__texts { min-width: 0; }
+
+.player__title {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.player__artist {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.player__meta { grid-area: meta; }
+
+.player__controls {
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.player__timeline {
+  grid-area: timeline;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.player__time {
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+
+.player__extras {
+  grid-area: extras;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* Bureau : tout tient sur UNE rangée — identité, boutons, progression, son. */
+@media (min-width: 900px) {
+  .player__inner {
+    grid-template-columns: minmax(0, 240px) auto minmax(160px, 1fr) auto;
+    grid-template-areas: "meta controls timeline extras";
+    column-gap: var(--sp-4);
+    row-gap: 0;
+    padding: var(--sp-2) var(--sp-4);
+  }
+  .player .player__opt { display: inline-flex; }
+  .player__controls { justify-content: flex-start; }
+  .player .btn--round { width: 46px; min-width: 46px; height: 46px; }
+}
+
+/* Pas de réserve basse sur main : le lecteur et la barre basse sont fixes,
+   mais la place correspondante est portée par le pied de page (dernier
+   élément). Sinon un grand vide apparaît entre le contenu et le pied de page. */
+main {
+  padding-bottom: 0;
+}
+
+/* ── Barre de navigation basse (mobile) ─────────────────
+   Cinq ancres au pouce, style « app native ». Sous 1024 px uniquement —
+   le même seuil que le hamburger ; la nav desktop garde la main au-delà.
+   Sa hauteur réelle est exposée en --bn-h par app.js : dock, FAB, toast,
+   barre de lecture et main se relèvent d'autant, sans valeur codée en dur. */
+.bottom-nav { display: none; }
+
+@media (max-width: 1023.98px) {
+  .bottom-nav {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: var(--z-player);
+    display: grid;
+    /* minmax(0, 1fr) : les 5 colonnes tiennent dans 390 px ; sans ça le
+       libellé « En ce moment » élargissait la 5e colonne hors de l'écran. */
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding-block: var(--sp-2);
+    /* Encoche des téléphones : la barre la mange, pas les icônes. */
+    padding-bottom: calc(var(--sp-2) + env(safe-area-inset-bottom, 0px));
+    background: var(--surface-solid);
+    backdrop-filter: var(--surface-blur, none);
+    border-block-start: 1px solid var(--border);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.24);
+  }
+}
+
+.bottom-nav__item {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--sp-1) 2px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  line-height: 1.15;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur) var(--ease);
+}
+
+.bottom-nav__item .ic { width: 22px; height: 22px; }
+
+/* Libellés à deux lignes max (l'arabe est court, l'anglais moins). */
+.bottom-nav__item span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bottom-nav__item.is-active { color: var(--accent); }
+
+/* Écrans très étroits : libellé un peu plus petit pour que « En ce moment »
+   tienne en entier dans sa colonne (390 px). */
+@media (max-width: 430px) {
+  .bottom-nav__item { padding-inline: 0; }
+  .bottom-nav__item span { font-size: 0.66rem; }
+}
+
+/* Désactivé (aucune piste en cours) : reste visible et lisible. */
+.bottom-nav__item:disabled { opacity: .58; cursor: default; }
+
+.bottom-nav__item:active { transform: scale(.94); }
+
+/* ── Boutons flottants (une seule pile, une seule position) ── */
+.fab-stack {
+  position: fixed;
+  inset-inline-start: var(--sp-4);
+  /* --player-h est mesurée par app.js : la pile reste toujours au-dessus
+     du lecteur (et de la barre basse), dont la hauteur change beaucoup
+     entre mobile et bureau. */
+  bottom: calc(var(--player-h, 0px) + var(--bn-h, 0px) + var(--sp-4));
+  z-index: var(--z-fab);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  align-items: flex-start;
+}
+
+/* Lecture d'un qacidate sur mobile : la barre de lecture occupe toute la
+   largeur au-dessus du lecteur ; la pile de boutons flottants la
+   recouvrirait (bouton « Bilingue » masqué). On la masque sur cette page. */
+@media (max-width: 719px) {
+  body:has(#poem) .fab-stack { display: none; }
+}
+
+/* Les boutons « haut de page » et « installer » n'apparaissent qu'après
+   défilement : au repos, ils recouvraient la barre des chiffres à 1024 px
+   (« CHANSONS » devenait « NGS »). Animation pilotée par le scroll (CSS pur,
+   aucun JS) ; sans support, les boutons restent visibles. */
+@supports (animation-timeline: scroll()) {
+  .fab-stack [data-action="top"],
+  .fab-stack [data-action="install"] {
+    animation: fab-reveal linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 160px 320px;
+  }
+}
+
+@keyframes fab-reveal {
+  from { opacity: 0; visibility: hidden; transform: translateY(8px); }
+  to { opacity: 1; visibility: visible; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab-stack [data-action="top"],
+  .fab-stack [data-action="install"] {
+    animation: none;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Tablet / petit bureau : pile resserrée pour laisser respirer le contenu. */
+@media (max-width: 1365px) and (min-width: 720px) {
+  .fab-stack {
+    inset-inline-start: var(--sp-3);
+    gap: var(--sp-1);
+  }
+  .fab-stack .btn--round { width: 42px; min-width: 42px; height: 42px; }
+  .fab-stack .btn--icon { width: 38px; min-width: 38px; height: 38px; }
+}
+
+/* ── Bandeau « À venir » (accueil Vertige, sous « Dernier commentaire ») ── */
+.rc-upcoming {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid #c9a44c;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #0a2438, #123a5c 55%, #0a2438);
+  color: #f5e7c8;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+.rc-upcoming__copy { flex: 1 1 auto; min-width: 0; }
+.rc-upcoming__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #c9a44c;
+  color: #0a2438;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.rc-upcoming__title {
+  margin: 10px 0 6px;
+  font-size: clamp(1.05rem, 0.9rem + 0.8vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: #f5e7c8;
+}
+.rc-upcoming__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: #9fd8d2;
+}
+.rc-upcoming .hero__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rc-upcoming .btn--ghost {
+  color: #f5e7c8;
+  border: 1px solid rgba(245, 231, 200, 0.45);
+  background: transparent;
+}
+.rc-upcoming .btn--ghost:hover { background: rgba(245, 231, 200, 0.12); }
+.rc-upcoming__thumbs { display: flex; gap: 10px; flex: 0 0 auto; }
+.rc-upcoming__thumbs img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid rgba(201, 164, 76, 0.7);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+@media (max-width: 760px) {
+  .rc-upcoming { padding: var(--sp-4); }
+  .rc-upcoming__thumbs { display: none; }
+}
+
+/* ── Minuteur de sommeil (menu du lecteur agrandi) ────── */
+.sleep-menu { position: relative; display: inline-flex; }
+.sleep-menu > summary { list-style: none; cursor: pointer; }
+.sleep-menu > summary::-webkit-details-marker { display: none; }
+.sleep-menu > summary.is-active {
+  color: var(--accent-ink, var(--accent));
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.sleep-menu__list {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: var(--z-toast, 400);
+  min-width: 190px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--surface-solid, var(--bg));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+.sleep-menu__status {
+  padding: 6px 10px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--accent-ink, var(--accent));
+}
+.sleep-menu__item {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  text-align: start;
+  cursor: pointer;
+}
+.sleep-menu__item:hover,
+.sleep-menu__item:focus-visible { background: var(--bg-soft); color: var(--accent-ink, var(--accent)); }
+.sleep-menu__item--stop { border-top: 1px solid var(--border); border-radius: 0 0 8px 8px; color: var(--text-muted); }
+.sleep-menu__item--stop.is-current { color: var(--text); font-weight: 700; }
+
+/* ── Pied de page ─────────────────────────────────────── */
+.site-footer {
+  position: relative;
+  margin-top: auto;
+  background:
+    radial-gradient(1200px 340px at 18% -8%, color-mix(in srgb, var(--brand) 13%, transparent), transparent 62%),
+    radial-gradient(900px 300px at 88% 0%, color-mix(in srgb, var(--brand) 9%, transparent), transparent 60%),
+    var(--bg-soft);
+  border-top: 1px solid var(--border);
+  padding-block: var(--sp-7) var(--sp-5);
+  /* Le pied de page est le dernier élément : il réserve la place du lecteur
+     et de la barre basse mobile pour que la fin du scroll reste lisible. */
+  padding-block-end: calc(var(--sp-5) + var(--bn-h, 0px) + var(--player-h, 0px));
+}
+
+/* Filet lumineux à la marque en tête de pied de page. */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--brand) 22%, var(--accent) 50%, var(--brand) 78%, transparent);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Grille principale : colonne marque (large) + 3 colonnes de liens. */
+.site-footer__main {
+  display: grid;
+  /* Colonne marque bornée (~320px utile) + colonnes de liens compactes :
+     les 3 colonnes n'étalent plus leurs libellés jusqu'au bord droit
+     (impression de « footer plus large que le site »), elles restent
+     groupées vers le centre comme les panneaux de l'admin. */
+  grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.5fr);
+  max-width: 960px;
+  margin-inline: auto;
+  gap: var(--sp-6) var(--sp-8);
+  padding-bottom: var(--sp-6);
+  margin-bottom: var(--sp-5);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Colonne marque : logo + tagline + réseaux + CTA. */
+.site-footer__brandcol { display: flex; flex-direction: column; gap: var(--sp-4); }
+
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 700;
+  /* var(--text) et non var(--brand-ink) : brand-ink est blanc (pensé pour
+     les boutons bleus) et devenait invisible sur le fond clair du footer. */
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.site-footer__brand .brand__mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-md);
+  background: linear-gradient(135deg, var(--brand), var(--brand-strong));
+  color: var(--brand-ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.site-footer__about {
+  margin: 0;
+  max-width: 40ch;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Réseaux sociaux : pastilles rondes flottantes. */
+.site-footer__social { display: flex; gap: var(--sp-2); }
+
+.site-footer__soc {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.site-footer__soc svg { width: 16px; height: 16px; }
+
+.site-footer__soc:hover {
+  color: var(--brand-ink);
+  background: var(--brand);
+  border-color: var(--brand);
+  transform: translateY(-2px);
+}
+
+/* Colonnes de liens. */
+.site-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-5) var(--sp-4);
+}
+
+.site-footer h2 {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-bottom: var(--sp-3);
+  font-weight: 700;
+}
+
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-2); }
+
+/* Seuls les liens TEXTE adoptent la couleur discrète du pied de page.
+   `:not(.btn)` est indispensable : sans lui, cette règle (spécificité
+   0,1,1) écrasait la couleur du bouton « Nous écrire » (`color:
+   var(--brand-ink)`, blanc) et l'icône enveloppe devenait gris-bleu SUR
+   fond bleu — illisible. */
+.site-footer a:not(.btn):not(.site-footer__soc) {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  display: inline-block;
+}
+
+.site-footer a:not(.btn):not(.site-footer__soc):hover {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+/* Appels à l'action de pied de page : écouter / écrire. */
+.site-footer__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+/* Barre légale. */
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.site-footer__copy { text-align: start; margin: 0; }
+.site-footer__credit { display: inline-block; margin-top: 4px; opacity: 0.9; }
+
+/* Retour en haut : discret, avec l'icône flèche. */
+.site-footer__to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-full);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.site-footer__to-top:hover {
+  color: var(--brand-ink);
+  background: var(--accent-soft);
+}
+
+/* Responsive footer : 2 colonnes puis empilement. */
+@media (max-width: 900px) {
+  .site-footer__main { grid-template-columns: 1fr; gap: var(--sp-5); }
+  .site-footer__about { max-width: none; }
+}
+
+@media (max-width: 560px) {
+  .site-footer__cols { grid-template-columns: 1fr 1fr; }
+  .site-footer__legal { flex-direction: column; align-items: flex-start; }
+}
+
+/* ── Vues ─────────────────────────────────────────────── */
+.view[hidden] { display: none; }
