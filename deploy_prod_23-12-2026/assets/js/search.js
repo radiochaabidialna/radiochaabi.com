@@ -5,10 +5,10 @@
    ========================================================= */
 
 import { field, esc } from './config.js?v=64';
-import { t } from './i18n.js?v=84';
+import { t } from './i18n.js?v=85';
 import { api, asList } from './api.js?v=54';
 import { rowHTML, toTracks, registerList as registerToken, skeletonHTML, icon } from './cards.js?v=74';
-import { mount, pageHeroHTML } from './views-core.js?v=110';
+import { mount, pageHeroHTML } from './views-core.js?v=111';
 
 /**
  * Recherche GLOBALE : le catalogue média (artistes, chansons, émissions,

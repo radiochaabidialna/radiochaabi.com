@@ -31,13 +31,34 @@ function chaabi_artistes_optional_bio_columns(PDO $pdo, string $table): string {
     return implode(', ', $select);
 }
 
+/** Ordre de prestige des maîtres du chaabi (catalogue) : ils passent
+    toujours en tête des listes d'artistes, dans cet ordre. */
+function chaabi_artistes_maitres_sql(): string {
+    $maitres = [
+        'El Hadj Mohamed El Anka',
+        'El Hachemi Guerouabi',
+        'Dahmane el harrachi',
+        'Amar ezzahi',
+        'Abdelkader Chaou',
+        'Boudjemaa Elankis',
+        'Kamel Messaoudi',
+        'El Hadi Elanka',
+    ];
+    $when = '';
+    foreach ($maitres as $i => $nom) {
+        $when .= " WHEN '" . str_replace("'", "''", $nom) . "' THEN " . ($i + 1);
+    }
+    return 'CASE nom' . $when . ' ELSE 99 END';
+}
+
 function chaabi_module_artistes(PDO $pdo, string $action, int $page, int $limit, int $offset): bool {
     switch ($action) {
         case 'get_artistes':
 
             $params = [];
             $where = "is_deleted = 0";
-            $orderSql = " ORDER BY nom ASC";
+            /* Les grands maîtres du chaabi d'abord, puis les autres par nom. */
+            $orderSql = ' ORDER BY ' . chaabi_artistes_maitres_sql() . ', nom ASC';
             $qTerm = isset($_GET['q']) ? trim((string)$_GET['q']) : '';
             if ($qTerm !== '') {
                 /* Le terme saisi ne doit pas apporter ses propres jokers : « a_b »

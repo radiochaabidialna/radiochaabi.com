@@ -28,8 +28,9 @@ function chaabi_module_bouqalla(PDO $pdo, string $action, int $page, int $limit,
 
                 $count = (int)$pdo->query("SELECT COUNT(*) FROM bouqalla")->fetchColumn();
                 if ($count === 0) { echo json_encode(["error" => "Aucune bouqalla"]); break; }
-                $offset = ((int)date('z')) % $count;
-                $stmt = $pdo->query("SELECT id, num, arabe, phonetic, francais, anglais FROM bouqalla ORDER BY num ASC LIMIT 1 OFFSET $offset");
+                /* Tirage au hasard à chaque chargement (plus de rotation
+                   fixe par jour : la bouqalla du jour change à chaque visite). */
+                $stmt = $pdo->query("SELECT id, num, arabe, phonetic, francais, anglais FROM bouqalla ORDER BY RAND() LIMIT 1");
                 echo json_encode($stmt->fetch(PDO::FETCH_ASSOC));
                 break;
 

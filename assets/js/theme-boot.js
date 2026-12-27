@@ -52,7 +52,7 @@
     var l = document.createElement('link');
     l.id = 'rc-mq-css';
     l.rel = 'stylesheet';
-    l.href = 'assets/css/theme-maquettes.css?v=20261228a';
+    l.href = 'assets/css/theme-maquettes.css?v=20261228b';
     document.head.appendChild(l);
   }
   window.RC_LOAD_MAQUETTES = chargerMaquettes;

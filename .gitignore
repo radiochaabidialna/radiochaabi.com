@@ -24,7 +24,9 @@ Thumbs.db
 .DS_Store
 
 # Médias lourds et captures (servis en ligne, pas versionnés)
-media/
+# Seul le media/ de la racine est exclu : le media/ du miroir de déploiement
+# (deploy_prod_23-12-2026/media/) est versionné pour que le miroir soit complet.
+/media/
 music/
 captures/
 Capture d’écran*.png

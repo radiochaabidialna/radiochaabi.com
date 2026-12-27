@@ -21,7 +21,7 @@
    ========================================================= */
 
 import { CONFIG, mediaUrl, store, getLang } from './config.js?v=64';
-import { t } from './i18n.js?v=84';
+import { t } from './i18n.js?v=85';
 import { api, fireAndForget } from './api.js?v=54';
 import { toast } from './ui.js?v=64';
 

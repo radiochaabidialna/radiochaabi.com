@@ -8,7 +8,7 @@
 
 import { field, mediaUrl, esc, duration, humanDate, countDelta } from './config.js?v=64';
 import { thumbPath, thumbSrcset } from './thumbs.js?v=3';
-import { t } from './i18n.js?v=84';
+import { t } from './i18n.js?v=85';
 
 /* ── Registre de files d'attente ──────────────────────── */
 const lists = new Map();

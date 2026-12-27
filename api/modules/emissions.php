@@ -21,7 +21,10 @@ function chaabi_module_emissions(PDO $pdo, string $action, int $page, int $limit
                 'alpha'   => 'e.titre COLLATE utf8mb4_unicode_ci ASC, e.numero_emission DESC',
             ];
             $sortKey = (string)($_GET['sort'] ?? 'recent');
-            $orderSql = 'ORDER BY ' . ($sorts[$sortKey] ?? $sorts['recent']);
+            /* Les émissions AVEC invités passent toujours en premier, quel que
+               soit le tri choisi (sauf sélection explicite par numéros). */
+            $invitesFirst = '(EXISTS (SELECT 1 FROM emission_invites eix WHERE eix.emission_id = e.id)) DESC, ';
+            $orderSql = 'ORDER BY ' . $invitesFirst . ($sorts[$sortKey] ?? $sorts['recent']);
             /* Filtre par invité (artiste ou invité externe) : ?invite=<nom>. */
             $invite = trim((string)($_GET['invite'] ?? ''));
             if ($invite !== '') {

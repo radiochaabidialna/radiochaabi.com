@@ -5,7 +5,7 @@
    ========================================================= */
 
 import { CONFIG, store, esc, mediaUrl, field, getLang, bumpCount } from './config.js?v=64';
-import { t, tN, mediaLabel, initLanguage, toggleLanguage, setLanguage, langButtonLabel } from './i18n.js?v=84';
+import { t, tN, mediaLabel, initLanguage, toggleLanguage, setLanguage, langButtonLabel } from './i18n.js?v=85';
 import { api, asList } from './api.js?v=54';
 import { rowHTML, toTracks, getList, registerList as registerToken, skeletonHTML, icon } from './cards.js?v=74';
 import { thumbPath } from './thumbs.js?v=3';

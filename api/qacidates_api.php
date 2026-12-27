@@ -1046,6 +1046,25 @@ try {
             ];
             $sortKey = (string)($_GET['sort'] ?? 'recent');
             $orderSql = $sorts[$sortKey] ?? $sorts['recent'];
+            if ($sortKey === 'recent') {
+                /* Qacidates : les grands maîtres du chaabi d'abord, en
+                   alternance (une qacidate de chaque maître, puis la
+                   suivante…) : El Anka, Guerouabi, Amar Ezzahi, puis les
+                   autres interprètes (les plus vues d'abord). */
+                $rang = "CASE
+                    WHEN interprete LIKE '%El Anka%' OR interprete LIKE '%Elanka%' THEN 1
+                    WHEN interprete LIKE '%Guerou%' THEN 2
+                    WHEN interprete LIKE '%Ezzahi%' THEN 3
+                    WHEN interprete LIKE '%Harrachi%' THEN 4
+                    WHEN interprete LIKE '%Messaoudi%' THEN 5
+                    WHEN interprete LIKE '%Ankis%' THEN 6
+                    WHEN interprete IS NULL OR interprete = '' THEN 9
+                    ELSE 7 END";
+                /* grp 0 = maîtres (rangs 1 à 6), grp 1 = autres interprètes. */
+                $orderSql = "CASE WHEN ($rang) <= 6 THEN 0 ELSE 1 END, "
+                          . "CASE WHEN ($rang) <= 6 THEN ROW_NUMBER() OVER (PARTITION BY interprete ORDER BY views DESC, id DESC) ELSE 0 END, "
+                          . "$rang, views DESC, published_at DESC, id DESC";
+            }
             /* Filtre par interprète : le nom affiché est normalisé en PHP
                (normalizeInterprete), le filtre s'applique donc APRÈS
                normalisation — le fonds est petit (dizaines de poèmes), on

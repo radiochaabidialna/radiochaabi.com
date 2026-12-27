@@ -1945,3 +1945,41 @@
 .mq2-artists .card__sub { font-size: 0.76rem; }
 .mq2-pod img { width: 42px; height: 42px; border-radius: 10px; }
 :root[data-theme="blanche"] .mq2-popular .row-item__img { width: 42px; height: 42px; border-radius: 8px; }
+
+/* ═══════════ Passe 14 : Blanche — images réduites de moitié, titres en cadre arrondi ═══════════ */
+/* Alger la Blanche : toutes les images de l'accueil font la MOITIÉ de l'ancienne
+   hauteur (portraits 4/5 → 8/5, cartes 1/1 → 2/1, médias 4/3 → 8/3). */
+.mq--blanche .mq2-artist__pic { aspect-ratio: 8 / 5; }
+.mq--blanche .card__media,
+.mq--blanche .mq2-artists .card__media { aspect-ratio: 2 / 1; }
+/* Titres de section (Artistes à l'honneur, Populaires, Émissions…) : cadre
+   arrondi et ombré, aux couleurs du thème, dans TOUS les thèmes maquettes. */
+.mq .mq-head .section__title,
+.mq .mq-section__title,
+.mq .mq2-playlists__title {
+  display: inline-block;
+  line-height: 1.2;
+  margin: 0;
+  padding: 0.3rem 1rem;
+  border: 1px solid rgba(212, 162, 74, 0.6);
+  border-radius: 14px;
+  background: rgba(10, 27, 49, 0.78);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+.mq--blanche .mq-head .section__title,
+.mq--blanche .mq-section__title,
+.mq--blanche .mq2-playlists__title {
+  border-color: rgba(15, 107, 79, 0.35);
+  background: #fffdf8;
+  box-shadow: 0 6px 18px rgba(18, 50, 42, 0.16);
+}
+
+/* Mobile étroit : le nom de marque Blanche rétrécit pour garder le bouton
+   menu dans l'écran (plus de débordement horizontal à 375 px). */
+@media (max-width: 420px) {
+  :root[data-theme="blanche"] .site-header__inner { column-gap: 6px; }
+  :root[data-theme="blanche"] .site-header__inner .brand { margin-inline-end: 0; gap: 6px; }
+  :root[data-theme="blanche"] .brand-mq--blanche .brand-mq__name { font-size: 1rem; }
+  :root[data-theme="blanche"] .brand-mq--blanche .brand-mq__sub { font-size: 0.6rem; }
+  :root[data-theme="blanche"] .brand-mq--blanche { line-height: 1.1; }
+}

@@ -1,7 +1,15 @@
 /* Barre d'infos Radio Chaabi — défilante et dynamique.
    Chargée en fichier externe pour respecter la CSP stricte du site
    (style-src 'self' : aucun style inline autorisé). */
+:root { --rc-info-h: 46px; }
 .rc-info-bar {
+  /* Barre FIXE en bas de l'écran, dans tous les thèmes : elle reste visible
+     quand on fait défiler la page. Elle se place au-dessus de la barre
+     basse mobile (--bn-h) et du lecteur (--player-h). */
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(var(--bn-h, 0px) + var(--player-h, 0px));
+  z-index: var(--z-live, 90);
   overflow: hidden;
   background: linear-gradient(90deg, #0a2438, #123a5c, #0a2438);
   color: #f5e7c8;
@@ -10,8 +18,12 @@
   font-family: Georgia, serif;
   font-size: 0.95rem;
   white-space: nowrap;
-  /* Barre statique, placée en BAS DE PAGE (après le pied de page) dans
-     tous les thèmes : elle défile avec la page, plus de position collante. */
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.28);
+}
+/* Le bas du pied de page réserve la hauteur de la barre fixe pour que la
+   dernière ligne du site ne soit jamais cachée derrière elle. */
+.site-footer {
+  padding-block-end: calc(var(--sp-5) + var(--bn-h, 0px) + var(--player-h, 0px) + var(--rc-info-h, 46px));
 }
 .rc-info-bar__inner {
   display: flex;

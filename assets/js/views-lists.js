@@ -1,7 +1,7 @@
 /* VUES — listings simples (chansons, artistes, émissions, interviews, qacidates). Chargé à la demande par router.js. */
 
 import { CONFIG, field, esc, humanDate, mediaUrl, store, getLang, slugify } from './config.js?v=64';
-import { t, applyI18n } from './i18n.js?v=84';
+import { t, applyI18n } from './i18n.js?v=85';
 import { api, asList, pagination, fireAndForget } from './api.js?v=54';
 import {
   gridHTML,
@@ -19,7 +19,7 @@ import {
 } from './cards.js?v=74';
 import { favoritesList, historyList } from './player.js?v=66';
 import { toast } from './ui.js?v=64';
-import { bioHTML, bylineHTML, commentHTML, emitMeta, fill, head, isArabic, isRepertoire, lines, loadGrid, mount, pageHeroHTML, pickBio, pickLang, qacNavHTML, renderBrowse, sectionBlock, statChip } from './views-core.js?v=110';
+import { bioHTML, bylineHTML, commentHTML, emitMeta, fill, head, isArabic, isRepertoire, lines, loadGrid, mount, pageHeroHTML, pickBio, pickLang, qacNavHTML, renderBrowse, sectionBlock, statChip } from './views-core.js?v=111';
 
 export const renderChansons = (c) =>
   renderBrowse(c, {
