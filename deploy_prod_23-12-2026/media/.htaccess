@@ -1,0 +1,9 @@
+# Cache long pour les visuels de media/ (originaux et derives WebP de media/w/).
+# Un visuel n'est jamais reecrit en place : nouveau fichier = nouveau nom, et les
+# derives portent deja un hash de contenu. On peut donc les declarer immutables
+# un an. Types reellement servis ici : .jpg/.jpeg, .png, .gif, .webp.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(jpe?g|png|gif|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

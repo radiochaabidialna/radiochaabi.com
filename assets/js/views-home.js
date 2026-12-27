@@ -2,12 +2,12 @@
 
 import { CONFIG, field, esc, humanDate, mediaUrl, getLang } from './config.js?v=64';
 import { thumbPath } from './thumbs.js?v=3';
-import { t, applyI18n, mediaLabel } from './i18n.js?v=85';
+import { t, applyI18n, mediaLabel } from './i18n.js?v=86';
 import { api, asList, pagination } from './api.js?v=54';
 import { emptyHTML, skeletonHTML, starsHTML, icon, toTrack, toTracks, rowHTML, cardHTML, gridHTML, registerList } from './cards.js?v=74';
-import { favoritesList, historyList } from './player.js?v=66';
+import { favoritesList, historyList } from './player.js?v=67';
 import { toast } from './ui.js?v=64';
-import { bylineHTML, commentHTML, emitMeta, fill, head, loadGrid, mount, pageHeroHTML, pagerHTML, sectionBlock, statChip } from './views-core.js?v=111';
+import { bylineHTML, commentHTML, emitMeta, fill, head, loadGrid, mount, pageHeroHTML, pagerHTML, sectionBlock, statChip } from './views-core.js?v=112';
 
 function bouqallaPanel(b, labelKey, footer) {
   return (

@@ -1,7 +1,7 @@
 /* VUES — noyau de helpers partagés (extrait de views.js). */
 
 import { CONFIG, field, esc, humanDate, mediaUrl, store, getLang, slugify } from './config.js?v=64';
-import { t, applyI18n } from './i18n.js?v=85';
+import { t, applyI18n } from './i18n.js?v=86';
 import { api, asList, pagination, fireAndForget } from './api.js?v=54';
 import {
   gridHTML,
@@ -17,7 +17,7 @@ import {
   guestHref,
   registerList,
 } from './cards.js?v=74';
-import { favoritesList, historyList } from './player.js?v=66';
+import { favoritesList, historyList } from './player.js?v=67';
 import { toast } from './ui.js?v=64';
 
 /* ── Petits helpers de composition ───────────────────── */

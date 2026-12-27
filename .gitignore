@@ -18,6 +18,8 @@ wc-secrets.php
 
 # Caches et fichiers temporaires
 cache_rc/
+tools/.monitor-state.json
+config/backup.local.php
 .cache/
 *.tmp
 Thumbs.db

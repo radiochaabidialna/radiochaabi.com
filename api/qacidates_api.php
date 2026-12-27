@@ -1034,11 +1034,10 @@ try {
             $q = trim((string)($_GET['q'] ?? ''));
             $where = "status = 'published' AND is_deleted = 0";
             $params = [];
-            if ($q !== '') {
-                $where .= ' AND (titre LIKE ? OR titre_ar LIKE ? OR interprete LIKE ? OR auteur LIKE ? OR slug LIKE ? OR theme LIKE ?)';
-                $like = '%' . $q . '%';
-                $params = [$like, $like, $like, $like, $like, $like];
-            }
+            /* Recherche ($q) : faite en PHP après lecture, pour accepter
+               l'arabe et le latin indifféremment et les fautes de frappe
+               (« gueroubi », « قروابي », « العنقة »). */
+            $hasQ = ($q !== '');
             $sorts = [
                 'recent'  => 'published_at DESC, id DESC',
                 'popular' => 'views DESC, likes DESC, id DESC',
@@ -1074,7 +1073,7 @@ try {
                            auteur, auteur_ar, interprete, interprete_ar,
                            theme, genre, image, thumbnail, audio, duree,
                            views, likes, status, published_at, img_folder
-                    FROM qacidates WHERE $where ORDER BY $orderSql" . ($interprete === '' ? " LIMIT $offset, $limit" : '');
+                    FROM qacidates WHERE $where ORDER BY $orderSql" . ($interprete === '' && !$hasQ ? " LIMIT $offset, $limit" : '');
             $st = $pdo->prepare($sql);
             $st->execute($params);
             $rows = $st->fetchAll();
@@ -1089,11 +1088,26 @@ try {
                 $r['theme_image'] = qacMediaImage($r['slug'] ?? null) ?? qacThemeImage($r['theme'] ?? null);
             }
             unset($r);
+            if ($hasQ) {
+                require_once __DIR__ . '/../config/search.php';
+                $rows = array_values(array_filter($rows, static function ($r) use ($q) {
+                    return chaabi_search_match($q, [
+                        $r['titre'] ?? '', $r['titre_ar'] ?? '', $r['titre_en'] ?? '',
+                        $r['sous_titre'] ?? '', $r['sous_titre_ar'] ?? '',
+                        $r['interprete'] ?? '', $r['interprete_ar'] ?? '',
+                        $r['auteur'] ?? '', $r['auteur_ar'] ?? '',
+                        $r['slug'] ?? '', $r['theme'] ?? '',
+                    ]);
+                }));
+            }
             if ($interprete !== '') {
                 $all = $rows;
                 $rows = array_values(array_filter($all, static function ($r) use ($interprete) {
                     return strcasecmp((string)($r['interprete'] ?? ''), $interprete) === 0;
                 }));
+                $total = count($rows);
+                $rows = array_slice($rows, $offset, $limit);
+            } elseif ($hasQ) {
                 $total = count($rows);
                 $rows = array_slice($rows, $offset, $limit);
             } else {

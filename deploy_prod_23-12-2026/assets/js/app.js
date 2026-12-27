@@ -5,7 +5,7 @@
    ========================================================= */
 
 import { CONFIG, store, esc, mediaUrl, field, getLang, bumpCount } from './config.js?v=64';
-import { t, tN, mediaLabel, initLanguage, toggleLanguage, setLanguage, langButtonLabel } from './i18n.js?v=85';
+import { t, tN, mediaLabel, initLanguage, toggleLanguage, setLanguage, langButtonLabel } from './i18n.js?v=86';
 import { api, asList } from './api.js?v=54';
 import { rowHTML, toTracks, getList, registerList as registerToken, skeletonHTML, icon } from './cards.js?v=74';
 import { thumbPath } from './thumbs.js?v=3';
@@ -26,7 +26,9 @@ import {
   clearFavorites,
   clearQueue,
   stop,
-} from './player.js?v=66';
+  sleep,
+  sleepRemaining,
+} from './player.js?v=67';
 import { initRouter, renderRoute, refreshTitle, navigate } from './router.js?v=101';
 import { toast, openDialog, closeDialog, closeAllDialogs, openModalLayer, closeModalLayer } from './ui.js?v=64';
 import { runSearch } from './search.js?v=73';
@@ -188,6 +190,21 @@ function updatePlayerUI(detail) {
     b.classList.toggle('is-active', detail.muted);
     const use = b.querySelector('use');
     if (use) use.setAttribute('href', detail.muted ? '#ic-volume-x' : '#ic-volume');
+  });
+
+  /* Minuteur de sommeil : bouton lune en surbrillance + temps restant
+     dans le menu (mis à jour à chaque progression de lecture). */
+  const sleepMs = sleepRemaining();
+  const sleepMin = sleepMs > 0 ? Math.max(1, Math.ceil(sleepMs / 60000)) : 0;
+  document.querySelectorAll('[data-role="sleep-menu"]').forEach((m) => {
+    const sum = m.querySelector('summary');
+    if (sum) sum.classList.toggle('is-active', sleepMin > 0);
+    const st = m.querySelector('[data-role="sleep-status"]');
+    if (st) {
+      st.hidden = sleepMin === 0;
+      st.textContent = sleepMin > 0 ? t('sleep_left').replace('%s', String(sleepMin)) : '';
+    }
+    m.querySelectorAll('.sleep-menu__item--stop').forEach((b) => b.classList.toggle('is-current', sleepMin > 0));
   });
 
   /* Curseur de volume : il DOIT refléter l'état réel (mémorisé au
@@ -976,6 +993,15 @@ async function onAction(action, el, event) {
         toast(t('player_cleared'));
       }
       break;
+    case 'player-sleep-set': {
+      /* Minuteur de sommeil : 15, 30… 120 min, ou 0 pour l'arrêter.
+         À l'échéance, la lecture se met en pause (player.js). */
+      const mins = Number(el.dataset.min) || 0;
+      sleep(mins);
+      el.closest('details')?.removeAttribute('open');
+      toast(mins > 0 ? t('sleep_set').replace('%s', String(mins)) : t('sleep_stop'));
+      break;
+    }
     case 'play': {
       const r = resolveTrack(el);
       dockClosed = false;

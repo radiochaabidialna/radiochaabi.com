@@ -1,0 +1,29 @@
+<?php
+/**
+ * Réglages de la sauvegarde automatique (tools/backup_db.php).
+ *
+ * Copier ce fichier en config/backup.local.php (ignoré par Git) et adapter
+ * les chemins. Tout est facultatif : sans ce fichier, les valeurs par défaut
+ * s'appliquent (dossier local à côté du site, copie dans OneDrive).
+ */
+return [
+    /* Dossier des sauvegardes locales. Par défaut :
+       <dossier parent du site>/backups_radiochaabi (hors du dossier web). */
+    // 'dir' => 'F:/wamp64/www/projet_radiochaabi/backups_radiochaabi',
+
+    /* Dossier hors site, synchronisé vers le nuage (OneDrive, Dropbox, Google
+       Drive…). Par défaut : <OneDrive>/Sauvegardes/RadioChaabi.
+       Mettre '' pour désactiver la copie hors site. */
+    // 'offsite' => 'C:/Users/mzbox/OneDrive/Sauvegardes/RadioChaabi',
+
+    /* Rotation : combien de sauvegardes garder. */
+    'keep_daily'  => 7,   // les N plus récentes (une par jour en principe)
+    'keep_weekly' => 4,   // puis une par semaine pendant N semaines
+
+    /* Chemin de mysqldump si la détection automatique échoue. */
+    // 'mysqldump' => 'F:/wamp64/bin/mysql/mysql8.0.31/bin/mysqldump.exe',
+
+    /* Copie supplémentaire avec rclone (si rclone est installé et configuré).
+       Exemple : 'moncloud:RadioChaabi'. Laisser vide pour ne pas l'utiliser. */
+    'rclone_target' => '',
+];

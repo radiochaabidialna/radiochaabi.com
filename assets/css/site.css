@@ -2131,6 +2131,53 @@ main {
   .rc-upcoming__thumbs { display: none; }
 }
 
+/* ── Minuteur de sommeil (menu du lecteur agrandi) ────── */
+.sleep-menu { position: relative; display: inline-flex; }
+.sleep-menu > summary { list-style: none; cursor: pointer; }
+.sleep-menu > summary::-webkit-details-marker { display: none; }
+.sleep-menu > summary.is-active {
+  color: var(--accent-ink, var(--accent));
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.sleep-menu__list {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: var(--z-toast, 400);
+  min-width: 190px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--surface-solid, var(--bg));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+.sleep-menu__status {
+  padding: 6px 10px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--accent-ink, var(--accent));
+}
+.sleep-menu__item {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  text-align: start;
+  cursor: pointer;
+}
+.sleep-menu__item:hover,
+.sleep-menu__item:focus-visible { background: var(--bg-soft); color: var(--accent-ink, var(--accent)); }
+.sleep-menu__item--stop { border-top: 1px solid var(--border); border-radius: 0 0 8px 8px; color: var(--text-muted); }
+.sleep-menu__item--stop.is-current { color: var(--text); font-weight: 700; }
+
 /* ── Pied de page ─────────────────────────────────────── */
 .site-footer {
   position: relative;

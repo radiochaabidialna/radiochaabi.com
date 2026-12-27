@@ -21,7 +21,8 @@
    ========================================================= */
 
 import { CONFIG, mediaUrl, store, getLang } from './config.js?v=64';
-import { t } from './i18n.js?v=85';
+import { thumbPath } from './thumbs.js?v=3';
+import { t } from './i18n.js?v=86';
 import { api, fireAndForget } from './api.js?v=54';
 import { toast } from './ui.js?v=64';
 
@@ -132,6 +133,7 @@ export function snapshot() {
     history: state.history,
     hasQueue: state.queue.length > 0,
     index: state.index,
+    sleepAt: state.sleepAt,
   };
 }
 
@@ -209,18 +211,96 @@ function reportListen(t, eventType) {
   );
 }
 
+/* ── Écran verrouillé du téléphone (Media Session) ───────
+   Le système (Android, iOS, ordinateur) affiche le titre, l'artiste,
+   la pochette et des boutons qui pilotent CE lecteur :
+   précédent / pause / suivant. Pour la radio en direct, les boutons
+   précédent, suivant et le curseur de position sont désactivés
+   (le flux n'a ni début ni fin). */
+const MEDIA_SESSION = typeof navigator !== 'undefined' && 'mediaSession' in navigator;
+const ARTWORK_TYPE = (url) => (/\.webp(\?|$)/i.test(url) ? 'image/webp' : /\.png(\?|$)/i.test(url) ? 'image/png' : 'image/jpeg');
+
+function mediaArtwork(t) {
+  if (!t || !t.image) return [];
+  const full = mediaUrl(t.image);
+  const list = [];
+  const small = thumbPath(t.image, 160);
+  if (small && small !== full) list.push({ src: small, sizes: '160x160', type: ARTWORK_TYPE(small) });
+  list.push({ src: full, sizes: '512x512', type: ARTWORK_TYPE(full) });
+  return list;
+}
+
+/** Active/désactive les commandes de l'écran verrouillé selon le type
+    de média (direct = pas de suivant/précédent/position). */
+function bindMediaSessionActions(t) {
+  if (!MEDIA_SESSION) return;
+  const ms = navigator.mediaSession;
+  const isLive = !!t && t.type === 'live';
+  const set = (name, fn) => { try { ms.setActionHandler(name, fn); } catch { /* action non supportée */ } };
+  set('play', () => { if (audio() && audio().paused) toggle(); else if (!audio() || !audio().src) toggle(); });
+  set('pause', () => { const el = audio(); if (el && !el.paused) toggle(); });
+  set('stop', () => { stop(); setPlaybackState(); });
+  set('previoustrack', isLive ? null : () => prev());
+  set('nexttrack', isLive ? null : () => next());
+  set('seekto', isLive ? null : (d) => {
+    const el = audio();
+    if (!el || !isFinite(el.duration)) return;
+    if (d && typeof d.seekTime === 'number') {
+      el.currentTime = Math.max(0, Math.min(el.duration, d.seekTime));
+      state.savedSeek = el.currentTime;
+      persistSoon();
+      updatePositionState();
+    }
+  });
+  set('seekbackward', isLive ? null : (d) => {
+    const el = audio();
+    if (el) { el.currentTime = Math.max(0, el.currentTime - ((d && d.seekOffset) || 10)); updatePositionState(); }
+  });
+  set('seekforward', isLive ? null : (d) => {
+    const el = audio();
+    if (el) { el.currentTime = Math.min(el.duration || Infinity, el.currentTime + ((d && d.seekOffset) || 10)); updatePositionState(); }
+  });
+}
+
+/** État lecture/pause visible sur l'écran verrouillé. */
+function setPlaybackState() {
+  if (!MEDIA_SESSION) return;
+  try {
+    navigator.mediaSession.playbackState = state.playing ? 'playing' : (state.current ? 'paused' : 'none');
+  } catch { /* ignore */ }
+}
+
+/** Position de lecture (barre de progression de l'écran verrouillé).
+    Sans durée (radio en direct), on ne transmet rien. */
+function updatePositionState() {
+  if (!MEDIA_SESSION) return;
+  const el = audio();
+  if (!el || !isFinite(el.duration) || el.duration <= 0) return;
+  try {
+    navigator.mediaSession.setPositionState({
+      duration: el.duration,
+      playbackRate: el.playbackRate || 1,
+      position: Math.max(0, Math.min(el.duration, el.currentTime || 0)),
+    });
+  } catch { /* ignore */ }
+}
+
 function updateMediaSession(t) {
-  if (!('mediaSession' in navigator) || !t) return;
+  if (!MEDIA_SESSION || !t) return;
+  const isLive = t.type === 'live';
   try {
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: t.title || '',
-      artist: t.artist || 'Radio Chaabi',
-      album: 'Radio Chaabi',
-      artwork: t.image ? [{ src: mediaUrl(t.image), sizes: '512x512', type: 'image/jpeg' }] : [],
+      title: t.title || 'Radio Chaabi',
+      artist: t.artist || (isLive ? 'Radio Chaabi · En direct' : 'Radio Chaabi'),
+      album: isLive ? 'Radio Chaabi — En direct' : 'Radio Chaabi',
+      artwork: mediaArtwork(t),
     });
   } catch {
     /* MediaMetadata indisponible : on ignore */
   }
+  bindMediaSessionActions(t);
+  setPlaybackState();
+  updatePositionState();
 }
 
 /* ═══════════════════════ API PUBLIQUE ══════════════════════ */
@@ -425,6 +505,10 @@ export function clearQueue() {
   state.index = -1;
   state.current = null;
   try { audioEl.removeAttribute('src'); audioEl.load(); } catch { /* idem */ }
+  if (MEDIA_SESSION) {
+    try { navigator.mediaSession.metadata = null; } catch { /* ignore */ }
+  }
+  setPlaybackState();
   persistImmediate();
   emit();
 }
@@ -432,6 +516,7 @@ export function clearQueue() {
 /** Arrête la lecture en cours SANS purger la file (reprise possible). */
 export function stop() {
   try { audioEl.pause(); } catch { /* lecteur pas encore initialisé */ }
+  setPlaybackState();
 }
 
 /* ── Historique d'écoute (mémorisé localement) ───────── */
@@ -471,9 +556,10 @@ export function sleep(minutes) {
   state.sleepAt = Date.now() + minutes * 60000;
   sleepHandle = setTimeout(() => {
     const el = audio();
-    if (el) el.pause();
+    if (el && !el.paused) el.pause();
     state.sleepAt = 0;
     emit();
+    toast(t('sleep_done'));
   }, minutes * 60000);
   emit();
 }
@@ -498,6 +584,7 @@ export function initPlayer() {
     state.startedAt = Date.now();
     startHeartbeat();
     persistSoon();
+    setPlaybackState();
     emit();
   });
 
@@ -506,21 +593,27 @@ export function initPlayer() {
        prêt à RENDRE du son (démarrage en retard FAQs) ; on raffraîchit ici
        pour que l'interface passe bien à "lecture en cours". */
     state.playing = true;
+    updatePositionState();
     emit();
   });
 
   el.addEventListener('pause', () => {
     state.playing = false;
     stopHeartbeat();
+    setPlaybackState();
     if (state.current) reportListen(state.current, 'pause');
     persistImmediate();
     emit();
   });
 
+  let lastPosPush = 0;
   el.addEventListener('timeupdate', () => {
     if (state.startedAt) {
       state.listened = Math.max(0, Math.round((Date.now() - state.startedAt) / 1000));
     }
+    /* Position sur l'écran verrouillé : au maximum une fois par seconde. */
+    const nowMs = Date.now();
+    if (nowMs - lastPosPush >= 1000) { lastPosPush = nowMs; updatePositionState(); }
     persistSoon();
     emit();
   });
@@ -562,22 +655,13 @@ export function initPlayer() {
         }
         state.savedSeek = 0;
       }, { once: true });
-      if ('mediaSession' in navigator) {
-        updateMediaSession(state.current);
-      }
+      if (MEDIA_SESSION) updateMediaSession(state.current);
     } catch { /* ignore */ }
   }
 
-  if ('mediaSession' in navigator) {
-    try {
-      navigator.mediaSession.setActionHandler('play', () => toggle());
-      navigator.mediaSession.setActionHandler('pause', () => toggle());
-      navigator.mediaSession.setActionHandler('previoustrack', () => prev());
-      navigator.mediaSession.setActionHandler('nexttrack', () => next());
-    } catch {
-      /* handlers non supportés : on ignore */
-    }
-  }
+  /* Commandes de l'écran verrouillé : actives dès l'initialisation (même
+     sans piste, elles ne font rien tant que rien n'est chargé). */
+  bindMediaSessionActions(state.current);
 
   emit();
 }

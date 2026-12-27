@@ -17,6 +17,18 @@ function chaabi_module_bouqalla(PDO $pdo, string $action, int $page, int $limit,
                     $like = '%' . $qTerm . '%';
                     $params = [$like, $like, $like, $like, $like];
                 }
+                if ($qTerm !== '') {
+                    /* Recherche tolérante : arabe dialectal, phonétique, français,
+                       anglais, arabe ↔ latin et fautes de frappe. */
+                    require_once __DIR__ . '/../../config/search.php';
+                    $st = $pdo->prepare("SELECT id, num, arabe, phonetic, francais, anglais FROM bouqalla WHERE $where ORDER BY num ASC");
+                    $st->execute($params);
+                    $sqlRows = $st->fetchAll(PDO::FETCH_ASSOC);
+                    $all = $pdo->query("SELECT id, num, arabe, phonetic, francais, anglais FROM bouqalla ORDER BY num ASC")->fetchAll(PDO::FETCH_ASSOC);
+                    $page = chaabi_search_merge_paginate($sqlRows, $all, $qTerm, ['arabe', 'phonetic', 'francais', 'anglais'], 'id', $offset, $limit);
+                    echo json_encode($page);
+                    break;
+                }
                 $q = "SELECT id, num, arabe, phonetic, francais, anglais FROM bouqalla WHERE $where ORDER BY num ASC";
                 $c = "SELECT COUNT(*) FROM bouqalla WHERE $where";
                 echo json_encode(getPaginatedData($pdo, $q, $c, $params, $offset, $limit));

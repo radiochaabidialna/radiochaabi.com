@@ -7,7 +7,7 @@
    ========================================================= */
 
 import { routes } from './views.js?v=107';
-import { t } from './i18n.js?v=85';
+import { t } from './i18n.js?v=86';
 import { applySeo, SITE_URL } from './seo.js?v=67';
 import { toast } from './ui.js?v=64';
 

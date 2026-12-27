@@ -339,6 +339,51 @@ function chaabi_module_media(PDO $pdo, string $action, int $page, int $limit, in
                     $results['invites'] = [];
                 }
 
+                /* ── Recherche tolérante (arabe ↔ latin + fautes de frappe) ──
+                   Complète chaque catégorie avec les fiches retrouvées par
+                   squelette phonétique ou petite faute (« anka », « العنقة »,
+                   « gueroubi », « قروابي »), sans doublon et dans les mêmes
+                   plafonds que la recherche SQL ci-dessus. */
+                try {
+                    require_once __DIR__ . '/../../config/search.php';
+
+                    $cand = $pdo->query("SELECT id, nom, nom_ar, nom_en, bio, image, views, likes FROM artistes WHERE is_deleted = 0 ORDER BY nom ASC")->fetchAll(PDO::FETCH_ASSOC);
+                    $results['artistes'] = chaabi_search_append($results['artistes'], $cand, $q_raw, ['nom', 'nom_ar', 'nom_en'], 'id', 8);
+
+                    $cand = $pdo->query("SELECT c.id, c.titre, c.titre_ar, c.titre_en, c.audio, c.image, c.duree, c.views, c.likes, c.artiste_id, c.status, c.is_deleted, c.published_at, c.created_at,
+                                                 a.nom AS artiste_nom, a.nom_ar AS artiste_nom_ar, a.nom_en AS artiste_nom_en
+                                          FROM chansons c LEFT JOIN artistes a ON a.id = c.artiste_id
+                                          WHERE c.is_deleted = 0 AND c.status = 'published' ORDER BY c.published_at DESC, c.id DESC")->fetchAll(PDO::FETCH_ASSOC);
+                    $results['chansons'] = chaabi_search_append($results['chansons'], $cand, $q_raw,
+                        ['titre', 'titre_ar', 'titre_en', 'artiste_nom', 'artiste_nom_ar', 'artiste_nom_en'], 'id', 6);
+
+                    $cand = $pdo->query("SELECT e.id, e.numero_emission, e.titre, e.titre_ar, e.titre_en, e.image, e.audio, e.views, e.likes, e.date_emission,
+                                                GROUP_CONCAT(DISTINCT COALESCE(a.nom, ei.invite_externe_nom) SEPARATOR ', ') AS invites_noms,
+                                                GROUP_CONCAT(DISTINCT COALESCE(a.nom_en, ei.invite_externe_nom_en, a.nom, ei.invite_externe_nom) SEPARATOR ', ') AS invites_noms_en,
+                                                GROUP_CONCAT(DISTINCT COALESCE(a.nom_ar, ei.invite_externe_nom_ar, a.nom, ei.invite_externe_nom) SEPARATOR ', ') AS invites_noms_ar
+                                         FROM emissions e
+                                         LEFT JOIN emission_invites ei ON ei.emission_id = e.id
+                                         LEFT JOIN artistes a ON a.id = ei.artiste_id
+                                         WHERE e.status = 'published'
+                                         GROUP BY e.id ORDER BY e.numero_emission DESC")->fetchAll(PDO::FETCH_ASSOC);
+                    $results['emissions'] = chaabi_search_append($results['emissions'], $cand, $q_raw,
+                        ['titre', 'titre_ar', 'titre_en', 'invites_noms', 'invites_noms_ar', 'invites_noms_en'], 'id', 5);
+
+                    $cand = $pdo->query("SELECT i.id, i.date_interview, i.audio, i.image, i.views, i.artiste_id, a.nom AS artiste_nom, a.nom_ar AS artiste_nom_ar, a.nom_en AS artiste_nom_en
+                                          FROM interviews i LEFT JOIN artistes a ON a.id = i.artiste_id
+                                          WHERE i.is_deleted = 0 AND i.status = 'published' ORDER BY i.date_interview DESC")->fetchAll(PDO::FETCH_ASSOC);
+                    $results['interviews'] = chaabi_search_append($results['interviews'], $cand, $q_raw,
+                        ['artiste_nom', 'artiste_nom_ar', 'artiste_nom_en'], 'id', 5);
+
+                    $cand = $pdo->query("SELECT invite_externe_nom AS nom, invite_externe_nom_ar AS nom_ar, MAX(invite_externe_nom_en) AS nom_en,
+                                                MAX(invite_externe_image) AS image, MAX(invite_externe_type) AS invite_type, COUNT(*) AS nb_emissions
+                                         FROM emission_invites GROUP BY invite_externe_nom, invite_externe_nom_ar ORDER BY nb_emissions DESC")->fetchAll(PDO::FETCH_ASSOC);
+                    $results['invites'] = chaabi_search_append($results['invites'], $cand, $q_raw,
+                        ['nom', 'nom_ar', 'nom_en'], 'nom', 5);
+                } catch (Throwable $e) {
+                    /* La recherche SQL reste servie même si l'extension échoue. */
+                }
+
                 $results['isSpecialSearch'] = false;
             }
 

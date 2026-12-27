@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+
+# L'API publique (lecture) est nécessaire au rendu des pages par les moteurs.
+# ⚠️ Chaque endpoint lu par le front DOIT être autorisé ici : sans ce Allow,
+# Google ne peut pas exécuter la requête AJAX et voit la page vide (rendering
+# incomplet → « Explorée, actuellement non indexée »).
+# radiochaabi.php : chansons/artistes/émissions… — qacidates_api.php : fonds
+# qacidate (pages /qacidates/…). visitors.php n'affiche qu'un compteur.
+Allow: /api/radiochaabi.php
+Allow: /api/qacidates_api.php
+Disallow: /api/
+
+# Dossiers techniques et d'administration : rien à indexer.
+Disallow: /admin
+Disallow: /config/
+Disallow: /cache_rc/
+Disallow: /poemes/api/
+Disallow: /poemes/config/
+
+# /ma-radio et /recherche restent crawlables (ils portent un noindex, ou une
+# redirection côté client) : pas de Disallow, sinon Google ne voit pas le noindex.
+
+Sitemap: https://www.radiochaabi.com/sitemap.xml
+Sitemap: https://www.radiochaabi.com/poemes/sitemap.xml

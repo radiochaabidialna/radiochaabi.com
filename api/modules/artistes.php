@@ -88,7 +88,20 @@ function chaabi_module_artistes(PDO $pdo, string $action, int $page, int $limit,
                 $params = array_merge($params, [$head, $head, $head, $word, $word, $word, $head, $word]);
             }
             $optionalBioFields = chaabi_artistes_optional_bio_columns($pdo, 'artistes');
-            $q = "SELECT id, nom, nom_ar, nom_en, bio, bio_ar" . ($optionalBioFields !== '' ? ', ' . $optionalBioFields : '') . ", image, views, likes, created_at FROM artistes WHERE $where" . $orderSql;
+            $cols = "id, nom, nom_ar, nom_en, bio, bio_ar" . ($optionalBioFields !== '' ? ', ' . $optionalBioFields : '') . ", image, views, likes, created_at";
+            /* Recherche : aux résultats SQL (texte direct) s'ajoutent les noms
+               retrouvés par squelette phonétique arabe ↔ latin et par
+               tolérance aux fautes de frappe (« gueroubi », « العنقة »). */
+            if ($qTerm !== '') {
+                require_once __DIR__ . '/../../config/search.php';
+                $st = $pdo->prepare("SELECT $cols FROM artistes WHERE $where" . $orderSql);
+                $st->execute($params);
+                $sqlRows = $st->fetchAll(PDO::FETCH_ASSOC);
+                $all = $pdo->query("SELECT $cols FROM artistes WHERE is_deleted = 0 ORDER BY nom ASC")->fetchAll(PDO::FETCH_ASSOC);
+                echo json_encode(chaabi_search_merge_paginate($sqlRows, $all, $qTerm, ['nom', 'nom_ar', 'nom_en'], 'id', $offset, $limit));
+                break;
+            }
+            $q = "SELECT $cols FROM artistes WHERE $where" . $orderSql;
             $c = "SELECT COUNT(*) FROM artistes WHERE $where";
             echo json_encode(getPaginatedData($pdo, $q, $c, $params, $offset, $limit));
             break;

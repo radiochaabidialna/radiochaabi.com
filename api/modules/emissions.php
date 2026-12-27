@@ -60,18 +60,12 @@ function chaabi_module_emissions(PDO $pdo, string $action, int $page, int $limit
                     $where .= " AND CAST(e.numero_emission AS CHAR) LIKE ?";
                     $params = ['%' . $qTerm . '%'];
                 } else {
-                    /* Texte : titre (FR/AR) et NOM D'INVITÉ (artiste ou invité
-                       externe), périmètre identique à la recherche globale.
-                       L'EXISTS fonctionne aussi bien dans la requête de liste
-                       que dans le COUNT (pas de JOIN à répliquer). */
-                    $like = '%' . $qTerm . '%';
-                    $where .= " AND (e.titre LIKE ? OR e.titre_ar LIKE ? OR e.titre_en LIKE ?"
-                            . " OR EXISTS (SELECT 1 FROM emission_invites xi"
-                            . " LEFT JOIN artistes xa ON xa.id = xi.artiste_id"
-                            . " WHERE xi.emission_id = e.id"
-                            . " AND (xa.nom LIKE ? OR xa.nom_ar LIKE ? OR xa.nom_en LIKE ?"
-                            . " OR xi.invite_externe_nom LIKE ? OR xi.invite_externe_nom_ar LIKE ? OR xi.invite_externe_nom_en LIKE ?)))";
-                    $params = [$like, $like, $like, $like, $like, $like, $like, $like, $like];
+                    /* Texte : titre (FR/AR/EN) et NOMS D'INVITÉS (artiste ou
+                       invité externe). Le filtrage SQL exact est fait plus bas,
+                       puis complété par la recherche tolérante (arabe ↔ latin,
+                       fautes de frappe) sur les noms et titres. */
+                    $qText = $qTerm;
+                    $withInv = true;
                 }
             }
             if ($withInv) {
@@ -92,6 +86,19 @@ function chaabi_module_emissions(PDO $pdo, string $action, int $page, int $limit
                       $orderSql";
             }
             $c = "SELECT COUNT(*) FROM emissions e WHERE $where";
+            if (!empty($qText)) {
+                /* Recherche tolérante : résultats SQL directs d'abord, puis
+                   émissions retrouvées par squelette arabe/latin ou faute. */
+                require_once __DIR__ . '/../../config/search.php';
+                $st = $pdo->prepare($q);
+                $st->execute($params);
+                $sqlRows = $st->fetchAll(PDO::FETCH_ASSOC);
+                $allQ = str_replace('WHERE ' . $where, "WHERE e.status = 'published'", $q);
+                $allRows = $pdo->query($allQ)->fetchAll(PDO::FETCH_ASSOC);
+                echo json_encode(chaabi_search_merge_paginate($sqlRows, $allRows, $qText,
+                    ['titre', 'titre_ar', 'titre_en', 'invites_noms', 'invites_noms_ar', 'invites_noms_en'], 'id', $offset, $limit));
+                break;
+            }
             echo json_encode(getPaginatedData($pdo, $q, $c, $params, $offset, $limit));
             break;
         case 'get_emission_invites':

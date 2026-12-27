@@ -34,14 +34,25 @@ function chaabi_module_chansons(PDO $pdo, string $action, int $page, int $limit,
                 }
                 /* + colonnes _en (bug FR-forcé en anglais, corrigé 25/10/2026) : le
                    front lit titre_en / artiste_nom_en via field() pour la langue active. */
-                $q = "SELECT c.id, c.titre, c.titre_ar, c.titre_en, c.audio, c.image, c.duree, c.views, c.likes,
+                $cols = "c.id, c.titre, c.titre_ar, c.titre_en, c.audio, c.image, c.duree, c.views, c.likes,
                              c.published_at, c.created_at,
-                             a.nom AS artiste_nom, a.nom_ar AS artiste_nom_ar, a.nom_en AS artiste_nom_en
-                      FROM chansons c
-                      LEFT JOIN artistes a ON a.id = c.artiste_id
-                      WHERE $where
+                             a.nom AS artiste_nom, a.nom_ar AS artiste_nom_ar, a.nom_en AS artiste_nom_en";
+                $from = "FROM chansons c LEFT JOIN artistes a ON a.id = c.artiste_id";
+                if ($qTerm !== '') {
+                    /* Recherche tolérante : titre, artiste, arabe ou latin. */
+                    require_once __DIR__ . '/../../config/search.php';
+                    $st = $pdo->prepare("SELECT $cols $from WHERE $where $orderSql");
+                    $st->execute($params);
+                    $sqlRows = $st->fetchAll(PDO::FETCH_ASSOC);
+                    $allWhere = "c.is_deleted = 0 AND c.status = 'published'" . ($artisteId > 0 ? ' AND c.artiste_id = ' . (int)$artisteId : '');
+                    $all = $pdo->query("SELECT $cols $from WHERE $allWhere ORDER BY c.published_at DESC, c.id DESC")->fetchAll(PDO::FETCH_ASSOC);
+                    echo json_encode(chaabi_search_merge_paginate($sqlRows, $all, $qTerm,
+                        ['titre', 'titre_ar', 'titre_en', 'artiste_nom', 'artiste_nom_ar', 'artiste_nom_en'], 'id', $offset, $limit));
+                    break;
+                }
+                $q = "SELECT $cols $from WHERE $where
                       $orderSql";
-                $c = "SELECT COUNT(*) FROM chansons c LEFT JOIN artistes a ON a.id = c.artiste_id WHERE $where";
+                $c = "SELECT COUNT(*) $from WHERE $where";
                 echo json_encode(getPaginatedData($pdo, $q, $c, $params, $offset, $limit));
                 break;
 

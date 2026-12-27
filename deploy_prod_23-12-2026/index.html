@@ -110,10 +110,10 @@
        thème Vertige est préchargée par theme-boot.js, seulement si ce héros
        peut s'afficher (pas sur Casbah ni Blanche). -->
   <link rel="modulepreload" href="assets/js/config.js?v=64">
-  <link rel="modulepreload" href="assets/js/i18n.js?v=85">
+  <link rel="modulepreload" href="assets/js/i18n.js?v=86">
   <link rel="modulepreload" href="assets/js/api.js?v=54">
   <link rel="modulepreload" href="assets/js/cards.js?v=74">
-  <link rel="modulepreload" href="assets/js/player.js?v=66">
+  <link rel="modulepreload" href="assets/js/player.js?v=67">
   <link rel="modulepreload" href="assets/js/router.js?v=101">
   <link rel="modulepreload" href="assets/js/ui.js?v=64">
 
@@ -121,7 +121,7 @@
        player-skin + theme-vertige), généré par tools/build_css_bundle.php.
        fonts-ar.css (Noto Naskh) et fonts-amiri.css sont chargés par i18n.js en arabe
        seulement quand l'arabe est affiché. -->
-  <link rel="stylesheet" href="assets/css/site.css?v=20261228b">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261228c">
   <link rel="stylesheet" href="assets/css/barre-infos.css?v=20261228b">
 
   <!-- Amorçage du thème avant la première peinture (script classique, non module) -->
@@ -497,6 +497,21 @@
           <button type="button" class="btn btn--icon" data-action="player-mute" data-i18n-title="mute" aria-label="Couper le son">
             <svg class="ic" viewBox="0 0 24 24"><use href="#ic-volume"></use></svg>
           </button>
+          <details class="sleep-menu" data-role="sleep-menu">
+            <summary class="btn btn--icon" data-i18n-title="player_sleep" aria-label="Minuteur de sommeil">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-moon"></use></svg>
+            </summary>
+            <div class="sleep-menu__list" role="menu">
+              <span class="sleep-menu__status" data-role="sleep-status" hidden></span>
+              <button type="button" class="sleep-menu__item" role="menuitem" data-action="player-sleep-set" data-min="15">15 min</button>
+              <button type="button" class="sleep-menu__item" role="menuitem" data-action="player-sleep-set" data-min="30">30 min</button>
+              <button type="button" class="sleep-menu__item" role="menuitem" data-action="player-sleep-set" data-min="45">45 min</button>
+              <button type="button" class="sleep-menu__item" role="menuitem" data-action="player-sleep-set" data-min="60">60 min</button>
+              <button type="button" class="sleep-menu__item" role="menuitem" data-action="player-sleep-set" data-min="90">90 min</button>
+              <button type="button" class="sleep-menu__item" role="menuitem" data-action="player-sleep-set" data-min="120">120 min</button>
+              <button type="button" class="sleep-menu__item sleep-menu__item--stop" role="menuitem" data-action="player-sleep-set" data-min="0" data-i18n="sleep_stop">Arrêter le minuteur</button>
+            </div>
+          </details>
           <input type="range" class="volume" id="np-volume" min="0" max="1" step="0.01" value="0.5" data-i18n-title="volume" aria-label="Volume">
           <button type="button" class="btn btn--icon" data-action="player-clear" data-i18n-title="player_clear" aria-label="Vider le lecteur">
             <svg class="ic" viewBox="0 0 24 24"><use href="#ic-trash"></use></svg>
@@ -599,6 +614,7 @@
       <symbol id="ic-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
       <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v7M14 10v7"/></symbol>
       <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"/></symbol>
       <symbol id="ic-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
       <symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
       <symbol id="ic-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
@@ -623,7 +639,7 @@
     </defs>
   </svg>
 
-  <script type="module" src="assets/js/app.js?v=131"></script>
+  <script type="module" src="assets/js/app.js?v=132"></script>
   <script src="assets/js/barre-infos.js?v=20261226a" defer></script>
 </body>
 </html>
