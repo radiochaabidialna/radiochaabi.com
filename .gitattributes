@@ -1,0 +1,18 @@
+# Fins de ligne : LF dans le dépôt et dans les fichiers de travail,
+# quel que soit le système. Évite les avertissements LF/CRLF de Git.
+* text=auto eol=lf
+
+# Fichiers binaires : jamais transformés.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.woff binary
+*.ttf binary
+*.otf binary
+*.mp3 binary
+*.m4a binary
+*.ogg binary

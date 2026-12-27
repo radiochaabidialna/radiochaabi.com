@@ -20,6 +20,8 @@ wc-secrets.php
 cache_rc/
 tools/.monitor-state.json
 config/backup.local.php
+# Donnée d'exécution : compteur de visites, réécrit par le site
+data/visitors.json
 .cache/
 *.tmp
 Thumbs.db
