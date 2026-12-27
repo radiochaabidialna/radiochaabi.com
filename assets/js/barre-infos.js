@@ -11,7 +11,11 @@
      jamais interprété comme du code.
    - Si le fichier est absent ou illisible, les infos de secours
      ci-dessous restent affichées : la barre ne casse jamais la page.
-   - Chaque semaine, seul infos-barre.json est remplacé (même nom, racine). */
+   - Chaque semaine, seul infos-barre.json est remplacé (même nom, racine).
+   - Allégée : le fichier est gardé en cache local pendant l'heure en cours
+     (un seul appel par heure, plus un par page), le défilement est coupé
+     quand le texte tient dans la barre, et l'animation se met en pause
+     quand l'onglet est masqué ou avec « réduire les animations ». */
 (function () {
   "use strict";
 
@@ -40,6 +44,7 @@
   var track = document.getElementById("rc-info-track");
   if (!track) return;
   var bar = track.closest ? track.closest(".rc-info-bar") : null;
+  var viewport = bar ? bar.querySelector(".rc-info-bar__viewport") : null;
   var labelEl = bar ? bar.querySelector(".rc-info-bar__label-text") : null;
 
   /* Langue active : lue sur <html lang> (posé par theme-boot et i18n.js),
@@ -74,55 +79,97 @@
 
   var donnees = SECOURS;
 
-  function afficher() {
+  /* Cache local : une entrée pour l'heure en cours. Le fichier remplacé
+     chaque semaine est relu dès que l'heure change. */
+  var CLE_CACHE = "rc2.infosBarre";
+  var heure = Math.floor(Date.now() / (3600 * 1000));
+
+  function lireCache() {
+    try {
+      var raw = localStorage.getItem(CLE_CACHE);
+      if (!raw) return null;
+      var j = JSON.parse(raw);
+      if (!j || j.h !== heure || !j.data || typeof j.data !== "object") return null;
+      return j.data;
+    } catch (e) {
+      return null;
+    }
+  }
+  function ecrireCache(data) {
+    try {
+      localStorage.setItem(CLE_CACHE, JSON.stringify({ h: heure, data: data }));
+    } catch (e) {}
+  }
+
+  function build(infos) {
+    var frag = document.createDocumentFragment();
+    infos.forEach(function (info) {
+      var sep = document.createElement("span");
+      sep.className = "rc-info-sep";
+      sep.setAttribute("aria-hidden", "true");
+      sep.textContent = "✦";
+      frag.appendChild(sep);
+      var span = document.createElement("span");
+      /* Chaque info garde son propre sens de lecture (arabe ou latin). */
+      span.setAttribute("dir", "auto");
+      span.textContent = info;
+      frag.appendChild(span);
+    });
+    var sepFin = document.createElement("span");
+    sepFin.className = "rc-info-sep";
+    sepFin.setAttribute("aria-hidden", "true");
+    sepFin.textContent = "✦";
+    frag.appendChild(sepFin);
+    return frag;
+  }
+
+  function mouvementReduit() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  var signature = "";
+
+  function afficher(force) {
     var lang = langue();
     var txt = TEXTES[lang] || TEXTES.fr;
-    var d = new Date();
+    var now = new Date();
     var cle =
-      d.getFullYear() +
+      now.getFullYear() +
       "-" +
-      String(d.getMonth() + 1).padStart(2, "0") +
+      String(now.getMonth() + 1).padStart(2, "0") +
       "-" +
-      String(d.getDate()).padStart(2, "0");
+      String(now.getDate()).padStart(2, "0");
     var duJour = donnees && donnees.parDate ? listeSure(donnees.parDate[cle], lang) : [];
     var toujours = listeSure(donnees && donnees.toujours, lang);
     if (!toujours.length) toujours = listeSure(SECOURS.toujours, lang);
     var infos = duJour.concat(toujours);
 
-    function build() {
-      var frag = document.createDocumentFragment();
-      infos.forEach(function (info) {
-        var sep = document.createElement("span");
-        sep.className = "rc-info-sep";
-        sep.setAttribute("aria-hidden", "true");
-        sep.textContent = "✦";
-        frag.appendChild(sep);
-        var span = document.createElement("span");
-        /* Chaque info garde son propre sens de lecture (arabe ou latin). */
-        span.setAttribute("dir", "auto");
-        span.textContent = info;
-        frag.appendChild(span);
-      });
-      var sepFin = document.createElement("span");
-      sepFin.className = "rc-info-sep";
-      sepFin.setAttribute("aria-hidden", "true");
-      sepFin.textContent = "✦";
-      frag.appendChild(sepFin);
-      return frag;
-    }
+    var sig = lang + "|" + infos.length + "|" + infos.join("|");
+    if (!force && sig === signature) return;
+    signature = sig;
 
     /* Le défilement va toujours vers la gauche, même en arabe. */
     track.setAttribute("dir", "ltr");
     track.setAttribute("lang", lang);
     track.textContent = "";
-    track.appendChild(build());
-    /* Doublé pour un défilement sans couture ; la 2e copie est masquée aux
-       lecteurs d'écran. */
-    var second = build();
-    Array.prototype.forEach.call(second.childNodes, function (n) {
-      if (n.setAttribute) n.setAttribute("aria-hidden", "true");
-    });
-    track.appendChild(second);
+    track.appendChild(build(infos));
+
+    /* Défilement seulement si le texte dépasse la barre (et si l'utilisateur
+       n'a pas demandé moins d'animations). Un seul exemplaire sinon. */
+    var defile = false;
+    if (!mouvementReduit()) {
+      defile = viewport ? track.scrollWidth > viewport.clientWidth + 2 : true;
+    }
+    if (bar) bar.classList.toggle("is-scrolling", defile);
+    if (defile) {
+      /* Doublé pour un défilement sans couture ; la 2e copie est masquée aux
+         lecteurs d'écran. */
+      var second = build(infos);
+      Array.prototype.forEach.call(second.childNodes, function (n) {
+        if (n.setAttribute) n.setAttribute("aria-hidden", "true");
+      });
+      track.appendChild(second);
+    }
 
     if (labelEl) labelEl.textContent = txt.titre;
     if (bar) {
@@ -131,21 +178,48 @@
     }
   }
 
-  afficher(); /* affichage immédiat, sans attendre le fichier */
-  window.addEventListener("rc:lang", afficher);
+  var cache = lireCache();
+  if (cache) donnees = cache;
+  afficher(true);
+
+  window.addEventListener("rc:lang", function () {
+    afficher(true);
+  });
+
+  /* Pause de l'animation quand l'onglet est masqué (économie de batterie). */
+  function pause() {
+    if (bar) bar.classList.toggle("is-paused", document.hidden === true);
+  }
+  document.addEventListener("visibilitychange", pause);
+  pause();
+
+  /* La largeur change (rotation, redimensionnement) : refaire le calcul
+     « défile ou non ». */
+  var resizeT = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(function () {
+      afficher(true);
+    }, 200);
+  });
+
+  if (cache) return; /* déjà à jour pour cette heure : aucun appel réseau */
 
   /* Le paramètre « h » (numéro d'heure) change l'URL à chaque heure et
-     « no-store » interdit la copie en cache : le fichier remplacé chaque
-     semaine est relu sans purger aucun cache ni toucher au code. */
-  var heure = Math.floor(Date.now() / (3600 * 1000));
+     « no-store » interdit la copie en cache HTTP : le fichier remplacé
+     chaque semaine est relu sans purger aucun cache ni toucher au code.
+     La copie locale (ci-dessus) évite de le relire à chaque page. */
   fetch("infos-barre.json?h=" + heure, { credentials: "omit", cache: "no-store" })
     .then(function (r) {
       if (!r.ok) throw new Error(String(r.status));
       return r.json();
     })
     .then(function (data) {
-      if (data && typeof data === "object") donnees = data;
-      afficher();
+      if (data && typeof data === "object") {
+        donnees = data;
+        ecrireCache(data);
+      }
+      afficher(true);
     })
     .catch(function () {
       /* on garde les infos de secours */

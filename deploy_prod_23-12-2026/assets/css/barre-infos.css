@@ -59,11 +59,16 @@
   display: inline-flex;
   gap: 1.25rem;
   align-items: center;
+}
+/* Défilement UNIQUEMENT quand le texte dépasse la barre (classe posée par
+   barre-infos.js). Texte court = texte fixe, sans animation ni 2e copie. */
+.rc-info-bar.is-scrolling .rc-info-track {
   animation: rc-info-scroll 30s linear infinite;
   will-change: transform;
 }
-.rc-info-bar:hover .rc-info-track,
-.rc-info-bar:focus-within .rc-info-track {
+.rc-info-bar.is-scrolling:hover .rc-info-track,
+.rc-info-bar.is-scrolling:focus-within .rc-info-track,
+.rc-info-bar.is-paused .rc-info-track {
   animation-play-state: paused;
 }
 @keyframes rc-info-scroll {
@@ -74,5 +79,5 @@
   color: #c9a44c;
 }
 @media (prefers-reduced-motion: reduce) {
-  .rc-info-track { animation: none; }
+  .rc-info-bar.is-scrolling .rc-info-track { animation: none; }
 }
