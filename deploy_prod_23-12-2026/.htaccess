@@ -152,18 +152,18 @@ Options -Indexes
 # Dumps SQL, archives et notes jamais lisibles en ligne (le dump d'import a
 # été posé par le zip ; robots.txt l'indique déjà, ici c'est un refus Apache
 # dur). Les archives (.rar/.zip/7z…) sont aussi bloquées par précaution.
-<FilesMatch "\.(sql|bak|md|ini|log|rar|zip|7z|tar|gz)$">
+<FilesMatch "(?i)\.(sql|sql\.gz|bak|md|ini|log|rar|zip|7z|tar|gz)$">
   Require all denied
 </FilesMatch>
 
 # Fichiers de secrets : ne doivent jamais être dans le dossier public.
 # Ils vivent au-dessus (wc-secrets.php) ; refus dur s'ils sont posés ici.
-<FilesMatch "^(wc-secrets\.php|.*\.local\.php)$">
+<FilesMatch "(?i)^(wc-secrets\.php|.*\.local\.php)$">
   Require all denied
 </FilesMatch>
 
 # Interdire l'accès aux sources non publiques de ce dossier
-<FilesMatch "^\.(htaccess|htpasswd)$">
+<FilesMatch "(?i)^\.(htaccess|htpasswd)$">
   Require all denied
 </FilesMatch>
 
