@@ -39,3 +39,7 @@ Capture d'écran*.png
 # Dossiers de travail des outils (hors site)
 .cloud-attachments/
 .freebuff/
+
+# Configs locales (identifiants de dev, adresses mail) : jamais dans le dépôt
+config/*.local.php
+poemes/config/*.local.php
