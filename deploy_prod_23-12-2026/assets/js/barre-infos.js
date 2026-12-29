@@ -124,6 +124,9 @@
     return frag;
   }
 
+  /* Largeur de la barre lors du dernier calcul du défilement. */
+  var derniereLargeur = -1;
+
   function afficher() {
     var lang = langue();
     var txt = TEXTES[lang] || TEXTES.fr;
@@ -148,7 +151,8 @@
     /* Défilement seulement si le texte dépasse la barre (et si l'utilisateur
        n'a pas demandé moins d'animations). Un seul exemplaire sinon. */
     var reduit = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    var defile = !reduit && track.scrollWidth > viewport.clientWidth + 2;
+    derniereLargeur = viewport.clientWidth;
+    var defile = !reduit && track.scrollWidth > derniereLargeur + 2;
     bar.classList.toggle("is-scrolling", defile);
     if (defile) {
       /* Doublé pour un défilement sans couture ; la 2e copie est masquée aux
@@ -178,13 +182,17 @@
   document.addEventListener("visibilitychange", pause);
   pause();
 
-  /* La largeur change (rotation, redimensionnement) : refaire le calcul
-     « défile ou non ». */
-  var resizeT = 0;
-  window.addEventListener("resize", function () {
-    clearTimeout(resizeT);
-    resizeT = setTimeout(afficher, 200);
-  });
+  /* La barre est masquée hors accueil (display:none) : sa largeur vaut 0 et
+     le calcul « défile ou non » est faux. On refait le calcul dès que sa
+     largeur change : elle devient visible sur l'accueil, au retour sur
+     l'accueil, ou après une rotation / un redimensionnement. */
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      if (viewport.clientWidth !== derniereLargeur) afficher();
+    }).observe(viewport);
+  } else {
+    window.addEventListener("resize", afficher);
+  }
 
   /* Relecture du fichier à chaque chargement de page. « no-cache » : le
      navigateur demande au serveur si le fichier a changé (ETag /

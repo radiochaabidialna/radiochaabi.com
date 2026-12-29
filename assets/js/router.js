@@ -6,9 +6,9 @@
    page n'est rechargée : le lecteur survit à la navigation.
    ========================================================= */
 
-import { routes } from './views.js?v=114';
-import { t } from './i18n.js?v=90';
-import { applySeo, SITE_URL } from './seo.js?v=68';
+import { routes } from './views.js?v=119';
+import { t } from './i18n.js?v=91';
+import { applySeo, SITE_URL } from './seo.js?v=69';
 import { toast } from './ui.js?v=64';
 
 /* Racine de l'application, déduite de l'URL de ce module : robuste que le
@@ -266,6 +266,9 @@ export async function renderRoute() {
       'mq-home',
       path === '/' && (themeNow === 'casbah' || themeNow === 'blanche')
     );
+    /* Accueil uniquement : barre d'infos et barre des dédicaces (masquées
+       ailleurs par barre-infos.css). */
+    document.documentElement.classList.toggle('home-route', path === '/');
     pendingMeta = {};
     /* Une route dynamique (`/emissions/:id`) garde active l'entrée de sa
        liste parente (`/emissions`) dans la barre de navigation. */

@@ -105,15 +105,17 @@ body[data-lang="en"] [data-lang-block="en"] { display: block; }
    de titre lisible, comme les héros de section du site : coins arrondis 20 px,
    ombre, plaque en verre clair/sombre selon les tokens du thème. */
 .mem-hero { position: relative; border-radius: 20px; overflow: hidden; background: var(--bg-soft); box-shadow: var(--shadow-lg); }
-.mem-hero img { display: block; width: 100%; height: clamp(200px, 30vw, 340px); object-fit: cover; object-position: 50% 40%; }
+/* Photo panoramique : sujet à droite (phonographe, disques, mandole),
+   place claire à gauche pour le texte. */
+.mem-hero img { display: block; width: 100%; height: clamp(200px, 30vw, 340px); object-fit: cover; object-position: 82% 50%; }
 .mem-hero-copy { position: absolute; inset: 0; display: flex; align-items: flex-end; }
 .mem-hero-copy > .container { display: flex; }
 .mem-hero-box {
   margin: var(--sp-4) 0; max-width: min(560px, 100%);
   padding: var(--sp-3) var(--sp-5); border-radius: 16px;
-  background: color-mix(in srgb, var(--surface-solid) 94%, transparent);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  border: 1px solid var(--border); box-shadow: var(--shadow-md);
+  background: var(--hero-plate);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--hero-plate-border); box-shadow: var(--hero-plate-shadow);
 }
 .mem-hero-box h1 { margin: 0 0 2px; font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.15; color: var(--text); }
 .mem-hero-box p { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.45; }

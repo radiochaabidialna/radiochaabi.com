@@ -52,21 +52,21 @@
     var l = document.createElement('link');
     l.id = 'rc-mq-css';
     l.rel = 'stylesheet';
-    l.href = 'assets/css/theme-maquettes.css?v=20261228d';
+    l.href = 'assets/css/theme-maquettes.css?v=20261228h';
     document.head.appendChild(l);
   }
   window.RC_LOAD_MAQUETTES = chargerMaquettes;
   if (theme === 'casbah' || theme === 'blanche') chargerMaquettes();
 
-  /* Image LCP du héros de démarrage : celle de heroHTML() (alger), préchargée
+  /* Image LCP du héros de démarrage : celle de heroHTML() (accueil-cafe), préchargée
      seulement quand ce héros peut s'afficher. Casbah et Blanche ont leur propre
      héros et masquent celui-ci : inutile de télécharger cette image chez eux. */
   if (theme !== 'casbah' && theme !== 'blanche') {
     var pl = document.createElement('link');
     pl.rel = 'preload';
     pl.as = 'image';
-    pl.href = 'media/news_hero/alger-1280.webp';
-    pl.setAttribute('imagesrcset', 'media/news_hero/alger-640.webp 640w, media/news_hero/alger-1280.webp 1280w, media/news_hero/alger.webp 1568w');
+    pl.href = 'media/news_hero/accueil-cafe-1280.webp';
+    pl.setAttribute('imagesrcset', 'media/news_hero/accueil-cafe-640.webp 640w, media/news_hero/accueil-cafe-1280.webp 1280w, media/news_hero/accueil-cafe.webp 1600w');
     pl.setAttribute('imagesizes', '100vw');
     pl.setAttribute('fetchpriority', 'high');
     document.head.appendChild(pl);

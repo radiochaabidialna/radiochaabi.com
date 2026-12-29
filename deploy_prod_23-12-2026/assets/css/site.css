@@ -133,7 +133,7 @@
   /* Plaque de verre sous le texte du héros : garde le titre lisible sans
      assombrir toute la photo. Un peu plus dense qu'avant : sur les photos
      claires, le titre « n'était pas très visible ». */
-  --hero-plate: linear-gradient(165deg, rgba(20, 26, 42, 0.74), rgba(9, 12, 20, 0.56));
+  --hero-plate: linear-gradient(165deg, rgba(20, 26, 42, 0.62), rgba(9, 12, 20, 0.46));
   --hero-plate-border: rgba(255, 255, 255, 0.10);
   --hero-plate-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
   /* Couleur du TEXTE du héros (titre, sous-titre, arabe) : token de thème.
@@ -184,7 +184,7 @@
   --card-shadow: var(--shadow-md);
   --card-radius: 1rem;
   --hero-scrim: linear-gradient(180deg, rgba(240, 246, 255, 0.05) 0%, rgba(241, 246, 253, 0.72) 100%);
-  --hero-plate: linear-gradient(165deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.66));
+  --hero-plate: linear-gradient(165deg, rgba(255, 255, 255, 0.70), rgba(255, 255, 255, 0.52));
   --hero-plate-border: rgba(23, 32, 51, 0.08);
   --hero-plate-shadow: 0 14px 32px rgba(15, 90, 70, 0.16);
   --hero-text: #17342b;
@@ -221,7 +221,7 @@
   --shadow-md: 0 8px 26px rgba(31, 38, 135, 0.14);
   --shadow-lg: 0 18px 44px rgba(31, 38, 135, 0.2);
   --hero-scrim: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(238, 241, 251, 0.72));
-  --hero-plate: linear-gradient(165deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.48));
+  --hero-plate: linear-gradient(165deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.42));
   --hero-plate-border: rgba(255, 255, 255, 0.75);
   --hero-plate-shadow: 0 14px 34px rgba(31, 38, 135, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
   --hero-text: #14161c;
@@ -332,7 +332,7 @@
   --glass-edge: none;
   --card-shadow: none;
   --card-radius: var(--r-md);
-  --hero-plate: linear-gradient(165deg, rgba(32, 24, 12, 0.78), rgba(18, 13, 6, 0.58));
+  --hero-plate: linear-gradient(165deg, rgba(32, 24, 12, 0.64), rgba(18, 13, 6, 0.46));
   --hero-plate-border: rgba(232, 176, 75, 0.18);
   --hero-plate-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
   --hero-text: #f8efd9;
@@ -388,7 +388,7 @@
   --surface-blur: none;
   --glass-edge: none;
   --hero-scrim: linear-gradient(180deg, rgba(6, 16, 30, 0.06) 0%, rgba(6, 16, 30, 0.34) 55%, rgba(6, 16, 30, 0.80) 100%);
-  --hero-plate: linear-gradient(165deg, rgba(10, 29, 53, 0.90), rgba(7, 20, 38, 0.76));
+  --hero-plate: linear-gradient(165deg, rgba(10, 29, 53, 0.64), rgba(7, 20, 38, 0.48));
   --hero-plate-border: rgba(212, 162, 74, 0.45);
   --hero-plate-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
   --hero-text: #f8edd6;
@@ -435,7 +435,7 @@
   --surface-blur: none;
   --glass-edge: none;
   --hero-scrim: linear-gradient(180deg, rgba(251, 248, 240, 0.05) 0%, rgba(251, 248, 240, 0.72) 100%);
-  --hero-plate: linear-gradient(165deg, rgba(255, 253, 247, 0.94), rgba(255, 253, 247, 0.76));
+  --hero-plate: linear-gradient(165deg, rgba(255, 253, 247, 0.72), rgba(255, 253, 247, 0.54));
   --hero-plate-border: rgba(15, 107, 79, 0.16);
   --hero-plate-shadow: 0 10px 26px rgba(60, 50, 20, 0.14);
   --hero-text: #12322a;
@@ -865,7 +865,10 @@ body.has-dialog { overflow: hidden; }
    thèmes classiques et poussent les menus hors de l'écran sur mobile. */
 .brand-mq { display: none; }
 .mq-live-btn { display: none; }
-.nav-more__mq { display: none; }
+/* Spécificité (0,2,0) : sans elle, `.nav__link` (plus bas, display: inline-flex)
+   réaffichait Bouqalla et Ma radio dans le menu « Plus » des thèmes classiques. */
+.nav-more__mq,
+.nav-more__menu .nav-more__mq { display: none; }
 
 .brand__mark {
   flex: 0 0 auto;
@@ -1442,51 +1445,13 @@ body.has-dialog { overflow: hidden; }
   width: 100%;
 }
 
+/* Photo d'accueil : les trois musiciens sont à droite, le mur clair à
+   gauche porte la plaque de texte ; cadrage centré. */
 .hero__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 32%;
-}
-
-/* Héros d'accueil « alger » : la partie haute (coupole, colline) est le sujet
-   → cadrage un peu plus haut que sur l'ancienne photo. */
-.hero[data-hero="alger"] .hero__img { object-position: center 18%; }
-
-/* Portraits des trois grands maîtres du chaabi, posés à droite du héros
-   d'accueil comme des tirages encadrés. Masqués sur écran étroit pour
-   laisser toute la place à la plaque de texte. */
-.hero__masters {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  right: clamp(18px, 5%, 56px);
-  display: flex;
-  align-items: center;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-.hero__master {
-  display: block;
-  width: clamp(78px, 8.6vw, 116px);
-  aspect-ratio: 1;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 4px solid #fff;
-  background: #fff;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
-}
-.hero__master img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.hero__master--1 { transform: rotate(-7deg); }
-.hero__master--2 { transform: rotate(1deg) translateY(-8px); margin-inline: -14px; z-index: 2; }
-.hero__master--3 { transform: rotate(6deg); }
-@media (max-width: 899px) {
-  .hero__masters { display: none; }
+  object-position: center 50%;
 }
 
 .hero__inner {
@@ -1520,8 +1485,9 @@ body.has-dialog { overflow: hidden; }
   padding: var(--sp-4);
   border-radius: var(--r-lg);
   border: 1px solid var(--hero-plate-border);
-  background: color-mix(in srgb, var(--surface-solid) 94%, transparent);
-  backdrop-filter: var(--surface-blur);
+  background: var(--hero-plate);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
   box-shadow: var(--hero-plate-shadow);
   text-align: center;
 }
@@ -1655,39 +1621,13 @@ body.has-dialog { overflow: hidden; }
   object-position: center 34%;
 }
 
-/* Cadrage mobile PAR IMAGE (point 1 des héros).
-   Sur un écran étroit (≤ 600 px), la photo 3:1 est recadrée horizontalement :
-   tout le débordement est latéral, donc seule la valeur X d'object-position
-   choisit la zone visible (Y ne joue plus). Défaut = centre ; chaque héros
-   garde le sujet de SON image :
-     contacts     → téléphone + poste (sujets à gauche)
-     onair        → panneau ON AIR + micro (sujets à droite)
-     interviews   → visage du doyen + micro (décalé à droite)
-     dedicaces    → drapeau + fenêtre sur le port (à gauche)
-     ma_radio     → poste radio + cœur (léger décalage droite)
-     chansons, emissions, qacidates → musiciens / lampe / livres+mandole
-   Les autres (top, artistes, bouqalla, commentaires, recherche) restent
-   centrés : leur sujet occupe déjà le milieu. */
+/* Cadrage mobile des héros (≤ 600 px) : la photo panoramique est recadrée
+   horizontalement (seule la valeur X d'object-position agit). Toutes les
+   nouvelles photos de section sont composées pareil : sujet à droite, place
+   claire à gauche → on montre la partie droite (le sujet). */
 @media (max-width: 600px) {
-  .hero__img { object-position: 46% 32%; }
-  /* Nouveau héros d'accueil « alger » : la coupole de Notre-Dame d'Afrique
-     est à gauche → cadrage à gauche pour ne pas la couper. */
-  .hero[data-hero="alger"] .hero__img { object-position: 20% 50%; }
-  .page-hero[data-hero="onair"] .page-hero__img { object-position: 62% 50%; }
-  /* Héros « À l'antenne » (photo crépuscule) : le minaret est au centre-droit. */
-  .page-hero[data-hero="media"] .page-hero__img { object-position: 58% 50%; }
-  .page-hero[data-hero="chansons"] .page-hero__img { object-position: 46% 50%; }
-  .page-hero[data-hero="top"] .page-hero__img { object-position: 50% 50%; }
-  .page-hero[data-hero="artistes"] .page-hero__img { object-position: 50% 50%; }
-  .page-hero[data-hero="emissions"] .page-hero__img { object-position: 45% 50%; }
-  .page-hero[data-hero="interviews"] .page-hero__img { object-position: 55% 50%; }
-  .page-hero[data-hero="qacidates"] .page-hero__img { object-position: 45% 50%; }
-  .page-hero[data-hero="bouqalla"] .page-hero__img { object-position: 50% 50%; }
-  .page-hero[data-hero="dedicaces"] .page-hero__img { object-position: 45% 50%; }
-  .page-hero[data-hero="ma_radio"] .page-hero__img { object-position: 52% 50%; }
-  .page-hero[data-hero="commentaires"] .page-hero__img { object-position: 50% 50%; }
-  .page-hero[data-hero="contacts"] .page-hero__img { object-position: 28% 50%; }
-  .page-hero[data-hero="recherche"] .page-hero__img { object-position: 50% 50%; }
+  .hero__img,
+  .page-hero__img { object-position: 82% 50%; }
 }
 
 /* Plaque de texte : à la taille de son contenu, en bas à gauche. */
@@ -1701,6 +1641,8 @@ body.has-dialog { overflow: hidden; }
   background: var(--hero-plate);
   border: 1px solid var(--hero-plate-border);
   box-shadow: var(--hero-plate-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
   color: var(--hero-text);
 }
 .page-hero__title {
@@ -1723,22 +1665,20 @@ body.has-dialog { overflow: hidden; }
   opacity: 0.95;
 }
 
-/* Plaques assez opaques dans chaque thème : le texte garde ≥ 4,5:1 même
-   si la photo est très claire (ou très sombre) sous la plaque. */
+/* Verre translucide : la photo reste visible derrière le texte.
+   Le flou (backdrop-filter) garde le texte lisible malgré la transparence. */
 :root[data-theme="dark"] .page-hero__body,
 :root[data-theme="glass"] .page-hero__body {
-  background: linear-gradient(165deg, rgba(16, 21, 34, 0.92), rgba(8, 10, 17, 0.86));
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: linear-gradient(165deg, rgba(16, 21, 34, 0.64), rgba(8, 10, 17, 0.46));
 }
 :root[data-theme="nuit"] .page-hero__body {
-  background: linear-gradient(165deg, rgba(26, 19, 9, 0.93), rgba(14, 10, 5, 0.88));
+  background: linear-gradient(165deg, rgba(26, 19, 9, 0.64), rgba(14, 10, 5, 0.46));
 }
 :root[data-theme="light"] .page-hero__body {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.86));
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.70), rgba(255, 255, 255, 0.52));
 }
 :root[data-theme="ios"] .page-hero__body {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.82));
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.44));
 }
 
 @media (min-width: 720px) {
@@ -2093,7 +2033,8 @@ main {
   overflow: hidden;
 }
 .rc-upcoming__copy { flex: 1 1 auto; min-width: 0; }
-.rc-upcoming__badge {
+.rc-upcoming__badge,
+.rc-infos__badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2157,60 +2098,148 @@ main {
   .rc-upcoming__thumbs { display: none; }
 }
 
-/* ── Page « Infos » (/infos) : toutes les infos datées, l'une après l'autre ── */
-.rc-infos { display: grid; gap: var(--sp-3); }
-.rc-infos__day {
-  padding: var(--sp-4) var(--sp-5);
-  border-radius: var(--card-radius);
+/* ── Page « Infos » (/infos) : présentation type page de news ────────── */
+.rc-news { display: grid; gap: var(--sp-5); }
+.rc-news__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-lg);
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--card-shadow, none);
 }
-.rc-infos__day.is-upcoming { border-color: #c9a44c; }
-.rc-infos__date {
-  display: flex;
+.rc-news__meta {
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin: 0 0 var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.rc-news__meta .ic { color: var(--accent-ink, var(--brand)); }
+.rc-news__meta time { color: var(--text); font-weight: 700; }
+.rc-news__sec { display: grid; gap: var(--sp-4); }
+.rc-news__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
   font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--text);
 }
-.rc-infos__date .ic { color: var(--accent-ink, var(--brand)); }
-.rc-infos__badge {
+.rc-news__head .ic { color: var(--accent-ink, var(--brand)); }
+.rc-news__dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--live, var(--accent));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--live, var(--accent)) 20%, transparent);
+}
+.rc-news__count {
   display: inline-flex;
   align-items: center;
-  padding: 2px 10px;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding-inline: 8px;
   border-radius: 999px;
-  background: #c9a44c;
-  color: #0a2438;
+  background: var(--accent-soft, var(--bg-soft));
+  color: var(--accent-ink, var(--brand));
   font-size: var(--fs-xs);
   font-weight: 800;
+}
+.rc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.rc-tag--up {
+  background: #c9a44c;
+  color: #0a2438;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.rc-infos__items { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
-.rc-infos__item {
+.rc-tag--date {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.rc-tag--date .ic { color: var(--accent-ink, var(--brand)); }
+/* À la une : grande photo à gauche, texte à droite. */
+.rc-feat {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: calc(var(--r-lg) + 4px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md, var(--card-shadow, none));
+}
+.rc-feat__media { position: relative; min-height: 340px; overflow: hidden; background: var(--bg-soft); }
+.rc-feat__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rc-feat__body {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   gap: var(--sp-3);
-  padding-top: var(--sp-2);
-  border-top: 1px solid var(--border);
+  padding: clamp(18px, 3vw, 34px);
 }
-.rc-infos__item:first-child { padding-top: 0; border-top: 0; }
-.rc-infos__pic {
-  flex: 0 0 auto;
-  width: 160px;
-  height: 100px;
-  object-fit: cover;
-  border-radius: 12px;
-  border: 2px solid rgba(201, 164, 76, 0.7);
+.rc-feat__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rc-feat__title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, var(--font-ar-title);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
 }
-.rc-infos__text { margin: 0; color: var(--text); font-size: var(--fs-md); line-height: var(--lh-normal); }
-@media (max-width: 760px) {
-  .rc-infos__day { padding: var(--sp-4); }
-  .rc-infos__pic { width: 96px; height: 72px; }
+.rc-feat--noimg { grid-template-columns: 1fr; border-inline-start: 5px solid var(--brand); }
+/* Grille de cartes (avec ou sans photo). */
+.rc-news__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--sp-4);
+}
+.rc-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow, none);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+@media (hover: hover) {
+  .rc-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md, none); }
+}
+.rc-card__media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-soft); }
+.rc-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rc-card__body { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--sp-2); padding: var(--sp-4); }
+.rc-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rc-card__text { margin: 0; font-size: var(--fs-md); line-height: var(--lh-normal); color: var(--text); }
+@media (max-width: 900px) {
+  .rc-feat { grid-template-columns: 1fr; }
+  .rc-feat__media { min-height: 0; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 600px) {
+  .rc-news__grid { grid-template-columns: 1fr; }
+  .rc-news__bar { padding: var(--sp-3); }
+  .rc-feat__title { font-size: 1.3rem; }
 }
 
 /* ── Minuteur de sommeil (menu du lecteur agrandi) ────── */
@@ -5236,7 +5265,7 @@ html.np-open body { overflow: hidden; }
   --surface-blur: none;
   --glass-edge: none;
   --hero-scrim: linear-gradient(180deg, rgba(244, 245, 247, 0.05) 0%, rgba(244, 245, 247, 0.72) 100%);
-  --hero-plate: linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.72));
+  --hero-plate: linear-gradient(165deg, rgba(255, 255, 255, 0.70), rgba(255, 255, 255, 0.52));
   --hero-plate-border: rgba(0, 0, 0, 0.08);
   --hero-plate-shadow: 0 10px 24px rgba(20, 22, 28, 0.14);
   --hero-text: #1a1a2e;
@@ -5318,9 +5347,9 @@ html.np-open body { overflow: hidden; }
   box-shadow: 0 8px 32px rgba(20, 22, 28, 0.22);
 }
 :root[data-theme="vertige"] .hero__plate { background: rgba(255, 255, 255, 0.42); }
-/* Héros de section : verre plus opaque → texte foncé (#1a1a2e) lisible
-   même sur une photo sombre. */
-:root[data-theme="vertige"] .page-hero__body { background: rgba(255, 255, 255, 0.94); }
+/* Héros de section : verre clair un peu plus dense que l'accueil, mais la
+   photo reste visible derrière (le flou garde le texte foncé lisible). */
+:root[data-theme="vertige"] .page-hero__body { background: linear-gradient(165deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.48)); }
 
 /* Pied de page noir, texte clair, accents rouges. */
 :root[data-theme="vertige"] .site-footer {

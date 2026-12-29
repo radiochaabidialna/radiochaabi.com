@@ -19,12 +19,25 @@ Apports de cette version :
 - Front : `index.html`, `onair.html`, `histoire.html`, `histoire.js`,
   `histoire.css`, `sw.js`, `assets/`, `infra` JSON, `robots.txt`, `manifest.json`,
   `offline.*`, `sitemap.php`, `podcast-feed.php`, `img_qacidates/`, `media/`
-  (18 fichiers : héros, og, 2 miniatures), `admin/` (2 fichiers), `poemes/`
-  (3 fichiers).
-- Barre d'infos allégée : `barre-infos.css?v=20261228f`, `barre-infos.js?v=20261228f`
+  (76 fichiers : 70 héros `news_hero/`, 2 images `img_infos/`, og, 2 miniatures),
+  `admin/` (2 fichiers), `poemes/` (3 fichiers), `assets/` (icônes 180/192/512
+  comprises).
+- Barre d'infos allégée : `barre-infos.css?v=20261228h`, `barre-infos.js?v=20261228g`
   (fichier relu à chaque chargement de page : la barre suit `infos-barre.json` dès
   qu'il change ; défilement seulement si le texte dépasse ; pause onglet masqué).
-- Cache service worker : `chaabi-v2-196`.
+- Barres d'infos et de dédicaces : **accueil uniquement** (classe `home-route`
+  posée par `router.js` ; masquées sur les autres pages et sur `onair.html`).
+- Nouveaux héros `media/news_hero/` (photos 25:7, sujet à droite, place claire
+  à gauche pour le texte) : accueil `accueil-cafe`, Casbah `accueil-fond-casbah`,
+  Alger la Blanche `accueil-moderne`, page Infos `infos`, glossaire `glossaire`,
+  Mémoire `histoire`, qacidates `qac-auteurs`, `qac-interpretes`, `qac-themes`,
+  et toutes les pages de section (artistes, bouqalla, chansons, commentaires,
+  contacts, dedicaces, emissions, interviews, ma_radio, onair, qacidates,
+  recherche, top). Variantes `-640` et `-1280` pour chaque photo ; la vignette
+  du héros Blanche utilise aussi `accueil-moderne-160`.
+- Outil `tools/infos_barre.php` : tenue de `infos-barre.json` (nettoyage, dates
+  triées, `maj`, images rangées dans `media/img_infos/`).
+- Cache service worker : `chaabi-v2-216`.
 
 ## 2. Avant la copie
 
@@ -32,10 +45,19 @@ Apports de cette version :
 - [ ] Vérifier que `/home/user/wc-secrets.php` (au-dessus de `public_html`) contient
       `CHAABI_DB_PASS` et `CHAABI_SMTP_PASS` valides.
 - [ ] Vérifier que la prod a déjà `config/bootstrap.php`, `cors.php`, `secrets.php`,
-      `database.php`, `database.local.php`, `mailer.php` (déployés le 23/12).
-      Le miroir n'apporte que `search.php` et `.htaccess` dans `config/`.
+      `database.php`, `database.local.php`, `mailer.php` (déployés le 23/12),
+      ainsi que `admin/.htaccess`, `admin/index.html`, `admin/dashboard.html`,
+      `admin/tailwind-local.css` et les autres fichiers de `poemes/` et `config/`
+      (le miroir seul ne les contient pas). Le miroir n'apporte que `search.php`
+      et `.htaccess` dans `config/`.
+- [ ] Anciens héros restants sur le serveur (`media/news_hero/alger-hero*`,
+      `media*`, `radiochaabi_accueil*`) : sans effet sur le site, ils peuvent
+      rester ou être supprimés à la main (la copie en écrasant ne les retire pas).
 - [ ] Lancer en local `php tools/check_base_hash.php` (empreinte CSP du script
       `<base>`). Il doit répondre OK sans modifier de fichier.
+- [ ] Lancer en local `php tools/check_versions.php` (versions ?v= de
+      `index.html`, `onair.html`, `sw.js`, imports JS et ce guide). Il doit
+      répondre « Versions ?v= cohérentes » sans modifier de fichier.
 - [ ] Vérifier que `config/` en prod ne contient aucun `*.local.php` accessible
       (le `.htaccess` du dossier les refuse).
 
@@ -85,11 +107,12 @@ Apports de cette version :
 - [ ] Accueil, `/chansons`, `/artistes`, `/emissions`, `/qacidates` s'affichent.
 - [ ] Recherche dans l'interface : `anka`, `العنقة`, `gueroubi`, `bouqala`.
       Vérifier que les résultats approchés apparaissent et qu'il n'y a pas de doublons.
-- [ ] `inspecter` les versions : `player.js?v=69`, `app.js?v=138`, `i18n.js?v=90`,
-      `site.css?v=20261228l`, `barre-infos.css?v=20261228f`,
-      `barre-infos.js?v=20261228f`, `views.js?v=114`, `views-home.js?v=119`.
-- [ ] `https://www.radiochaabi.com/histoire.html` : `histoire.css` et l'image
-      `music/img_hero/casbah_port_1920x640.jpg` chargent (200).
+- [ ] `inspecter` les versions : `player.js?v=68`, `app.js?v=145`, `i18n.js?v=91`,
+      `site.css?v=20261228s`, `barre-infos.css?v=20261228h`,
+      `barre-infos.js?v=20261228g`, `views.js?v=119` (chunks `?v=123`),
+      `views-core.js?v=115`, `router.js?v=113`, `theme-boot.js?v=20261228h`.
+- [ ] `https://www.radiochaabi.com/histoire.html` : `histoire.css?v=20261222c` et
+      l'image `media/news_hero/histoire-1280.webp` chargent (200).
 - [ ] F12 → Réseau : aucune 404 sur `media/` (miniatures `media/t/...` comprises).
 
 - [ ] Accueil : la carte « À venir » s'affiche (prochaine date après aujourd'hui,
@@ -102,6 +125,13 @@ Apports de cette version :
       « À venir ») d'abord, de la plus proche à la plus lointaine ; puis les dates
       passées, de la plus récente à la plus ancienne. Chaque info garde sa photo
       si elle a un champ `image`. Titre et textes en français, arabe, anglais.
+- [ ] Barre d'infos et barre des dédicaces visibles sur l'accueil seulement ;
+      absentes sur `/infos`, `/artistes`, `/contacts`… et sur `onair.html`.
+      Le lecteur et les boutons flottants ne recouvrent rien.
+- [ ] Nouveaux héros : accueil = trois musiciens (`accueil-cafe`, plus de
+      portraits superposés), page Infos = `infos`, Mémoire = `histoire`,
+      qacidates auteurs / interprètes / thèmes / glossaire = `qac-auteurs`,
+      `qac-interpretes`, `qac-themes`, `glossaire`. Aucune 404 dans le réseau.
 - [ ] Le lien « Infos » (arabe : « أخبار », anglais : « News ») est présent dans
       le menu « Plus » de l'en-tête (et donc dans le menu mobile) et dans la
       colonne « La radio » du pied de page ; il ouvre `/infos`.
@@ -119,13 +149,29 @@ Apports de cette version :
       versions WebP uniquement, pas le PNG d'origine).
 - [ ] Même carte « À venir » dans les thèmes Casbah et Alger la Blanche (accueil
       à maquettes, carte sous le héros).
-- [ ] Dans les 6 thèmes (Vertige, Sombre, Clair, iOS, Casbah, Alger la Blanche) :
-      la barre des dédicaces (rouge, en bas en Vertige) reste visible au-dessus de
-      la barre d'infos ; les boutons flottants ne recouvrent pas la barre d'infos.
+- [ ] Dans les 6 thèmes (Vertige, Sombre, Clair, iOS, Casbah, Alger la Blanche),
+      sur l'accueil : la barre des dédicaces (rouge, en bas en Vertige) reste
+      visible au-dessus de la barre d'infos ; les boutons flottants ne recouvrent
+      pas la barre d'infos. Sur les autres pages : les deux barres sont masquées.
+- [ ] Accueils à maquettes : Casbah = `accueil-fond-casbah` (Casbah de nuit),
+      Alger la Blanche = `accueil-moderne` dans le cadre photo du héros.
+
+### Infos : automatisation (`tools/infos_barre.php`)
+
+- [ ] Lancer en local `php tools/infos_barre.php --check` : affiche « aucun
+      changement » et code 0.
+- [ ] Pour ajouter une info avec photo : déposer l'image dans `infos_medias/`
+      (à la racine du site), écrire son nom dans le champ `image` de
+      `infos-barre.json`, puis lancer `php tools/infos_barre.php` : l'image est
+      convertie en WebP (720 px max) dans `media/img_infos/`, le chemin est
+      réécrit, `maj` passe à la date du jour. L'image est retirée de
+      `infos_medias/`.
+- [ ] Option `--sync-miroir` : copie aussi `infos-barre.json` et les images de
+      `media/img_infos/` vers `deploy_prod_23-12-2026/`.
 
 ### Barre d'infos (après la copie, en HTTPS)
 
-- [ ] F12 → Éléments : `barre-infos.css?v=20261228f` et `barre-infos.js?v=20261228f`
+- [ ] F12 → Éléments : `barre-infos.css?v=20261228h` et `barre-infos.js?v=20261228g`
       sont chargés (pas les anciennes versions en cache).
 - [ ] Sur téléphone, ouvrir `https://www.radiochaabi.com/` : une seule barre en bas.
       Dans la console : `document.querySelectorAll('.rc-info-bar').length` vaut 1
@@ -152,7 +198,7 @@ Apports de cette version :
 
 ### PWA
 
-- [ ] `sw.js` actif en `chaabi-v2-195` (DevTools → Application → Service Workers).
+- [ ] `sw.js` actif en `chaabi-v2-216` (DevTools → Application → Service Workers).
 - [ ] Recharger deux fois : la nouvelle version est servie.
 - [ ] Tester `https://www.radiochaabi.com/offline.html`.
 

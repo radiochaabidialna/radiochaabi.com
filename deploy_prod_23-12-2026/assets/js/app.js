@@ -5,9 +5,9 @@
    ========================================================= */
 
 import { CONFIG, store, esc, mediaUrl, field, getLang, bumpCount } from './config.js?v=64';
-import { t, tN, mediaLabel, initLanguage, toggleLanguage, setLanguage, langButtonLabel } from './i18n.js?v=90';
+import { t, tN, mediaLabel, initLanguage, toggleLanguage, setLanguage, langButtonLabel } from './i18n.js?v=91';
 import { api, asList } from './api.js?v=54';
-import { rowHTML, toTracks, getList, registerList as registerToken, skeletonHTML, icon } from './cards.js?v=75';
+import { rowHTML, toTracks, getList, registerList as registerToken, skeletonHTML, icon } from './cards.js?v=76';
 import { thumbPath } from './thumbs.js?v=3';
 import {
   initPlayer,
@@ -28,10 +28,10 @@ import {
   stop,
   sleep,
   sleepRemaining,
-} from './player.js?v=67';
-import { initRouter, renderRoute, refreshTitle, navigate } from './router.js?v=107';
+} from './player.js?v=68';
+import { initRouter, renderRoute, refreshTitle, navigate } from './router.js?v=113';
 import { toast, openDialog, closeDialog, closeAllDialogs, openModalLayer, closeModalLayer } from './ui.js?v=64';
-import { runSearch } from './search.js?v=74';
+import { runSearch } from './search.js?v=76';
 
 /* ═══════════════════════ THÈME ═══════════════════════════════ */
 /* Défaut : « vertige », le thème classique Radio Chaabi (rouge / bleu marine). */
@@ -98,12 +98,19 @@ function buildMobileNav() {
   if (!nav || nav.childElementCount) return; /* déjà rempli (SPA re-render) */
   const desktop = document.querySelector('nav.nav');
   if (!desktop) return;
+  /* Un seul exemplaire par destination : le menu « Plus » contient déjà
+     tous ses liens dans cette sélection. On ignore les liens `.nav-more__mq`
+     (Bouqalla et Ma radio, ajoutés au menu « Plus » pour les seuls thèmes
+     maquettes : ils font doublon avec la nav principale) et on écarte les
+     destinations déjà copiées. */
+  const seen = new Set();
   desktop.querySelectorAll('a[data-i18n]').forEach((a) => {
-    nav.appendChild(a.cloneNode(true));
-  });
-  desktop.querySelectorAll('details.nav-more .nav-more__menu a').forEach((a) => {
+    if (a.classList.contains('nav-more__mq')) return;
+    const href = a.getAttribute('href');
+    if (seen.has(href)) return;
+    seen.add(href);
     const clone = a.cloneNode(true);
-    clone.classList.add('mobile-nav__sublink');
+    if (a.closest('details.nav-more')) clone.classList.add('mobile-nav__sublink');
     nav.appendChild(clone);
   });
 }

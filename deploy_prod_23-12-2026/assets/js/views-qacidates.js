@@ -2,7 +2,7 @@
 
 import { CONFIG, field, esc, humanDate, mediaUrl, store, getLang, slugify } from './config.js?v=64';
 import { thumbPath } from './thumbs.js?v=3';
-import { t, applyI18n } from './i18n.js?v=90';
+import { t, applyI18n } from './i18n.js?v=91';
 import { api, asList, pagination, fireAndForget } from './api.js?v=54';
 import {
   gridHTML,
@@ -17,10 +17,10 @@ import {
   countersHTML,
   guestHref,
   registerList,
-} from './cards.js?v=75';
-import { favoritesList, historyList } from './player.js?v=67';
+} from './cards.js?v=76';
+import { favoritesList, historyList } from './player.js?v=68';
 import { toast } from './ui.js?v=64';
-import { bioHTML, bylineHTML, commentHTML, emitMeta, fill, head, isArabic, isRepertoire, lines, loadGrid, mount, pageHeroHTML, pickBio, pickLang, qacNavHTML, renderBrowse, sectionBlock, statChip } from './views-core.js?v=112';
+import { bioHTML, bylineHTML, commentHTML, emitMeta, fill, head, isArabic, isRepertoire, lines, loadGrid, mount, pageHeroHTML, pickBio, pickLang, qacNavHTML, renderBrowse, sectionBlock, statChip } from './views-core.js?v=115';
 
 const FACT_ICON = {
   'fa-feather': '🪶', 'fa-dove': '🕊️', 'fa-music': '🎵', 'fa-guitar': '🎸',
@@ -578,7 +578,7 @@ async function renderFacetGrid(container, cfg) {
   mount(
     container,
     '<section class="section"><div class="page stack">' +
-      pageHeroHTML({ titleKey: cfg.titleKey, img: 'news_hero/qacidates.webp', ar: 'الشعبي', leadKey: 'qac_lead' }) +
+      pageHeroHTML({ titleKey: cfg.titleKey, img: cfg.heroImg, ar: 'الشعبي', leadKey: 'qac_lead' }) +
       qacNavHTML(cfg.titleKey) +
       '<div id="qac-facets">' +
       skeletonHTML(6) +
@@ -615,6 +615,7 @@ export const renderQacInterpretes = (c) =>
   renderFacetGrid(c, {
     key: 'interpretes',
     titleKey: 'qac_interpretes',
+    heroImg: 'news_hero/qac-interpretes.webp',
     hrefBase: '#/qacidates/interpretes',
     image: true,
     emoji: '🎙️',
@@ -626,6 +627,7 @@ export const renderQacAuteurs = (c) =>
   renderFacetGrid(c, {
     key: 'auteurs',
     titleKey: 'qac_auteurs',
+    heroImg: 'news_hero/qac-auteurs.webp',
     hrefBase: '#/qacidates/auteurs',
     emoji: '✒️',
     noneKey: 'sans_auteur',
@@ -636,6 +638,7 @@ export const renderQacThemes = (c) =>
   renderFacetGrid(c, {
     key: 'themes',
     titleKey: 'qac_themes',
+    heroImg: 'news_hero/qac-themes.webp',
     hrefBase: '#/qacidates/themes',
     emoji: '🎼',
     noneKey: 'sans_theme',
@@ -813,7 +816,7 @@ export async function renderQacGlossaire(container) {
   mount(
     container,
     '<section class="section"><div class="page stack">' +
-      pageHeroHTML({ titleKey: 'qac_glossaire', img: 'news_hero/qacidates.webp', ar: 'المعجم', leadKey: 'qac_lead' }) +
+      pageHeroHTML({ titleKey: 'qac_glossaire', img: 'news_hero/glossaire.webp', ar: 'المعجم', leadKey: 'qac_lead' }) +
       qacNavHTML('qac_glossaire') +
       '<form class="row" data-role="gloss-form" role="search">' +
       '<input class="input flex-1" type="search" data-role="gloss-q" data-i18n-ph="glossary_search_ph">' +

@@ -1,7 +1,7 @@
 /* VUES — noyau de helpers partagés (extrait de views.js). */
 
 import { CONFIG, field, esc, humanDate, mediaUrl, store, getLang, slugify } from './config.js?v=64';
-import { t, applyI18n } from './i18n.js?v=90';
+import { t, applyI18n } from './i18n.js?v=91';
 import { api, asList, pagination, fireAndForget } from './api.js?v=54';
 import {
   gridHTML,
@@ -16,8 +16,8 @@ import {
   countersHTML,
   guestHref,
   registerList,
-} from './cards.js?v=75';
-import { favoritesList, historyList } from './player.js?v=67';
+} from './cards.js?v=76';
+import { favoritesList, historyList } from './player.js?v=68';
 import { toast } from './ui.js?v=64';
 
 /* ── Petits helpers de composition ───────────────────── */
@@ -149,7 +149,9 @@ export function head(titleKey, moreHref) {
  * Héros de SECTION : photo (sans titre incrusté) + plaque de texte lisible
  * (titre, arabe éventuel, texte d'aide) en bas à gauche. `img` est un chemin
  * relatif au dossier des médias ; il existe en variantes -640 et -1280, le
- * fichier de base (1568 px) sert pour les grands écrans.
+ * fichier de base (1600 px) sert pour les grands écrans.
+ * Les photos de section sont cadrées « 25:7 » : sujet à droite, place vide
+ * à gauche pour la plaque de texte.
  */
 function heroVariant(img, size) {
   return mediaUrl(img.replace(/\.webp$/, '-' + size + '.webp'));
@@ -160,17 +162,14 @@ export function pageHeroHTML({ titleKey, img, ar, leadKey }) {
   const srcset = [
     heroVariant(img, 640) + ' 640w',
     src + ' 1280w',
-    mediaUrl(img) + ' 1568w',
+    mediaUrl(img) + ' 1600w',
   ].join(', ');
-  /* data-hero = nom du fichier image (ex. « contacts ») : permet à layout.css
-     de choisir le cadrage mobile propre à chaque photo. */
-  const heroSlug = String(img || '').replace(/^.*\//, '').replace(/\.webp$/i, '').replace(/[^a-z0-9_-]/gi, '-');
   return (
-    '<header class="page-hero"' + (heroSlug ? ' data-hero="' + esc(heroSlug) + '"' : '') + '>' +
+    '<header class="page-hero">' +
     '<div class="page-hero__media"><img class="page-hero__img" src="' +
     esc(src) + '" srcset="' + esc(srcset) + '"' +
     ' sizes="(max-width: 1080px) 100vw, 1016px"' +
-    ' alt="" width="1568" height="523" fetchpriority="high" decoding="async"></div>' +
+    ' alt="" width="1600" height="448" fetchpriority="high" decoding="async"></div>' +
     '<div class="page-hero__body">' +
     '<h1 class="page-hero__title" data-i18n="' + titleKey + '"></h1>' +
     (ar ? '<p class="page-hero__ar" dir="rtl" lang="ar">' + esc(ar) + '</p>' : '') +

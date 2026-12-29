@@ -82,7 +82,10 @@
    thèmes classiques et poussent les menus hors de l'écran sur mobile. */
 .brand-mq { display: none; }
 .mq-live-btn { display: none; }
-.nav-more__mq { display: none; }
+/* Spécificité (0,2,0) : sans elle, `.nav__link` (plus bas, display: inline-flex)
+   réaffichait Bouqalla et Ma radio dans le menu « Plus » des thèmes classiques. */
+.nav-more__mq,
+.nav-more__menu .nav-more__mq { display: none; }
 
 .brand__mark {
   flex: 0 0 auto;
@@ -659,51 +662,13 @@
   width: 100%;
 }
 
+/* Photo d'accueil : les trois musiciens sont à droite, le mur clair à
+   gauche porte la plaque de texte ; cadrage centré. */
 .hero__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 32%;
-}
-
-/* Héros d'accueil « alger » : la partie haute (coupole, colline) est le sujet
-   → cadrage un peu plus haut que sur l'ancienne photo. */
-.hero[data-hero="alger"] .hero__img { object-position: center 18%; }
-
-/* Portraits des trois grands maîtres du chaabi, posés à droite du héros
-   d'accueil comme des tirages encadrés. Masqués sur écran étroit pour
-   laisser toute la place à la plaque de texte. */
-.hero__masters {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  right: clamp(18px, 5%, 56px);
-  display: flex;
-  align-items: center;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-.hero__master {
-  display: block;
-  width: clamp(78px, 8.6vw, 116px);
-  aspect-ratio: 1;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 4px solid #fff;
-  background: #fff;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
-}
-.hero__master img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.hero__master--1 { transform: rotate(-7deg); }
-.hero__master--2 { transform: rotate(1deg) translateY(-8px); margin-inline: -14px; z-index: 2; }
-.hero__master--3 { transform: rotate(6deg); }
-@media (max-width: 899px) {
-  .hero__masters { display: none; }
+  object-position: center 50%;
 }
 
 .hero__inner {
@@ -737,8 +702,9 @@
   padding: var(--sp-4);
   border-radius: var(--r-lg);
   border: 1px solid var(--hero-plate-border);
-  background: color-mix(in srgb, var(--surface-solid) 94%, transparent);
-  backdrop-filter: var(--surface-blur);
+  background: var(--hero-plate);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
   box-shadow: var(--hero-plate-shadow);
   text-align: center;
 }
@@ -872,39 +838,13 @@
   object-position: center 34%;
 }
 
-/* Cadrage mobile PAR IMAGE (point 1 des héros).
-   Sur un écran étroit (≤ 600 px), la photo 3:1 est recadrée horizontalement :
-   tout le débordement est latéral, donc seule la valeur X d'object-position
-   choisit la zone visible (Y ne joue plus). Défaut = centre ; chaque héros
-   garde le sujet de SON image :
-     contacts     → téléphone + poste (sujets à gauche)
-     onair        → panneau ON AIR + micro (sujets à droite)
-     interviews   → visage du doyen + micro (décalé à droite)
-     dedicaces    → drapeau + fenêtre sur le port (à gauche)
-     ma_radio     → poste radio + cœur (léger décalage droite)
-     chansons, emissions, qacidates → musiciens / lampe / livres+mandole
-   Les autres (top, artistes, bouqalla, commentaires, recherche) restent
-   centrés : leur sujet occupe déjà le milieu. */
+/* Cadrage mobile des héros (≤ 600 px) : la photo panoramique est recadrée
+   horizontalement (seule la valeur X d'object-position agit). Toutes les
+   nouvelles photos de section sont composées pareil : sujet à droite, place
+   claire à gauche → on montre la partie droite (le sujet). */
 @media (max-width: 600px) {
-  .hero__img { object-position: 46% 32%; }
-  /* Nouveau héros d'accueil « alger » : la coupole de Notre-Dame d'Afrique
-     est à gauche → cadrage à gauche pour ne pas la couper. */
-  .hero[data-hero="alger"] .hero__img { object-position: 20% 50%; }
-  .page-hero[data-hero="onair"] .page-hero__img { object-position: 62% 50%; }
-  /* Héros « À l'antenne » (photo crépuscule) : le minaret est au centre-droit. */
-  .page-hero[data-hero="media"] .page-hero__img { object-position: 58% 50%; }
-  .page-hero[data-hero="chansons"] .page-hero__img { object-position: 46% 50%; }
-  .page-hero[data-hero="top"] .page-hero__img { object-position: 50% 50%; }
-  .page-hero[data-hero="artistes"] .page-hero__img { object-position: 50% 50%; }
-  .page-hero[data-hero="emissions"] .page-hero__img { object-position: 45% 50%; }
-  .page-hero[data-hero="interviews"] .page-hero__img { object-position: 55% 50%; }
-  .page-hero[data-hero="qacidates"] .page-hero__img { object-position: 45% 50%; }
-  .page-hero[data-hero="bouqalla"] .page-hero__img { object-position: 50% 50%; }
-  .page-hero[data-hero="dedicaces"] .page-hero__img { object-position: 45% 50%; }
-  .page-hero[data-hero="ma_radio"] .page-hero__img { object-position: 52% 50%; }
-  .page-hero[data-hero="commentaires"] .page-hero__img { object-position: 50% 50%; }
-  .page-hero[data-hero="contacts"] .page-hero__img { object-position: 28% 50%; }
-  .page-hero[data-hero="recherche"] .page-hero__img { object-position: 50% 50%; }
+  .hero__img,
+  .page-hero__img { object-position: 82% 50%; }
 }
 
 /* Plaque de texte : à la taille de son contenu, en bas à gauche. */
@@ -918,6 +858,8 @@
   background: var(--hero-plate);
   border: 1px solid var(--hero-plate-border);
   box-shadow: var(--hero-plate-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
   color: var(--hero-text);
 }
 .page-hero__title {
@@ -940,22 +882,20 @@
   opacity: 0.95;
 }
 
-/* Plaques assez opaques dans chaque thème : le texte garde ≥ 4,5:1 même
-   si la photo est très claire (ou très sombre) sous la plaque. */
+/* Verre translucide : la photo reste visible derrière le texte.
+   Le flou (backdrop-filter) garde le texte lisible malgré la transparence. */
 :root[data-theme="dark"] .page-hero__body,
 :root[data-theme="glass"] .page-hero__body {
-  background: linear-gradient(165deg, rgba(16, 21, 34, 0.92), rgba(8, 10, 17, 0.86));
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: linear-gradient(165deg, rgba(16, 21, 34, 0.64), rgba(8, 10, 17, 0.46));
 }
 :root[data-theme="nuit"] .page-hero__body {
-  background: linear-gradient(165deg, rgba(26, 19, 9, 0.93), rgba(14, 10, 5, 0.88));
+  background: linear-gradient(165deg, rgba(26, 19, 9, 0.64), rgba(14, 10, 5, 0.46));
 }
 :root[data-theme="light"] .page-hero__body {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.86));
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.70), rgba(255, 255, 255, 0.52));
 }
 :root[data-theme="ios"] .page-hero__body {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.82));
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.44));
 }
 
 @media (min-width: 720px) {
@@ -1310,7 +1250,8 @@ main {
   overflow: hidden;
 }
 .rc-upcoming__copy { flex: 1 1 auto; min-width: 0; }
-.rc-upcoming__badge {
+.rc-upcoming__badge,
+.rc-infos__badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1372,6 +1313,150 @@ main {
 @media (max-width: 760px) {
   .rc-upcoming { padding: var(--sp-4); }
   .rc-upcoming__thumbs { display: none; }
+}
+
+/* ── Page « Infos » (/infos) : présentation type page de news ────────── */
+.rc-news { display: grid; gap: var(--sp-5); }
+.rc-news__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow, none);
+}
+.rc-news__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.rc-news__meta .ic { color: var(--accent-ink, var(--brand)); }
+.rc-news__meta time { color: var(--text); font-weight: 700; }
+.rc-news__sec { display: grid; gap: var(--sp-4); }
+.rc-news__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  color: var(--text);
+}
+.rc-news__head .ic { color: var(--accent-ink, var(--brand)); }
+.rc-news__dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--live, var(--accent));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--live, var(--accent)) 20%, transparent);
+}
+.rc-news__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  background: var(--accent-soft, var(--bg-soft));
+  color: var(--accent-ink, var(--brand));
+  font-size: var(--fs-xs);
+  font-weight: 800;
+}
+.rc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.rc-tag--up {
+  background: #c9a44c;
+  color: #0a2438;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.rc-tag--date {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.rc-tag--date .ic { color: var(--accent-ink, var(--brand)); }
+/* À la une : grande photo à gauche, texte à droite. */
+.rc-feat {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: calc(var(--r-lg) + 4px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md, var(--card-shadow, none));
+}
+.rc-feat__media { position: relative; min-height: 340px; overflow: hidden; background: var(--bg-soft); }
+.rc-feat__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rc-feat__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--sp-3);
+  padding: clamp(18px, 3vw, 34px);
+}
+.rc-feat__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rc-feat__title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, var(--font-ar-title);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+}
+.rc-feat--noimg { grid-template-columns: 1fr; border-inline-start: 5px solid var(--brand); }
+/* Grille de cartes (avec ou sans photo). */
+.rc-news__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--sp-4);
+}
+.rc-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow, none);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+@media (hover: hover) {
+  .rc-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md, none); }
+}
+.rc-card__media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-soft); }
+.rc-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rc-card__body { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--sp-2); padding: var(--sp-4); }
+.rc-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rc-card__text { margin: 0; font-size: var(--fs-md); line-height: var(--lh-normal); color: var(--text); }
+@media (max-width: 900px) {
+  .rc-feat { grid-template-columns: 1fr; }
+  .rc-feat__media { min-height: 0; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 600px) {
+  .rc-news__grid { grid-template-columns: 1fr; }
+  .rc-news__bar { padding: var(--sp-3); }
+  .rc-feat__title { font-size: 1.3rem; }
 }
 
 /* ── Minuteur de sommeil (menu du lecteur agrandi) ────── */

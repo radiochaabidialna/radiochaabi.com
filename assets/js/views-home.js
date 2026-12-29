@@ -2,12 +2,12 @@
 
 import { CONFIG, field, esc, humanDate, mediaUrl, getLang } from './config.js?v=64';
 import { thumbPath } from './thumbs.js?v=3';
-import { t, applyI18n, mediaLabel } from './i18n.js?v=90';
+import { t, applyI18n, mediaLabel } from './i18n.js?v=91';
 import { api, asList, pagination } from './api.js?v=54';
-import { emptyHTML, skeletonHTML, starsHTML, icon, toTrack, toTracks, rowHTML, cardHTML, gridHTML, registerList } from './cards.js?v=75';
-import { favoritesList, historyList } from './player.js?v=67';
+import { emptyHTML, skeletonHTML, starsHTML, icon, toTrack, toTracks, rowHTML, cardHTML, gridHTML, registerList } from './cards.js?v=76';
+import { favoritesList, historyList } from './player.js?v=68';
 import { toast } from './ui.js?v=64';
-import { bylineHTML, commentHTML, emitMeta, fill, head, loadGrid, mount, pageHeroHTML, pagerHTML, sectionBlock, statChip } from './views-core.js?v=112';
+import { bylineHTML, commentHTML, emitMeta, fill, head, loadGrid, mount, pageHeroHTML, pagerHTML, sectionBlock, statChip } from './views-core.js?v=115';
 
 function bouqallaPanel(b, labelKey, footer) {
   return (
@@ -156,25 +156,16 @@ function dayRotation(items, count) {
 /* ═══════════════════════ ACCUEIL ═══════════════════════════ */
 function heroHTML() {
   return (
-    '<section class="hero" data-hero="alger">' +
+    /* Photo d'accueil : les trois maîtres du chaâbi à droite, le mur libre à
+       gauche pour la plaque de texte (plus de portraits superposés). */
+    '<section class="hero">' +
     '<div class="hero__media"><img class="hero__img" src="' +
-    esc(mediaUrl('news_hero/alger-1280.webp')) +
+    esc(mediaUrl('news_hero/accueil-cafe-1280.webp')) +
     '" srcset="' +
-    [640, 1280, 1568]
-      .map((w) => esc(mediaUrl('news_hero/alger' + (w === 1568 ? '' : '-' + w) + '.webp')) + ' ' + w + 'w')
+    [640, 1280, 1600]
+      .map((w) => esc(mediaUrl('news_hero/accueil-cafe' + (w === 1600 ? '' : '-' + w) + '.webp')) + ' ' + w + 'w')
       .join(', ') +
-    '" sizes="100vw" alt="" width="1568" height="523" fetchpriority="high" decoding="async"></div>' +
-    '<div class="hero__masters" aria-hidden="true">' +
-    '<span class="hero__master hero__master--1"><img src="' +
-    esc(mediaUrl('t/img_artistes/el hadj el anka_2.webp-320.webp')) +
-    '" alt="" width="160" height="160" loading="eager" decoding="async"></span>' +
-    '<span class="hero__master hero__master--2"><img src="' +
-    esc(mediaUrl('t/img_artistes/el hachemi guerouabi.webp-320.webp')) +
-    '" alt="" width="160" height="160" loading="eager" decoding="async"></span>' +
-    '<span class="hero__master hero__master--3"><img src="' +
-    esc(mediaUrl('t/img_artistes/Amar-Ezzahi.webp-320.webp')) +
-    '" alt="" width="160" height="160" loading="eager" decoding="async"></span>' +
-    '</div>' +
+    '" sizes="100vw" alt="" width="1600" height="448" fetchpriority="high" decoding="async"></div>' +
     '<div class="hero__inner page">' +
     '<div class="hero__plate">' +
     '<span class="chip chip--accent">' +
@@ -610,9 +601,10 @@ function loadVrListen(radio) {
    Deux thèmes à part (casbah, blanche) : l'accueil reprend l'organisation
    et les héros des maquettes (grand héros photo + sections dédiées) avec
    les vraies données du site. Les autres thèmes gardent l'accueil classique. */
-function mqHeroImg(w, name) {
+function mqHeroImg(w, name, full) {
   const base = name || 'alger';
-  return esc(mediaUrl('news_hero/' + base + (w === 1568 ? '' : '-' + w) + '.webp'));
+  const max = full || 1568;
+  return esc(mediaUrl('news_hero/' + base + (w === max ? '' : '-' + w) + '.webp'));
 }
 
 function mqSection(id, titleKey, leadKey, moreHref, moreKey, cls) {
@@ -627,12 +619,12 @@ function mqSection(id, titleKey, leadKey, moreHref, moreKey, cls) {
 }
 
 function mqCasbahHTML() {
-  const srcset = [640, 1280, 1568].map((w) => mqHeroImg(w, 'media') + ' ' + w + 'w').join(', ');
+  const srcset = [640, 1280, 1600].map((w) => mqHeroImg(w, 'accueil-fond-casbah', 1600) + ' ' + w + 'w').join(', ');
   return (
     '<div class="mq mq--casbah">' +
     '<section class="mq-hero">' +
-    '<div class="mq-hero__media"><img src="' + mqHeroImg(1280, 'media') + '" srcset="' + srcset +
-    '" sizes="100vw" alt="" width="1568" height="523" fetchpriority="high" decoding="async"></div>' +
+    '<div class="mq-hero__media"><img src="' + mqHeroImg(1280, 'accueil-fond-casbah', 1600) + '" srcset="' + srcset +
+    '" sizes="100vw" alt="" width="1600" height="700" fetchpriority="high" decoding="async"></div>' +
     '<div class="mq-hero__frame" aria-hidden="true"></div>' +
     '<div class="mq-hero__inner page">' +
     '<div class="mq-hero__text">' +
@@ -681,9 +673,7 @@ function mqCasbahHTML() {
 }
 
 function mqBlancheHTML() {
-  /* Photo du héros : recadrage dédié (alger-hero-*.webp, 4:3) tiré de la
-     source 2288 px — l'ancien visuel 3:1 était agrandi et flou dans le cadre. */
-      const srcset = [640, 960, 1280, 1440].map((w) => mqHeroImg(w, 'alger-hero') + ' ' + w + 'w').join(', ');
+  const srcset = [640, 1280, 1600].map((w) => mqHeroImg(w, 'accueil-moderne', 1600) + ' ' + w + 'w').join(', ');
   return (
     '<div class="mq mq--blanche">' +
     '<div class="page">' +
@@ -707,13 +697,13 @@ function mqBlancheHTML() {
     '<span><b data-mq-stat="emissions">0</b><small data-i18n="stat_emissions"></small></span>' +
     '</div></div>' +
     '<div class="mq2-hero__visual">' +
-    '<figure class="mq2-hero__photo"><img src="' + mqHeroImg(960, 'alger-hero') + '" srcset="' + srcset +
-    '" sizes="(max-width: 860px) 100vw, 560px" alt="" width="1440" height="1088" fetchpriority="high" decoding="async"></figure>' +
+    '<figure class="mq2-hero__photo"><img src="' + mqHeroImg(1280, 'accueil-moderne', 1600) + '" srcset="' + srcset +
+    '" sizes="(max-width: 860px) 100vw, 560px" alt="" width="1600" height="448" fetchpriority="high" decoding="async"></figure>' +
     '<span class="mq2-hero__live"><span class="dot-live" aria-hidden="true"></span><span data-i18n="mq_en_direct"></span></span>' +
     '<figure class="mq2-hero__portrait"><img src="' + esc(mediaUrl('t/img_artistes/el hadj el anka_2.webp-320.webp')) +
     '" srcset="' + [160, 320, 640].map((w) => esc(mediaUrl('t/img_artistes/el hadj el anka_2.webp-' + w + '.webp')) + ' ' + w + 'w').join(', ') +
     '" sizes="190px" alt="" width="190" height="253" loading="eager" decoding="async"></figure>' +
-    '<a class="mq2-hero__card" href="#/onair"><img src="' + mqHeroImg(160, 'alger-hero') + '" alt="" width="46" height="46" loading="lazy" decoding="async">' +
+    '<a class="mq2-hero__card" href="#/onair"><img src="' + mqHeroImg(160, 'accueil-moderne', 1600) + '" alt="" width="46" height="46" loading="lazy" decoding="async">' +
     '<span><b data-i18n="mq_algiers"></b><small data-i18n="mq_algiers_sub"></small></span></a>' +
     '</div></section>' +
 
@@ -934,19 +924,45 @@ async function renderMaquetteHome(container, theme) {
    seulement les dates après aujourd'hui (pas de doublon avec la barre,
    qui affiche les infos du jour).
    Si le fichier est absent ou sans date à venir, le bandeau est masqué. */
-function upcomingLang() {
+function infosLang() {
   const l = (getLang() || 'fr').slice(0, 2).toLowerCase();
   return l === 'ar' || l === 'en' ? l : 'fr';
 }
 
-/* Image d'une info (champ « image » du fichier) : URL complète telle quelle,
-   chemin du site (« assets/… », « media/… ») tel quel, sinon via mediaUrl(). */
-function upcomingImgUrl(p) {
+/* Texte d'une info dans la langue active (un texte simple reste accepté). */
+function infoTexte(e, lang) {
+  if (typeof e === 'string') return e;
+  if (!e || typeof e !== 'object') return '';
+  return e[lang] || e.fr || e.en || e.ar || '';
+}
+
+/* Image d'une info (champ « image ») : URL complète ou chemin du site
+   (« media/img_infos/… ») tel quel ; un simple nom de fichier passe par mediaUrl(). */
+function infoImageUrl(p) {
   const s = typeof p === 'string' ? p.trim() : '';
   if (!s) return '';
-  if (/^(https?:|data:)/i.test(s)) return s;
-  if (/^(assets|media|music|img_qacidates)\//i.test(s)) return s;
+  if (/^(https?:|data:)/i.test(s) || s.includes('/')) return s;
   return mediaUrl(s);
+}
+
+/* Lit infos-barre.json (jamais mis en cache) et rend le fichier complet
+   ({ maj, parDate, toujours }). */
+async function fetchInfos() {
+  const res = await fetch('infos-barre.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error('infos');
+  const data = await res.json();
+  return data && typeof data === 'object' ? data : {};
+}
+
+/* Date d'une info en clair (« lundi 28 décembre 2026 ») ; date brute si Intl manque. */
+function infoDateLabel(key, lang, withWeekday) {
+  try {
+    return new Intl.DateTimeFormat(lang === 'ar' ? 'ar' : lang === 'en' ? 'en-GB' : 'fr-FR', {
+      weekday: withWeekday ? 'long' : undefined, day: 'numeric', month: 'long', year: 'numeric',
+    }).format(new Date(key + 'T12:00:00'));
+  } catch {
+    return key;
+  }
 }
 
 async function loadUpcoming() {
@@ -954,11 +970,8 @@ async function loadUpcoming() {
   if (!box) return;
   const sec = box.closest('.section');
   try {
-    const res = await fetch('infos-barre.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error('infos');
-    const data = await res.json();
-    const parDate = (data && data.parDate) || {};
-    const lang = upcomingLang();
+    const parDate = (await fetchInfos()).parDate || {};
+    const lang = infosLang();
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     /* Dates strictement à venir (après aujourd'hui) : l'info du jour est
@@ -975,20 +988,13 @@ async function loadUpcoming() {
        première. La photo n'est affichée que si l'info choisie en a une. */
     const dateKey = dates[0];
     const entries = parDate[dateKey];
-    const label = (e) => (typeof e === 'string' ? e : e ? e[lang] || e.fr || e.en || e.ar || '' : '');
     const pick =
-      entries.find((e) => String(label(e)).includes('🎶')) ||
-      entries.find((e) => e && typeof e === 'object' && upcomingImgUrl(e.image)) ||
+      entries.find((e) => infoTexte(e, lang).includes('🎶')) ||
+      entries.find((e) => infoImageUrl(e && e.image)) ||
       entries[0];
-    const texte = label(pick);
-    const when = new Date(dateKey + 'T12:00:00');
-    let dateLabel = dateKey;
-    try {
-      dateLabel = new Intl.DateTimeFormat(lang === 'ar' ? 'ar' : lang === 'en' ? 'en-GB' : 'fr-FR', {
-        day: 'numeric', month: 'long', year: 'numeric',
-      }).format(when);
-    } catch { /* date brute si Intl indisponible */ }
-    const picUrl = pick && typeof pick === 'object' ? upcomingImgUrl(pick.image) : '';
+    const texte = infoTexte(pick, lang);
+    const dateLabel = infoDateLabel(dateKey, lang, false);
+    const picUrl = infoImageUrl(pick && pick.image);
     const thumbs = ['news_hero/alger-640.webp', 'news_hero/artistes-640.webp', 'news_hero/bouqalla-640.webp'];
     const thumbsHTML =
       '<div class="rc-upcoming__thumbs" data-role="thumbs">' +
@@ -1030,87 +1036,109 @@ async function loadUpcoming() {
   }
 }
 
-const INFO_DATE_LOCALES = { ar: 'ar', en: 'en-GB', fr: 'fr-FR' };
-
-function infoDateLabel(key, lang) {
-  try {
-    return new Intl.DateTimeFormat(INFO_DATE_LOCALES[lang] || 'fr-FR', {
-      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
-    }).format(new Date(key + 'T12:00:00'));
-  } catch {
-    return key;
-  }
-}
-
-/* Page « Infos » (/infos) : toutes les infos datées de infos-barre.json,
-   l'une à la suite de l'autre avec leur date. Les dates à venir
-   (aujourd'hui compris) viennent d'abord, de la plus proche à la plus
-   lointaine ; les dates passées suivent, de la plus récente à la plus
-   ancienne. Chaque info garde sa photo (champ « image ») si elle en a une. */
+/* Page « Infos » (/infos) : présentation type page de news.
+   Les infos datées de infos-barre.json sont triées : à venir (aujourd'hui
+   compris) de la plus proche à la plus lointaine, puis passées de la plus
+   récente à la plus ancienne. La prochaine info avec photo passe « à la
+   une » ; les autres deviennent des cartes (photo + date + texte). */
 export async function renderInfos(container) {
   mount(
     container,
     '<section class="section"><div class="page stack">' +
-      pageHeroHTML({ titleKey: 'nav_infos', img: 'news_hero/radiochaabi_accueil.webp', leadKey: 'infos_lead' }) +
-      '<div id="infos-list" class="rc-infos">' + skeletonHTML(3) + '</div>' +
+      pageHeroHTML({ titleKey: 'nav_infos', img: 'news_hero/infos.webp', leadKey: 'infos_lead' }) +
+      '<div id="infos-list" class="rc-news">' + skeletonHTML(3) + '</div>' +
       '</div></section>'
   );
   const box = document.getElementById('infos-list');
   if (!box) return;
   try {
-    const res = await fetch('infos-barre.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error('infos');
-    const data = await res.json();
-    const parDate = (data && data.parDate) || {};
-    const lang = upcomingLang();
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const label = (e) => (typeof e === 'string' ? e : e ? e[lang] || e.fr || e.en || e.ar || '' : '');
-    const dayOf = (d) => new Date(d + 'T00:00:00');
-    const keys = Object.keys(parDate).filter(
-      (d) => !isNaN(dayOf(d).getTime()) && Array.isArray(parDate[d]) && parDate[d].length
-    );
-    const upcoming = keys.filter((d) => dayOf(d) >= today).sort();
-    const past = keys.filter((d) => dayOf(d) < today).sort().reverse();
-    const days = upcoming.concat(past);
-    if (!days.length) {
+    const data = await fetchInfos();
+    const parDate = data.parDate || {};
+    const lang = infosLang();
+    const today = new Date().setHours(0, 0, 0, 0);
+    const dayOf = (d) => new Date(d + 'T00:00:00').getTime();
+    const items = [];
+    Object.keys(parDate).forEach((key) => {
+      const day = dayOf(key);
+      if (isNaN(day) || !Array.isArray(parDate[key])) return;
+      parDate[key].forEach((e) => {
+        const texte = infoTexte(e, lang);
+        if (!texte) return;
+        items.push({ key, day, texte, pic: infoImageUrl(e && e.image), upcoming: day >= today });
+      });
+    });
+    items.sort((a, b) => (a.upcoming === b.upcoming ? (a.upcoming ? a.day - b.day : b.day - a.day) : a.upcoming ? -1 : 1));
+    if (!items.length) {
       box.innerHTML = emptyHTML(t('infos_empty'));
       return;
     }
-    box.innerHTML = days
-      .map((key) => {
-        const isUpcoming = dayOf(key) >= today;
-        const items = parDate[key]
-          .map((e) => {
-            const texte = label(e);
-            if (!texte) return '';
-            const pic = e && typeof e === 'object' ? upcomingImgUrl(e.image) : '';
-            return (
-              '<li class="rc-infos__item">' +
-              (pic
-                ? '<img class="rc-infos__pic" src="' + esc(pic) +
-                  '" alt="" width="160" height="100" loading="lazy" decoding="async">'
-                : '') +
-              '<p class="rc-infos__text" dir="auto">' + esc(texte) + '</p></li>'
-            );
-          })
-          .join('');
-        if (!items) return '';
-        return (
-          '<article class="rc-infos__day' + (isUpcoming ? ' is-upcoming' : '') + '">' +
-          '<h2 class="rc-infos__date">' + icon('calendar', 'ic--sm') +
-          '<time datetime="' + esc(key) + '">' + esc(infoDateLabel(key, lang)) + '</time>' +
-          (isUpcoming ? '<span class="rc-infos__badge" data-i18n="upcoming_badge"></span>' : '') +
-          '</h2>' +
-          '<ul class="rc-infos__items">' + items + '</ul>' +
-          '</article>'
-        );
-      })
-      .join('');
+    const upcoming = items.filter((i) => i.upcoming);
+    const past = items.filter((i) => !i.upcoming);
+    const dateTag = (it, withWeekday) =>
+      '<span class="rc-tag rc-tag--date">' + icon('calendar', 'ic--sm') +
+      '<time datetime="' + esc(it.key) + '">' + esc(infoDateLabel(it.key, lang, withWeekday)) + '</time></span>';
+    const cardHTML = (it) =>
+      '<article class="rc-card">' +
+      (it.pic
+        ? '<div class="rc-card__media"><img src="' + esc(it.pic) +
+          '" alt="" width="640" height="360" loading="lazy" decoding="async"></div>'
+        : '') +
+      '<div class="rc-card__body">' +
+      '<div class="rc-card__meta">' + dateTag(it, false) +
+      (it.upcoming ? '<span class="rc-tag rc-tag--up" data-i18n="upcoming_badge"></span>' : '') +
+      '</div>' +
+      '<p class="rc-card__text" dir="auto">' + esc(it.texte) + '</p>' +
+      '</div></article>';
+    /* À la une : la prochaine info qui a une photo, sinon la plus proche. */
+    const feat = upcoming.find((i) => i.pic) || upcoming[0];
+    const restUp = upcoming.filter((i) => i !== feat);
+    const maj = typeof data.maj === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.maj) && !isNaN(dayOf(data.maj)) ? data.maj : '';
+    const featHTML = feat
+      ? '<article class="rc-feat' + (feat.pic ? '' : ' rc-feat--noimg') + '">' +
+        (feat.pic
+          ? '<div class="rc-feat__media"><img src="' + esc(feat.pic) +
+            '" alt="" width="960" height="540" fetchpriority="high" decoding="async"></div>'
+          : '') +
+        '<div class="rc-feat__body">' +
+        '<div class="rc-feat__tags"><span class="rc-tag rc-tag--up" data-i18n="upcoming_badge"></span>' +
+        dateTag(feat, true) + '</div>' +
+        '<h3 class="rc-feat__title" dir="auto">' + esc(feat.texte) + '</h3>' +
+        '</div></article>'
+      : '';
+    const secHead = (labelKey, count, ico) =>
+      '<h2 class="rc-news__head">' + ico + '<span data-i18n="' + labelKey + '"></span>' +
+      '<span class="rc-news__count">' + count + '</span></h2>';
+    box.innerHTML =
+      '<div class="rc-news__bar">' +
+      '<p class="rc-news__meta">' + icon('history', 'ic--sm') +
+      (maj
+        ? '<span data-i18n="infos_updated"></span> <time datetime="' + esc(maj) + '">' + esc(infoDateLabel(maj, lang, false)) + '</time>'
+        : '<span data-i18n="infos_lead"></span>') +
+      '</p>' +
+      '<button type="button" class="btn btn--primary btn--sm" data-action="play-radio" data-img="' +
+      esc(CONFIG.liveImage) + '">' + icon('play', 'ic--sm') +
+      '<span data-i18n="vr_listen_live"></span></button>' +
+      '</div>' +
+      (upcoming.length
+        ? '<section class="rc-news__sec">' + secHead('upcoming_badge', upcoming.length, '<span class="rc-news__dot" aria-hidden="true"></span>') +
+          featHTML +
+          (restUp.length ? '<div class="rc-news__grid">' + restUp.map(cardHTML).join('') + '</div>' : '') +
+          '</section>'
+        : '') +
+      (past.length
+        ? '<section class="rc-news__sec">' + secHead('infos_past', past.length, icon('history', 'ic--sm')) +
+          '<div class="rc-news__grid">' + past.map(cardHTML).join('') + '</div>' +
+          '</section>'
+        : '');
     applyI18n(box);
     /* Photo introuvable : on retire l'image, le texte reste. */
-    box.querySelectorAll('.rc-infos__pic').forEach((img) => {
-      img.addEventListener('error', () => img.remove());
+    box.querySelectorAll('.rc-card__media img, .rc-feat__media img').forEach((img) => {
+      img.addEventListener('error', () => {
+        const holder = img.closest('.rc-card__media, .rc-feat__media');
+        if (!holder) return;
+        if (holder.classList.contains('rc-feat__media')) holder.closest('.rc-feat')?.classList.add('rc-feat--noimg');
+        holder.remove();
+      });
     });
   } catch {
     box.innerHTML = emptyHTML(t('error'));
@@ -1209,7 +1237,7 @@ export async function renderOnair(container) {
   mount(
     container,
     '<section class="section"><div class="page stack">' +
-      pageHeroHTML({ titleKey: 'nav_onair', img: 'news_hero/media.webp', leadKey: 'onair_lead' }) +
+      pageHeroHTML({ titleKey: 'nav_onair', img: 'news_hero/onair.webp', leadKey: 'onair_lead' }) +
       '<div class="grid-panels">' +
       '<div id="onair-now"><div class="skeleton skeleton-panel"></div></div>' +
       '<div id="onair-radio"><div class="skeleton skeleton-panel"></div></div>' +
@@ -1894,4 +1922,4 @@ export async function renderContacts(container) {
 /** Étoiles cliquables : la note est enregistrée côté API (module emissions). */
 
 /* Page /recherche : moteur et rendu partagés avec la fenêtre de recherche. */
-export { renderRecherche } from './search.js?v=74';
+export { renderRecherche } from './search.js?v=76';

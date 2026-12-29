@@ -94,3 +94,11 @@
 @media (prefers-reduced-motion: reduce) {
   .rc-info-bar.is-scrolling .rc-info-track { animation: none; }
 }
+/* Barres d'infos et de dédicaces : ACCUEIL UNIQUEMENT (classe `home-route`
+   posée par router.js). Sur les autres pages elles sont masquées et leur
+   hauteur réservée passe à 0 : lecteur, boutons flottants, toast et pied de
+   page remontent d'eux-mêmes. `onair.html` (page à part) n'a pas la classe
+   → barres masquées aussi. */
+:root:not(.home-route) { --rc-info-h: 0px; }
+:root:not(.home-route) .rc-info-bar,
+:root:not(.home-route) .dedicace-bar { display: none; }
