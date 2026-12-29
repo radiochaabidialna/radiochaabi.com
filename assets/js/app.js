@@ -5,7 +5,7 @@
    ========================================================= */
 
 import { CONFIG, store, esc, mediaUrl, field, getLang, bumpCount } from './config.js?v=64';
-import { t, tN, mediaLabel, initLanguage, toggleLanguage, setLanguage, langButtonLabel } from './i18n.js?v=91';
+import { t, tN, mediaLabel, initLanguage, toggleLanguage, setLanguage, langButtonLabel } from './i18n.js?v=92';
 import { api, asList } from './api.js?v=54';
 import { rowHTML, toTracks, getList, registerList as registerToken, skeletonHTML, icon } from './cards.js?v=76';
 import { thumbPath } from './thumbs.js?v=3';
@@ -29,7 +29,7 @@ import {
   sleep,
   sleepRemaining,
 } from './player.js?v=68';
-import { initRouter, renderRoute, refreshTitle, navigate } from './router.js?v=113';
+import { initRouter, renderRoute, refreshTitle, navigate } from './router.js?v=114';
 import { toast, openDialog, closeDialog, closeAllDialogs, openModalLayer, closeModalLayer } from './ui.js?v=64';
 import { runSearch } from './search.js?v=76';
 

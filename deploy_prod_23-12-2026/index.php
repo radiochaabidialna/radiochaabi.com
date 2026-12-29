@@ -292,6 +292,13 @@ if ($notFound) {
     header('Content-Type: text/html; charset=UTF-8');
     header('Cache-Control: no-cache, must-revalidate');
     header('X-Robots-Tag: noindex, nofollow');
+    /* Coquille 404 : titre, description et robots propres avant le routeur.
+       Le JS affiche ensuite la page « introuvable » (renderNotFound). */
+    $notFoundDesc = 'La page que vous cherchez n’existe pas ou a été déplacée.';
+    $shell = preg_replace('/<title>[^<]*<\/title>/', '<title>Page introuvable — Radio Chaabi</title>', $shell, 1) ?? $shell;
+    $shell = preg_replace('/(<meta name="description" content=")[^"]*"/', '$1' . htmlspecialchars($notFoundDesc, ENT_QUOTES) . '"', $shell, 1) ?? $shell;
+    $shell = preg_replace('/(<meta name="robots" content=")[^"]*"/', '$1noindex, follow"', $shell, 1) ?? $shell;
+    $shell = preg_replace('/(<meta name="googlebot" content=")[^"]*"/', '$1noindex, follow"', $shell, 1) ?? $shell;
     echo $shell;
     exit;
 }

@@ -4,7 +4,7 @@
    le bundle initial ne contient plus les ~124 Ko de views.js.
    ========================================================= */
 
-const load = (chunk, name) => () => import(`./views-${chunk}.js?v=123`).then((m) => m[name]);
+const load = (chunk, name) => () => import(`./views-${chunk}.js?v=124`).then((m) => m[name]);
 
 export const routes = {
   '/': { load: load('home', 'renderHome'), title: 'nav_home', desc: 'hero_desc' },
@@ -33,5 +33,6 @@ export const routes = {
   '/ma-radio': { load: load('home', 'renderMaRadio'), title: 'nav_myradio', desc: 'my_radio_lead' },
   '/commentaires': { load: load('home', 'renderCommentaires'), title: 'nav_commentaires', desc: 'commentaires_lead' },
   '/contacts': { load: load('home', 'renderContacts'), title: 'nav_contacts', desc: 'contacts_lead' },
+  '/404': { load: load('home', 'renderNotFound'), title: 'not_found_title', desc: 'not_found_lead' },
 };
 

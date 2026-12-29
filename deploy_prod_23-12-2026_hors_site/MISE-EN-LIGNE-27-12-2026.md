@@ -37,7 +37,11 @@ Apports de cette version :
   du héros Blanche utilise aussi `accueil-moderne-160`.
 - Outil `tools/infos_barre.php` : tenue de `infos-barre.json` (nettoyage, dates
   triées, `maj`, images rangées dans `media/img_infos/`).
-- Cache service worker : `chaabi-v2-216`.
+- Page « introuvable » : une adresse inconnue renvoie un vrai code 404 avec la
+  page « Page introuvable », ses liens utiles et `noindex` (`index.php`,
+  `router.js`, `views-home.js`). Les fichiers `config/*.local.php` ne sont plus
+  dans le dépôt (elles restent sur le serveur et en local, hors Git).
+- Cache service worker : `chaabi-v2-217`.
 
 ## 2. Avant la copie
 
@@ -105,12 +109,15 @@ Apports de cette version :
 ### Site et interface
 
 - [ ] Accueil, `/chansons`, `/artistes`, `/emissions`, `/qacidates` s'affichent.
+- [ ] Adresse inconnue (ex. `/page-qui-nexiste-pas`) : code 404, page « Page
+      introuvable » avec le lien « Retour à l'accueil », pas de renvoi vers
+      l'accueil sous l'ancienne adresse. Vérifier aussi en arabe et en anglais.
 - [ ] Recherche dans l'interface : `anka`, `العنقة`, `gueroubi`, `bouqala`.
       Vérifier que les résultats approchés apparaissent et qu'il n'y a pas de doublons.
-- [ ] `inspecter` les versions : `player.js?v=68`, `app.js?v=145`, `i18n.js?v=91`,
-      `site.css?v=20261228s`, `barre-infos.css?v=20261228h`,
-      `barre-infos.js?v=20261228g`, `views.js?v=119` (chunks `?v=123`),
-      `views-core.js?v=115`, `router.js?v=113`, `theme-boot.js?v=20261228h`.
+- [ ] `inspecter` les versions : `player.js?v=68`, `app.js?v=145`, `i18n.js?v=92`,
+      `site.css?v=20261228t`, `barre-infos.css?v=20261228h`,
+      `barre-infos.js?v=20261228g`, `views.js?v=120` (chunks `?v=124`),
+      `views-core.js?v=115`, `router.js?v=114`, `theme-boot.js?v=20261228h`.
 - [ ] `https://www.radiochaabi.com/histoire.html` : `histoire.css?v=20261222c` et
       l'image `media/news_hero/histoire-1280.webp` chargent (200).
 - [ ] F12 → Réseau : aucune 404 sur `media/` (miniatures `media/t/...` comprises).
@@ -198,7 +205,7 @@ Apports de cette version :
 
 ### PWA
 
-- [ ] `sw.js` actif en `chaabi-v2-216` (DevTools → Application → Service Workers).
+- [ ] `sw.js` actif en `chaabi-v2-217` (DevTools → Application → Service Workers).
 - [ ] Recharger deux fois : la nouvelle version est servie.
 - [ ] Tester `https://www.radiochaabi.com/offline.html`.
 

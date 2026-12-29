@@ -6,10 +6,9 @@
    page n'est rechargée : le lecteur survit à la navigation.
    ========================================================= */
 
-import { routes } from './views.js?v=119';
-import { t } from './i18n.js?v=91';
+import { routes } from './views.js?v=120';
+import { t } from './i18n.js?v=92';
 import { applySeo, SITE_URL } from './seo.js?v=69';
-import { toast } from './ui.js?v=64';
 
 /* Racine de l'application, déduite de l'URL de ce module : robuste que le
    site soit servi à la racine (« / ») ou dans un sous-dossier (« /v2/ »). */
@@ -133,15 +132,22 @@ export function setCustomTitle(title) {
 
 function seoPayload() {
   const match = matchRoute(currentPathValue);
-  const descKey = match && match.route ? match.route.desc : '';
-  return Object.assign({
+  const isNotFound = !match || currentPathValue === '/404';
+  const descKey = match && match.route ? match.route.desc : 'not_found_lead';
+  const base = {
     title: currentCustomTitle || t(currentTitleKey),
     descKey,
     description: pendingMeta.description,
     image: pendingMeta.image,
     type: pendingMeta.type,
     jsonLd: pendingMeta.jsonLd,
-  }, seoExtras(currentPathValue));
+  };
+  if (isNotFound) {
+    /* Page « introuvable » : jamais indexée, canonical vers l'accueil. */
+    base.noindex = true;
+    base.canonical = SITE_URL;
+  }
+  return Object.assign(base, seoExtras(currentPathValue));
 }
 
 /**
@@ -241,17 +247,13 @@ export function navigate(path, replace = false) {
 }
 
 export async function renderRoute() {
-  let path = readPath();
-  /* Route inconnue : le SERVEUR répond déjà 404 (index.php) ; côté humain,
-     on bascule proprement sur l'accueil — URL, titre et canonical deviennent
-     ceux de « / » au lieu d'afficher la coquille sous une URL fantôme. */
+  const path = readPath();
+  /* Route inconnue : le SERVEUR répond déjà 404 (index.php) ; on affiche la
+     page « introuvable » sans changer l'adresse, avec noindex et un lien
+     vers l'accueil. */
   let match = matchRoute(path);
   if (!match) {
-    path = '/';
-    try { history.replaceState(null, '', routeHref('/')); } catch { /* ignore */ }
-    match = { route: routes['/'], params: {}, key: '/' };
-    /* L'humain doit savoir qu'il est tombé : le serveur a déjà répondu 404. */
-    toast(t('not_found_toast'));
+    match = { route: routes['/404'], params: {}, key: '/404' };
   }
   currentPathValue = path;
   const container = document.getElementById('view');

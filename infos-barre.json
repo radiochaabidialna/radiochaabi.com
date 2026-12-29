@@ -1,44 +1,47 @@
 {
-  "maj": "2026-12-27",
+  "maj": "2026-12-28",
+  "toujours": [
+    {
+      "fr": "433 chansons, 88 émissions, 112 artistes à écouter",
+      "ar": "433 أغنية، 88 حصة، 112 فنانًا للاستماع",
+      "en": "433 songs, 88 programmes, 112 artists to listen to"
+    },
+    {
+      "fr": "radiochaabi.com — L'Âme du Chaabi Algérien",
+      "ar": "radiochaabi.com — روح الشعبي الجزائري",
+      "en": "radiochaabi.com — The Soul of Algerian Chaabi"
+    }
+  ],
   "parDate": {
-    "2026-12-24": [
-      {
-        "fr": "🎄 Belle veille de Noël à tous les auditeurs de Radio Chaabi",
-        "ar": "🎄 عشية عيد ميلاد مجيدة لجميع مستمعي راديو الشعبي",
-        "en": "🎄 Merry Christmas Eve to all Radio Chaabi listeners"
-      },
-      {
-        "fr": "🎶 Demain soir à 20h : « Barbès Café, La Suite » au Cabaret Sauvage",
-        "ar": "🎶 غدًا مساءً في الثامنة: «باربيس كافيه، لا سويت» في قاعة «كاباريه سوفاج» بباريس",
-        "en": "🎶 Tomorrow evening at 8pm: “Barbès Café, La Suite” at the Cabaret Sauvage"
-      }
-    ],
-    "2026-12-25": [
-      {
-        "fr": "🎶 Ce soir à 20h : « Barbès Café, La Suite » au Cabaret Sauvage",
-        "ar": "🎶 الليلة في الثامنة مساءً: «باربيس كافيه، لا سويت» في قاعة «كاباريه سوفاج» بباريس",
-        "en": "🎶 Tonight at 8pm: “Barbès Café, La Suite” at the Cabaret Sauvage"
-      }
-    ],
-    "2026-12-26": [
-      {
-        "fr": "🎶 Ce soir à 20h : « Barbès Café, La Suite » au Cabaret Sauvage",
-        "ar": "🎶 الليلة في الثامنة مساءً: «باربيس كافيه، لا سويت» في قاعة «كاباريه سوفاج» بباريس",
-        "en": "🎶 Tonight at 8pm: “Barbès Café, La Suite” at the Cabaret Sauvage"
-      }
-    ],
-    "2026-12-27": [
-      {
-        "fr": "🎶 Bon dimanche en musique avec Radio Chaabi",
-        "ar": "🎶 يوم أحد سعيد بالموسيقى على راديو الشعبي",
-        "en": "🎶 Have a musical Sunday with Radio Chaabi"
-      }
-    ],
     "2026-12-28": [
+      {
+        "fr": "🇩🇿 Algérie : 44 médailles, dont 12 en or, aux Championnats d'Afrique du Nord d'haltérophilie des jeunes à Tripoli",
+        "ar": "🇩🇿 الجزائر: أربع وأربعون ميدالية، منها اثنتا عشرة ذهبية، في بطولة شمال إفريقيا لرفع الأثقال للشباب بطرابلس",
+        "en": "🇩🇿 Algeria: 44 medals, including 12 gold, at the North African Youth Weightlifting Championships in Tripoli"
+      },
       {
         "fr": "🎶 Belle semaine à tous les auditeurs de Radio Chaabi",
         "ar": "🎶 أسبوع سعيد لجميع مستمعي راديو الشعبي",
         "en": "🎶 Have a great week, Radio Chaabi listeners"
+      },
+      {
+        "fr": "🎂 Vendredi 1er janvier : hommage à Amar Ezzahi, né le 1er janvier 1941, il y a 86 ans",
+        "ar": "🎂 يوم الجمعة الأول من يناير: إحياء ذكرى ميلاد أعمر الزاهي، المولود في الأول من يناير سنة ألف وتسعمائة وواحد وأربعين، قبل ستة وثمانين عامًا",
+        "en": "🎂 Friday 1 January: tribute to Amar Ezzahi, born on 1 January 1941, 86 years ago"
+      }
+    ],
+    "2026-12-29": [
+      {
+        "fr": "🎂 Vendredi 1er janvier : hommage à Amar Ezzahi, né le 1er janvier 1941, il y a 86 ans",
+        "ar": "🎂 يوم الجمعة الأول من يناير: إحياء ذكرى ميلاد أعمر الزاهي، المولود في الأول من يناير سنة ألف وتسعمائة وواحد وأربعين، قبل ستة وثمانين عامًا",
+        "en": "🎂 Friday 1 January: tribute to Amar Ezzahi, born on 1 January 1941, 86 years ago"
+      }
+    ],
+    "2026-12-30": [
+      {
+        "fr": "🎂 Vendredi 1er janvier : hommage à Amar Ezzahi, né le 1er janvier 1941, il y a 86 ans",
+        "ar": "🎂 يوم الجمعة الأول من يناير: إحياء ذكرى ميلاد أعمر الزاهي، المولود في الأول من يناير سنة ألف وتسعمائة وواحد وأربعين، قبل ستة وثمانين عامًا",
+        "en": "🎂 Friday 1 January: tribute to Amar Ezzahi, born on 1 January 1941, 86 years ago"
       }
     ],
     "2026-12-31": [
@@ -57,14 +60,20 @@
       {
         "fr": "🎉 Bonne année 2027 à tous les auditeurs de Radio Chaabi",
         "ar": "🎉 كل عام وأنتم بخير، سنة 2027 سعيدة لجميع مستمعي راديو الشعبي",
-        "en": "🎉 Happy New Year 2027 to all Radio Chaabi listeners",
-        "image": "media/img_infos/carte-voeux-2027-radio-chaabi.webp"
+        "en": "🎉 Happy New Year 2027 to all Radio Chaabi listeners"
       },
       {
-        "fr": "🎂 Anniversaire de naissance d'Amar Ezzahi, « Cheikh Leb'led », né le 1er janvier 1941",
-        "ar": "🎂 ذكرى ميلاد أعمر الزاهي، «شيخ لبلاد»، المولود في فاتح جانفي 1941",
-        "en": "🎂 Birthday of Amar Ezzahi, “Cheikh Leb'led”, born on 1 January 1941",
+        "fr": "Vendredi 1er janvier, Radio Chaabi rend hommage à Amar Ezzahi, né le 1er janvier 1941, il y a 86 ans. Bonne écoute sur radiochaabi.com.",
+        "ar": "يوم الجمعة الأول من يناير، تُحيي إذاعة الشعبي ذكرى ميلاد أعمر الزاهي، المولود في الأول من يناير سنة ألف وتسعمائة وواحد وأربعين، قبل ستة وثمانين عامًا. استماعًا طيبًا على radiochaabi.com.",
+        "en": "On Friday 1 January, Radio Chaabi pays tribute to Amar Ezzahi, born on 1 January 1941, 86 years ago. Happy listening on radiochaabi.com.",
         "image": "media/img_infos/hommage-amar-ezzahi.webp"
+      }
+    ],
+    "2027-01-05": [
+      {
+        "fr": "🎂 Demain 6 janvier : anniversaire de naissance d'El Hachemi Guerouabi, né le 6 janvier 1938",
+        "ar": "🎂 غدًا 6 جانفي: ذكرى ميلاد الهاشمي قروابي، المولود في 6 جانفي 1938",
+        "en": "🎂 Tomorrow, 6 January: birthday of El Hachemi Guerouabi, born on 6 January 1938"
       }
     ],
     "2027-01-06": [
@@ -74,18 +83,18 @@
         "en": "🎂 Birthday of El Hachemi Guerouabi, “le Rossignol”, born on 6 January 1938"
       }
     ],
+    "2027-01-08": [
+      {
+        "fr": "🎶 Demain samedi à 20h30 : Djaffar Benyoucef en concert chaâbi au Centre Culturel Algérien à Paris",
+        "ar": "🎶 غدًا السبت في الثامنة والنصف مساءً: جعفر بن يوسف في حفل شعبي بالمركز الثقافي الجزائري بباريس",
+        "en": "🎶 Tomorrow, Saturday at 8:30pm: Djaffar Benyoucef in a chaâbi concert at the Centre Culturel Algérien in Paris"
+      }
+    ],
     "2027-01-09": [
       {
         "fr": "🎶 Ce soir à 20h30 : Djaffar Benyoucef en concert chaâbi au Centre Culturel Algérien à Paris",
         "ar": "🎶 الليلة في الثامنة والنصف مساءً: جعفر بن يوسف في حفل شعبي بالمركز الثقافي الجزائري بباريس",
         "en": "🎶 Tonight at 8:30pm: Djaffar Benyoucef in a chaâbi concert at the Centre Culturel Algérien in Paris"
-      }
-    ],
-    "2027-01-11": [
-      {
-        "fr": "🎂 Anniversaire de Reda Taliani, né le 11 janvier 1980",
-        "ar": "🎂 ذكرى ميلاد رضا الطلياني، المولود في 11 جانفي 1980",
-        "en": "🎂 Birthday of Reda Taliani, born on 11 January 1980"
       }
     ],
     "2027-01-15": [
@@ -133,17 +142,5 @@
         "en": "🎶 Tonight at 10pm: Queens of Chaâbi at La Bellevilloise"
       }
     ]
-  },
-  "toujours": [
-    {
-      "fr": "433 chansons, 88 émissions, 112 artistes à écouter",
-      "ar": "433 أغنية، 88 حصة، 112 فنانًا للاستماع",
-      "en": "433 songs, 88 programmes, 112 artists to listen to"
-    },
-    {
-      "fr": "radiochaabi.com — L'Âme du Chaabi Algérien",
-      "ar": "radiochaabi.com — روح الشعبي الجزائري",
-      "en": "radiochaabi.com — The Soul of Algerian Chaabi"
-    }
-  ]
+  }
 }

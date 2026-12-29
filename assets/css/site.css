@@ -2472,6 +2472,81 @@ main {
 /* ── Vues ─────────────────────────────────────────────── */
 .view[hidden] { display: none; }
 
+/* ── Page « introuvable » (404) ───────────────────────── */
+.rc-404 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  max-width: 680px;
+  margin-inline: auto;
+  padding-block: var(--sp-6);
+  text-align: center;
+}
+
+.rc-404__code {
+  margin: 0;
+  font-size: clamp(4.5rem, 16vw, 8rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--brand);
+}
+
+.rc-404__title {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: 900;
+  line-height: var(--lh-tight);
+  color: var(--text);
+}
+
+.rc-404__lead {
+  margin: 0;
+  max-width: var(--w-prose);
+  color: var(--text-muted);
+  font-size: var(--fs-md);
+}
+
+.rc-404__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+
+.rc-404__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+  width: 100%;
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--border);
+}
+
+.rc-404__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.rc-404__link:hover {
+  color: var(--brand-ink);
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
 /* ===== assets/css/components.css ===== */
 /* =========================================================
    Radio Chaabi v2 — COMPOSANTS

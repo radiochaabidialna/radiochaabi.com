@@ -22,7 +22,7 @@
 
 import { CONFIG, mediaUrl, store, getLang } from './config.js?v=64';
 import { thumbPath } from './thumbs.js?v=3';
-import { t } from './i18n.js?v=91';
+import { t } from './i18n.js?v=92';
 import { api, fireAndForget } from './api.js?v=54';
 import { toast } from './ui.js?v=64';
 
