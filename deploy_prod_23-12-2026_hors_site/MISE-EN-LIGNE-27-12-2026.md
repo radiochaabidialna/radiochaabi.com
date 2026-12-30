@@ -39,9 +39,11 @@ Apports de cette version :
   triées, `maj`, images rangées dans `media/img_infos/`).
 - Page « introuvable » : une adresse inconnue renvoie un vrai code 404 avec la
   page « Page introuvable », ses liens utiles et `noindex` (`index.php`,
-  `router.js`, `views-home.js`). Les fichiers `config/*.local.php` ne sont plus
-  dans le dépôt (elles restent sur le serveur et en local, hors Git).
-- Cache service worker : `chaabi-v2-217`.
+  `router.js`, `views-home.js`). Même page pour une fiche inexistante
+  (`/artistes/999999`, `/emissions/999999`, qacidate ou invité inconnu).
+  Les fichiers `config/*.local.php` ne sont plus dans le dépôt (elles restent
+  sur le serveur et en local, hors Git).
+- Cache service worker : `chaabi-v2-218`.
 
 ## 2. Avant la copie
 
@@ -83,6 +85,29 @@ Apports de cette version :
 
 ## 3. Vérifications après la copie
 
+### Liste courte (à faire en premier)
+
+- [ ] **Versions** : inspecter `index.html` — `site.css?v=20261228t`,
+      `barre-infos.css?v=20261228h`, `barre-infos.js?v=20261228g`,
+      `theme-boot.js?v=20261228h`, `i18n.js?v=92`, `router.js?v=115`,
+      `views.js?v=121` (chunks `?v=125`), `app.js?v=146`, `player.js?v=68`.
+      Aucune ancienne version en cache (F12 → Éléments).
+- [ ] **Cache** : `sw.js` actif avec `chaabi-v2-218` (F12 → Application →
+      Service Workers). Recharger deux fois : le site sert la nouvelle version.
+- [ ] **Page 404** : ouvrir une adresse inconnue (ex. `/page-qui-nexiste-pas`).
+      Code 404, page « Page introuvable » avec « Retour à l'accueil », l'adresse
+      reste la même, `meta robots` = `noindex, follow`. Vérifier en français,
+      arabe et anglais.
+- [ ] **Images** : aucun 404 sur `media/` dans F12 → Réseau. Vérifier
+      l'accueil (`accueil-cafe`), page Infos (`infos`), Mémoire (`histoire`),
+      qacidates (`qac-*`, `glossaire`) et les 2 images de `media/img_infos/`.
+- [ ] **Sécurité** : `.htaccess`, `config/search.php`,
+      `config/database.local.php`, un fichier `.sql`/`.sql.gz` et
+      `wc-secrets.php` → 403 (ou 404 pour `wc-secrets.php`).
+      `sw.js`, `robots.txt`, `sitemap.xml`, `feed.xml` → 200.
+
+Le détail suit.
+
 ### Sécurité
 
 - [ ] `https://www.radiochaabi.com/.htaccess` → 403.
@@ -112,12 +137,16 @@ Apports de cette version :
 - [ ] Adresse inconnue (ex. `/page-qui-nexiste-pas`) : code 404, page « Page
       introuvable » avec le lien « Retour à l'accueil », pas de renvoi vers
       l'accueil sous l'ancienne adresse. Vérifier aussi en arabe et en anglais.
+- [ ] Fiche inexistante (`/artistes/999999`, `/emissions/999999`,
+      `/qacidates/slug-inconnu`, `/invites/inconnu`) : code 404 et même page
+      « Page introuvable » (pas de message d'erreur générique), titre
+      « Page introuvable — Radio Chaabi », `noindex, follow`, canonical accueil.
 - [ ] Recherche dans l'interface : `anka`, `العنقة`, `gueroubi`, `bouqala`.
       Vérifier que les résultats approchés apparaissent et qu'il n'y a pas de doublons.
-- [ ] `inspecter` les versions : `player.js?v=68`, `app.js?v=145`, `i18n.js?v=92`,
+- [ ] `inspecter` les versions : `player.js?v=68`, `app.js?v=146`, `i18n.js?v=92`,
       `site.css?v=20261228t`, `barre-infos.css?v=20261228h`,
-      `barre-infos.js?v=20261228g`, `views.js?v=120` (chunks `?v=124`),
-      `views-core.js?v=115`, `router.js?v=114`, `theme-boot.js?v=20261228h`.
+      `barre-infos.js?v=20261228g`, `views.js?v=121` (chunks `?v=125`),
+      `views-core.js?v=116`, `router.js?v=115`, `theme-boot.js?v=20261228h`.
 - [ ] `https://www.radiochaabi.com/histoire.html` : `histoire.css?v=20261222c` et
       l'image `media/news_hero/histoire-1280.webp` chargent (200).
 - [ ] F12 → Réseau : aucune 404 sur `media/` (miniatures `media/t/...` comprises).
@@ -205,7 +234,7 @@ Apports de cette version :
 
 ### PWA
 
-- [ ] `sw.js` actif en `chaabi-v2-217` (DevTools → Application → Service Workers).
+- [ ] `sw.js` actif en `chaabi-v2-218` (DevTools → Application → Service Workers).
 - [ ] Recharger deux fois : la nouvelle version est servie.
 - [ ] Tester `https://www.radiochaabi.com/offline.html`.
 

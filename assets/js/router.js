@@ -6,7 +6,7 @@
    page n'est rechargée : le lecteur survit à la navigation.
    ========================================================= */
 
-import { routes } from './views.js?v=120';
+import { routes } from './views.js?v=121';
 import { t } from './i18n.js?v=92';
 import { applySeo, SITE_URL } from './seo.js?v=69';
 
@@ -18,6 +18,8 @@ let currentTitleKey = 'nav_home';
 let currentCustomTitle = '';
 let currentPathValue = '/';
 let pendingMeta = {};
+/* Vrai quand la vue a affiché la page « introuvable » (fiche inexistante). */
+let currentViewNotFound = false;
 /* Le premier rendu est un chargement de page normal : pas d'annonce ni de
    déplacement du focus. Ensuite, chaque navigation SPA les déclenche. */
 let hasRendered = false;
@@ -132,8 +134,8 @@ export function setCustomTitle(title) {
 
 function seoPayload() {
   const match = matchRoute(currentPathValue);
-  const isNotFound = !match || currentPathValue === '/404';
-  const descKey = match && match.route ? match.route.desc : 'not_found_lead';
+  const isNotFound = !match || currentPathValue === '/404' || currentViewNotFound;
+  const descKey = isNotFound ? 'not_found_lead' : match.route.desc;
   const base = {
     title: currentCustomTitle || t(currentTitleKey),
     descKey,
@@ -143,9 +145,11 @@ function seoPayload() {
     jsonLd: pendingMeta.jsonLd,
   };
   if (isNotFound) {
-    /* Page « introuvable » : jamais indexée, canonical vers l'accueil. */
+    /* Page « introuvable » : jamais indexée, canonical vers l'accueil.
+       Pas de canonical /poemes/q/… pour une qacidate inexistante. */
     base.noindex = true;
     base.canonical = SITE_URL;
+    return base;
   }
   return Object.assign(base, seoExtras(currentPathValue));
 }
@@ -261,6 +265,8 @@ export async function renderRoute() {
 
   const paint = async () => {
     container.setAttribute('data-route', path);
+    delete container.dataset.notFound;
+    currentViewNotFound = false;
     /* Accueil « maquettes » (casbah, blanche) : drapeau global pour masquer
        les barres d'infos du site et coller l'en-tête au héros. */
     const themeNow = document.documentElement.getAttribute('data-theme');
@@ -280,6 +286,12 @@ export async function renderRoute() {
       /* Vue chargée à la demande (import() dynamique dans views.js). */
       const render = await match.route.load();
       await render(container, match.params);
+      /* Fiche inexistante : la vue a posé la page « introuvable ». On aligne
+         le titre, le noindex et le canonical sur la 404 des adresses inconnues. */
+      if (container.dataset.notFound === '1') {
+        currentViewNotFound = true;
+        setTitle('not_found_title');
+      }
     } catch {
       container.innerHTML =
         '<section class="section"><div class="page"><p class="empty">' + t('error') + '</p></div></section>';

@@ -29,9 +29,9 @@ import {
   sleep,
   sleepRemaining,
 } from './player.js?v=68';
-import { initRouter, renderRoute, refreshTitle, navigate } from './router.js?v=114';
+import { initRouter, renderRoute, refreshTitle, navigate } from './router.js?v=115';
 import { toast, openDialog, closeDialog, closeAllDialogs, openModalLayer, closeModalLayer } from './ui.js?v=64';
-import { runSearch } from './search.js?v=76';
+import { runSearch } from './search.js?v=77';
 
 /* ═══════════════════════ THÈME ═══════════════════════════════ */
 /* Défaut : « vertige », le thème classique Radio Chaabi (rouge / bleu marine). */

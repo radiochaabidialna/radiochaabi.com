@@ -26,6 +26,52 @@ export function mount(container, html) {
   applyI18n(container);
 }
 
+/** Erreur d'API qui veut dire « fiche inexistante » (et non une panne). */
+export function isNotFoundError(err) {
+  const m = String((err && err.message) || err || '');
+  return /non trouv|introuvable|not found|HTTP 404/i.test(m);
+}
+
+/** Page « introuvable » : même rendu que la 404 des adresses inconnues.
+    Pose data-not-found sur le conteneur ; le routeur s'en sert pour le titre,
+    le noindex et le canonical vers l'accueil. */
+export function renderNotFoundView(container) {
+  container.dataset.notFound = '1';
+  const links = [
+    ['/', 'nav_home', 'home'],
+    ['/chansons', 'nav_chansons', 'music'],
+    ['/artistes', 'nav_artistes', 'users'],
+    ['/emissions', 'nav_emissions', 'radio'],
+    ['/qacidates', 'nav_qacidates', 'book'],
+    ['/infos', 'nav_infos', 'info'],
+  ];
+  mount(
+    container,
+    '<section class="section"><div class="page">' +
+      '<div class="rc-404">' +
+      '<p class="rc-404__code" aria-hidden="true">404</p>' +
+      '<h1 class="rc-404__title" data-i18n="not_found_title"></h1>' +
+      '<p class="rc-404__lead" data-i18n="not_found_lead"></p>' +
+      '<div class="rc-404__actions">' +
+      '<a class="btn btn--primary" href="#/" data-route-path="/">' +
+      icon('home', 'ic--sm') + '<span data-i18n="not_found_home"></span></a>' +
+      '<a class="btn btn--ghost" href="#/recherche" data-route-path="/recherche">' +
+      icon('search', 'ic--sm') + '<span data-i18n="search"></span></a>' +
+      '</div>' +
+      '<nav class="rc-404__links" aria-label="Pages utiles" data-i18n-aria-label="not_found_links">' +
+      links
+        .map(
+          ([path, key, ico]) =>
+            '<a class="rc-404__link" href="#/' + path + '" data-route-path="' + path + '">' +
+            icon(ico, 'ic--sm') + '<span data-i18n="' + key + '"></span></a>'
+        )
+        .join('') +
+      '</nav>' +
+      '</div>' +
+      '</div></section>'
+  );
+}
+
 /** Pagination classique : "‹ 1 … 4 5 6 … 12 ›". Renvoie '' si une seule page.
     Les boutons portent data-page ; l'appelant écoute le clic sur le conteneur. */
 export function pagerHTML(page, pages) {

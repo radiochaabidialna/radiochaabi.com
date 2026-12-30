@@ -19,7 +19,7 @@ import {
 } from './cards.js?v=76';
 import { favoritesList, historyList } from './player.js?v=68';
 import { toast } from './ui.js?v=64';
-import { bioHTML, bylineHTML, commentHTML, emitMeta, fill, head, isArabic, isRepertoire, lines, loadGrid, mount, pageHeroHTML, pickBio, pickLang, qacNavHTML, renderBrowse, sectionBlock, statChip } from './views-core.js?v=115';
+import { bioHTML, bylineHTML, commentHTML, emitMeta, fill, head, isArabic, isRepertoire, lines, loadGrid, mount, pageHeroHTML, pickBio, pickLang, qacNavHTML, renderBrowse, sectionBlock, statChip } from './views-core.js?v=116';
 
 export const renderChansons = (c) =>
   renderBrowse(c, {

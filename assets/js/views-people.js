@@ -20,7 +20,7 @@ import {
 } from './cards.js?v=76';
 import { favoritesList, historyList } from './player.js?v=68';
 import { toast } from './ui.js?v=64';
-import { bioHTML, bylineHTML, commentHTML, emitMeta, fill, head, isArabic, isRepertoire, lines, loadGrid, mount, pageHeroHTML, pickBio, pickLang, qacNavHTML, renderBrowse, sectionBlock, statChip } from './views-core.js?v=115';
+import { bioHTML, bylineHTML, commentHTML, emitMeta, fill, head, isArabic, isNotFoundError, isRepertoire, lines, loadGrid, mount, pageHeroHTML, pickBio, pickLang, qacNavHTML, renderBrowse, renderNotFoundView, sectionBlock, statChip } from './views-core.js?v=116';
 
 function personHero(p, opts) {
   const name = field(p, 'nom') || opts.fallback || '';
@@ -82,15 +82,7 @@ export async function renderArtiste(container, params) {
   try {
     const a = await api.artisteComplet(params.id);
     if (!a || a.error || !a.id) {
-      mount(
-        container,
-        '<section class="section"><div class="page stack">' +
-          '<a class="poem__back" href="#/artistes">← ' +
-          esc(t('nav_artistes')) +
-          '</a>' +
-          emptyHTML(t('artiste_none')) +
-          '</div></section>'
-      );
+      renderNotFoundView(container);
       return;
     }
     /* Les chansons d'une fiche artiste n'ont pas toujours d'image : le
@@ -156,8 +148,9 @@ export async function renderArtiste(container, params) {
       window.dispatchEvent(new CustomEvent('rc:title', { detail: { title: field(a, 'nom') } }));
     }
     emitMeta(field(a, 'bio') || field(a, 'nom'), a.image, 'profile');
-  } catch {
-    mount(container, '<section class="section"><div class="page">' + emptyHTML(t('error')) + '</div></section>');
+  } catch (err) {
+    if (isNotFoundError(err)) renderNotFoundView(container);
+    else mount(container, '<section class="section"><div class="page">' + emptyHTML(t('error')) + '</div></section>');
   }
 }
 
@@ -172,29 +165,9 @@ export async function renderInvite(container, params) {
     g = await api.guestComplet(nom);
   } catch {
     g = null;
-  }  if (!g || g.error || !g.nom) {
-    /* Un invité inconnu du référentiel reste cherchable : on ne laisse pas
-       l'utilisateur sur une impasse, on lui donne le geste suivant. */
-    mount(
-      container,
-      '<section class="section"><div class="page stack">' +
-        '<a class="poem__back" href="#/emissions">← ' +
-        esc(t('nav_emissions')) +
-        '</a>' +
-        '<header class="facet-hero"><span class="facet-hero__emoji" aria-hidden="true">🎙️</span>' +
-        '<div class="facet-hero__body"><p class="facet-hero__kicker">' +
-        esc(t('guest')) +
-        '</p><h1 class="facet-hero__title">' +
-        esc(nom) +
-        '</h1><p class="muted">' +
-        esc(t('guest_none')) +
-        '</p><div class="row mt-3"><button type="button" class="btn btn--ghost btn--sm" data-action="search-for" data-name="' +
-        esc(nom) +
-        '">' +
-        icon('search', 'ic--sm') +
-        '<span data-i18n="search_catalog"></span></button></div>' +
-        '</div></header></div></section>'
-    );
+  }
+  if (!g || g.error || !g.nom) {
+    renderNotFoundView(container);
     return;
   }
 

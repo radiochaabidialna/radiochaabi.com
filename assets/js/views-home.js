@@ -7,7 +7,7 @@ import { api, asList, pagination } from './api.js?v=54';
 import { emptyHTML, skeletonHTML, starsHTML, icon, toTrack, toTracks, rowHTML, cardHTML, gridHTML, registerList } from './cards.js?v=76';
 import { favoritesList, historyList } from './player.js?v=68';
 import { toast } from './ui.js?v=64';
-import { bylineHTML, commentHTML, emitMeta, fill, head, loadGrid, mount, pageHeroHTML, pagerHTML, sectionBlock, statChip } from './views-core.js?v=115';
+import { bylineHTML, commentHTML, emitMeta, fill, head, loadGrid, mount, pageHeroHTML, pagerHTML, renderNotFoundView, sectionBlock, statChip } from './views-core.js?v=116';
 
 function bouqallaPanel(b, labelKey, footer) {
   return (
@@ -1147,39 +1147,7 @@ export async function renderInfos(container) {
 
 /** Page « introuvable » (404) : affichée pour toute adresse inconnue. */
 export function renderNotFound(container) {
-  const links = [
-    ['/', 'nav_home', 'home'],
-    ['/chansons', 'nav_chansons', 'music'],
-    ['/artistes', 'nav_artistes', 'users'],
-    ['/emissions', 'nav_emissions', 'radio'],
-    ['/qacidates', 'nav_qacidates', 'book'],
-    ['/infos', 'nav_infos', 'info'],
-  ];
-  mount(
-    container,
-    '<section class="section"><div class="page">' +
-      '<div class="rc-404">' +
-      '<p class="rc-404__code" aria-hidden="true">404</p>' +
-      '<h1 class="rc-404__title" data-i18n="not_found_title"></h1>' +
-      '<p class="rc-404__lead" data-i18n="not_found_lead"></p>' +
-      '<div class="rc-404__actions">' +
-      '<a class="btn btn--primary" href="#/" data-route-path="/">' +
-      icon('home', 'ic--sm') + '<span data-i18n="not_found_home"></span></a>' +
-      '<a class="btn btn--ghost" href="#/recherche" data-route-path="/recherche">' +
-      icon('search', 'ic--sm') + '<span data-i18n="search"></span></a>' +
-      '</div>' +
-      '<nav class="rc-404__links" aria-label="Pages utiles" data-i18n-aria-label="not_found_links">' +
-      links
-        .map(
-          ([path, key, ico]) =>
-            '<a class="rc-404__link" href="#/' + path + '" data-route-path="' + path + '">' +
-            icon(ico, 'ic--sm') + '<span data-i18n="' + key + '"></span></a>'
-        )
-        .join('') +
-      '</nav>' +
-      '</div>' +
-      '</div></section>'
-  );
+  renderNotFoundView(container);
 }
 
 export async function renderHome(container) {
@@ -1959,4 +1927,4 @@ export async function renderContacts(container) {
 /** Étoiles cliquables : la note est enregistrée côté API (module emissions). */
 
 /* Page /recherche : moteur et rendu partagés avec la fenêtre de recherche. */
-export { renderRecherche } from './search.js?v=76';
+export { renderRecherche } from './search.js?v=77';

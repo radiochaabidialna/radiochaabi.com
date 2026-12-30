@@ -128,7 +128,7 @@
 /* v2-178 : morceaux de vues (views-*.js) ajoutés à SHELL : l'accueil complet
    et toutes les routes rendent hors ligne dès la première visite, même
    quand le service worker n'a pas encore intercepté le premier chargement. */
-const CACHE = 'chaabi-v2-217';
+const CACHE = 'chaabi-v2-218';
 
 /* Plafonds du cache (hors coquille pré-cachée) : au-delà, on évacue
    l'entrée la plus ancienne renvoyée par cache.keys() (ordre d'insertion). */
@@ -155,20 +155,20 @@ const SHELL = [
   './assets/js/thumbs.js?v=3',
   './assets/js/cards.js?v=76',
   './assets/js/ui.js?v=64',
-  './assets/js/views.js?v=120',
-  './assets/js/router.js?v=114',
+  './assets/js/views.js?v=121',
+  './assets/js/router.js?v=115',
   './assets/js/seo.js?v=69',
-  './assets/js/search.js?v=76',
-  './assets/js/app.js?v=145',
+  './assets/js/search.js?v=77',
+  './assets/js/app.js?v=146',
   './assets/js/barre-infos.js?v=20261228g',
   /* Vues chargées à la demande (views.js, import() dynamique) : version
-     alignée sur views.js (?v=124). */
-  './assets/js/views-core.js?v=115',
-  './assets/js/views-home.js?v=124',
-  './assets/js/views-lists.js?v=124',
-  './assets/js/views-people.js?v=124',
-  './assets/js/views-emissions.js?v=124',
-  './assets/js/views-qacidates.js?v=124',
+     alignée sur views.js (?v=125). */
+  './assets/js/views-core.js?v=116',
+  './assets/js/views-home.js?v=125',
+  './assets/js/views-lists.js?v=125',
+  './assets/js/views-people.js?v=125',
+  './assets/js/views-emissions.js?v=125',
+  './assets/js/views-qacidates.js?v=125',
   /* Pages statiques utiles hors ligne */
   './offline.html',
   './offline.css',

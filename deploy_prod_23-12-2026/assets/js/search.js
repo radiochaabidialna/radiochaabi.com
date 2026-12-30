@@ -8,7 +8,7 @@ import { field, esc } from './config.js?v=64';
 import { t } from './i18n.js?v=92';
 import { api, asList } from './api.js?v=54';
 import { rowHTML, toTracks, registerList as registerToken, skeletonHTML, icon } from './cards.js?v=76';
-import { mount, pageHeroHTML } from './views-core.js?v=115';
+import { mount, pageHeroHTML } from './views-core.js?v=116';
 
 /**
  * Recherche GLOBALE : le catalogue média (artistes, chansons, émissions,

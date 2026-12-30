@@ -20,7 +20,7 @@ import {
 } from './cards.js?v=76';
 import { favoritesList, historyList } from './player.js?v=68';
 import { toast } from './ui.js?v=64';
-import { bioHTML, bylineHTML, commentHTML, emitMeta, fill, head, isArabic, isRepertoire, lines, loadGrid, mount, pageHeroHTML, pickBio, pickLang, qacNavHTML, renderBrowse, sectionBlock, statChip } from './views-core.js?v=115';
+import { bioHTML, bylineHTML, commentHTML, emitMeta, fill, head, isArabic, isNotFoundError, isRepertoire, lines, loadGrid, mount, pageHeroHTML, pickBio, pickLang, qacNavHTML, renderBrowse, renderNotFoundView, sectionBlock, statChip } from './views-core.js?v=116';
 
 function ratingHTML(e) {
   const r = e.rating_stats || {};
@@ -230,7 +230,7 @@ export async function renderEmission(container, params) {
   try {
     const e = await api.emissionComplet(params.id);
     if (!e || e.error || !e.id) {
-      mount(container, '<section class="section"><div class="page">' + emptyHTML(t('error')) + '</div></section>');
+      renderNotFoundView(container);
       return;
     }
     const track = toTrack(e, 'emission');
@@ -254,8 +254,9 @@ export async function renderEmission(container, params) {
       window.dispatchEvent(new CustomEvent('rc:title', { detail: { title: field(e, 'titre') } }));
     }
     emitMeta(field(e, 'description') || field(e, 'titre'), e.image, 'article');
-  } catch {
-    mount(container, '<section class="section"><div class="page">' + emptyHTML(t('error')) + '</div></section>');
+  } catch (err) {
+    if (isNotFoundError(err)) renderNotFoundView(container);
+    else mount(container, '<section class="section"><div class="page">' + emptyHTML(t('error')) + '</div></section>');
   }
 }
 

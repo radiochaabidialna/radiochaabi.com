@@ -20,7 +20,7 @@ import {
 } from './cards.js?v=76';
 import { favoritesList, historyList } from './player.js?v=68';
 import { toast } from './ui.js?v=64';
-import { bioHTML, bylineHTML, commentHTML, emitMeta, fill, head, isArabic, isRepertoire, lines, loadGrid, mount, pageHeroHTML, pickBio, pickLang, qacNavHTML, renderBrowse, sectionBlock, statChip } from './views-core.js?v=115';
+import { bioHTML, bylineHTML, commentHTML, emitMeta, fill, head, isArabic, isNotFoundError, isRepertoire, lines, loadGrid, mount, pageHeroHTML, pickBio, pickLang, qacNavHTML, renderBrowse, renderNotFoundView, sectionBlock, statChip } from './views-core.js?v=116';
 
 const FACT_ICON = {
   'fa-feather': '🪶', 'fa-dove': '🕊️', 'fa-music': '🎵', 'fa-guitar': '🎸',
@@ -758,8 +758,9 @@ async function renderFacetDetail(container, cfg) {
       window.dispatchEvent(new CustomEvent('rc:title', { detail: { title: name } }));
       emitMeta((picked && picked.bio) || name, cfg.image && p[cfg.image] ? mediaUrl(p[cfg.image]) : undefined, 'profile');
     }
-  } catch {
-    mount(container, '<section class="section"><div class="page">' + emptyHTML(t('error')) + '</div></section>');
+  } catch (err) {
+    if (isNotFoundError(err)) renderNotFoundView(container);
+    else mount(container, '<section class="section"><div class="page">' + emptyHTML(t('error')) + '</div></section>');
   }
 }
 
@@ -950,7 +951,7 @@ export async function renderQacidate(container, params) {
   try {
     const q = await api.qacidateBySlug(params.slug);
     if (!q || q.error || !q.id) {
-      mount(container, '<section class="section"><div class="page">' + emptyHTML(t('qacidate_none')) + '</div></section>');
+      renderNotFoundView(container);
       return;
     }
     const track = toTrack(q, 'qacidate');
@@ -966,8 +967,9 @@ export async function renderQacidate(container, params) {
       'article'
     );
     fireAndForget(api.trackQacidateView(q.id));
-  } catch {
-    mount(container, '<section class="section"><div class="page">' + emptyHTML(t('qacidate_none')) + '</div></section>');
+  } catch (err) {
+    if (isNotFoundError(err)) renderNotFoundView(container);
+    else mount(container, '<section class="section"><div class="page">' + emptyHTML(t('qacidate_none')) + '</div></section>');
   }
 }
 
